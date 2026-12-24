@@ -211,13 +211,6 @@
         </div>
         <span class="lg:hidden text-[11px] px-2.5 py-1 rounded-full bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 font-mono">v2.5</span>
       </div>
-          <div>
-            <h1 class="font-extrabold text-base tracking-tight text-white leading-tight">LoueyXD <span class="text-emerald-400">Launcher</span></h1>
-            <p class="text-[11px] text-zinc-400 font-medium">Java Edition • v2.5.0</p>
-          </div>
-        </div>
-        <span class="lg:hidden text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono">v2.5</span>
-      </div>
 
       <!-- Dedicated Tabs Navigation (7 Tabs) -->
       <nav id="sidebarNav" class="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0">
@@ -454,7 +447,7 @@
           </div>
           <div id="consoleLogBox" dir="ltr" class="flex-1 min-h-[210px] max-h-[260px] overflow-y-auto bg-obsidian-950 rounded-xl p-3 font-mono text-[11px] leading-relaxed border border-white/5 text-zinc-300 space-y-1 transition-all">
             <div class="text-emerald-400">[LoueyXD] Launcher v2.5.0 ready.</div>
-            <div class="text-zinc-400">[Info] All Java versions indexed (Alpha → 1.21.4).</div>
+            <div class="text-zinc-400">[Info] All Java versions indexed (Alpha → 1.21.6).</div>
             <div class="text-zinc-500">[Profile] Active account: LoueyXD</div>
           </div>
         </div>
@@ -666,7 +659,7 @@
           <div class="flex flex-col gap-2">
             <label for="javaPathInput" class="text-xs font-bold text-zinc-300">مسار Java التنفيذي (Java Path)</label>
             <div class="flex gap-2">
-              <input id="javaPathInput" type="text" dir="ltr" value="C:\Program Files\Java\jdk-21\bin\javaw.exe"
+              <input id="javaPathInput" type="text" dir="ltr" placeholder="اتركه فارغاً للاكتشاف التلقائي"
                 class="flex-1 rounded-xl bg-obsidian-950 border border-white/10 px-3.5 py-2.5 text-xs font-mono text-zinc-200 focus:outline-none focus:border-emerald-500" />
               <button id="autoDetectJavaBtn" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-300 text-xs font-bold transition whitespace-nowrap cursor-pointer">
                 اكتشاف تلقائي
@@ -716,6 +709,8 @@
             <input id="fullscreenToggle" type="checkbox" class="w-4 h-4 accent-emerald-500 cursor-pointer" />
           </label>
         </div>
+
+        <div>
           <button id="checkUpdateBtn" class="px-5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-bold transition flex items-center gap-2 cursor-pointer">
             <i class="fa-solid fa-arrows-rotate"></i>
             تحقق من تحديثات GitHub
@@ -766,6 +761,18 @@
 
   <script>
     // =====================================
+    // Electron IPC Bridge Detection
+    // =====================================
+    let ipcRenderer = null;
+    try {
+      if (typeof require === 'function') {
+        ipcRenderer = require('electron').ipcRenderer;
+      }
+    } catch (_) {
+      ipcRenderer = null;
+    }
+
+    // =====================================
     // State & Data
     // =====================================
     const state = {
@@ -809,7 +816,7 @@
     ];
 
     const allVersions = [
-      // Latest Releases (2025-2026 + All Major & Minor Versions down to 1.0.0)
+      // Latest Releases
       { id: '1.21.6', name: 'Minecraft 1.21.6', type: 'Release', date: '2025-06' },
       { id: '1.21.5', name: 'Minecraft 1.21.5 (Spring to Life)', type: 'Release', date: '2025-03' },
       { id: '1.21.4', name: 'Minecraft 1.21.4 (The Garden Awakens)', type: 'Release', date: '2024-12' },
@@ -901,7 +908,7 @@
       { id: '1.2.1', name: 'Minecraft 1.2.1', type: 'Release', date: '2012-03' },
       { id: '1.1', name: 'Minecraft 1.1', type: 'Release', date: '2012-01' },
       { id: '1.0', name: 'Minecraft 1.0.0', type: 'Release', date: '2011-11' },
-      // Modded (Fabric / NeoForge / Forge / OptiFine / Quilt)
+      // Modded
       { id: 'fabric-1.21.6', name: 'Fabric 1.21.6', type: 'Modded', date: '2025-06' },
       { id: 'fabric-1.21.5', name: 'Fabric 1.21.5', type: 'Modded', date: '2025-03' },
       { id: 'fabric-1.21.4', name: 'Fabric 1.21.4', type: 'Modded', date: '2024-12' },
@@ -975,7 +982,7 @@
       { id: 'a1.1.0', name: 'Alpha 1.1.0', type: 'Alpha', date: '2010-09' },
       { id: 'a1.0.17_04', name: 'Alpha 1.0.17_04', type: 'Alpha', date: '2010-08' },
       { id: 'a1.0.4', name: 'Alpha 1.0.4', type: 'Alpha', date: '2010-07' },
-      // Classic & Indev (Historical)
+      // Historical
       { id: 'inf-20100618', name: 'Infdev 20100618', type: 'Alpha', date: '2010-06' },
       { id: 'in-20100223', name: 'Indev 20100223', type: 'Alpha', date: '2010-02' },
       { id: 'c0.30_01c', name: 'Classic 0.30', type: 'Alpha', date: '2009-11' },
@@ -996,7 +1003,7 @@
     // =====================================
     const tabMeta = {
       home: { title: 'الرئيسية (Play)', subtitle: 'لوحة التشغيل السريع لنسخة Minecraft Java Edition' },
-      versions: { title: 'الإصدارات (Versions)', subtitle: 'جميع إصدارات Java Edition من Alpha حتى 1.21.4 + Modded' },
+      versions: { title: 'الإصدارات (Versions)', subtitle: 'جميع إصدارات Java Edition من Alpha حتى 1.21.6 + Modded' },
       skins: { title: 'السكنات (Skins)', subtitle: 'معاينة ورفع سكنات ماين كرافت القياسية (64×64 / 64×32)' },
       capes: { title: 'الكابات (Capes)', subtitle: 'اختر كاب جاهز أو ارفع ملف Cape PNG مخصص' },
       mods: { title: 'المودات (Mods)', subtitle: 'إدارة وتفعيل المودات المثبتة قبل التشغيل' },
@@ -1010,11 +1017,13 @@
       const el = document.createElement('div');
       const colors = type === 'info'
         ? 'bg-sky-950/95 border-sky-500/40 text-sky-200'
-        : 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200';
+        : type === 'error'
+          ? 'bg-rose-950/95 border-rose-500/40 text-rose-200'
+          : 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200';
       el.className = `toast-anim pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-bold shadow-lg ${colors}`;
       el.textContent = message;
       container.appendChild(el);
-      setTimeout(() => el.remove(), 2600);
+      setTimeout(() => el.remove(), 3200);
     }
 
     function appendLog(text, colorClass = 'text-zinc-300') {
@@ -1086,6 +1095,46 @@
       if (badge) badge.textContent = allVersions.length;
     }
 
+    function resetPlayButton() {
+      state.isLaunching = false;
+      const btn = document.getElementById('playBtn');
+      const btnText = document.getElementById('playBtnText');
+      const btnIcon = document.getElementById('playBtnIcon');
+      if (btn) btn.classList.remove('opacity-80');
+      if (btnIcon) btnIcon.className = 'fa-solid fa-play';
+      if (btnText) btnText.textContent = 'تشغيل اللعبة — PLAY';
+    }
+
+    // Bind Electron IPC Listeners if running in Desktop (.exe)
+    if (ipcRenderer) {
+      ipcRenderer.on('launch-log', (_, payload) => {
+        if (payload && payload.text) {
+          appendLog(payload.text, payload.color || 'text-zinc-300');
+        }
+      });
+
+      ipcRenderer.on('launch-progress', (_, payload) => {
+        const bar = document.getElementById('launchProgressBar');
+        const pct = document.getElementById('launchPercentText');
+        const status = document.getElementById('launchStatusText');
+        if (bar) bar.style.width = `${payload.percent || 0}%`;
+        if (pct) pct.textContent = `${payload.percent || 0}%`;
+        if (status && payload.status) status.textContent = payload.status;
+      });
+
+      ipcRenderer.on('launch-error', (_, errMsg) => {
+        appendLog(`[Error] ${errMsg}`, 'text-rose-400');
+        showToast(`خطأ أثناء التشغيل: ${errMsg}`, 'error');
+        resetPlayButton();
+      });
+
+      ipcRenderer.on('launch-closed', (_, code) => {
+        appendLog(`[Game] Minecraft exited with code ${code}`, 'text-amber-300');
+        showToast('تم إغلاق اللعبة', 'info');
+        resetPlayButton();
+      });
+    }
+
     // Bind navigation buttons
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -1095,7 +1144,7 @@
     });
 
     // =====================================
-    // Character Canvas Renderer (Authentic Minecraft UV & Proportions)
+    // Character Canvas Renderer
     // =====================================
     function drawCharacterToCanvas(canvasId, angle) {
       const canvas = document.getElementById(canvasId);
@@ -1108,7 +1157,6 @@
       const cape = presetCapes.find(c => c.id === state.selectedCapeId) || presetCapes[0];
       const isSlim = state.skinModel === 'slim';
 
-      // Minecraft exact pixel scale (1 MC pixel = 7 canvas px)
       const S = 7;
       const armW = (isSlim ? 3 : 4) * S;
       const headW = 8 * S, headH = 8 * S;
@@ -1122,21 +1170,17 @@
       const bodyY = topY + headH;
       const legsY = bodyY + bodyH;
 
-      // Ground shadow
       ctx.fillStyle = 'rgba(0,0,0,0.45)';
       ctx.beginPath();
       ctx.ellipse(cx, legsY + legH + 6, 52, 9, 0, 0, Math.PI * 2);
       ctx.fill();
 
       const drawUV = (img, sx, sy, sw, sh, dx, dy, dw, dh) => {
-        try {
-          ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
-        } catch (_) {}
+        try { ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh); } catch (_) {}
       };
 
       const hasCape = state.selectedCapeId !== 'none' || state.customCapeImg;
 
-      // Draw authentic 10x16 Cape peeking behind in front view
       if (angle === 'front' && hasCape) {
         const capeW = 10 * S;
         const capeH = 16 * S;
@@ -1157,13 +1201,10 @@
         const isModern = img.height >= 64;
 
         if (angle === 'front') {
-          // Head + Hat layer
           drawUV(img, 8, 8, 8, 8, cx - headW / 2, topY, headW, headH);
           drawUV(img, 40, 8, 8, 8, cx - headW / 2 - 2, topY - 2, headW + 4, headH + 4);
-          // Torso + Jacket layer
           drawUV(img, 20, 20, 8, 12, bodyX, bodyY, bodyW, bodyH);
           if (isModern) drawUV(img, 20, 36, 8, 12, bodyX, bodyY, bodyW, bodyH);
-          // Arms (Right & Left)
           const aw = isSlim ? 3 : 4;
           drawUV(img, 44, 20, aw, 12, bodyX - armW, bodyY, armW, armH);
           if (isModern) {
@@ -1173,7 +1214,6 @@
           } else {
             drawUV(img, 44, 20, 4, 12, bodyX + bodyW, bodyY, armW, armH);
           }
-          // Legs (Right & Left)
           drawUV(img, 4, 20, 4, 12, bodyX, legsY, legW, legH);
           if (isModern) {
             drawUV(img, 4, 36, 4, 12, bodyX, legsY, legW, legH);
@@ -1183,14 +1223,10 @@
             drawUV(img, 4, 20, 4, 12, bodyX + legW, legsY, legW, legH);
           }
         } else {
-          // Back View
-          // Head Back + Hat Back
           drawUV(img, 24, 8, 8, 8, cx - headW / 2, topY, headW, headH);
           drawUV(img, 56, 8, 8, 8, cx - headW / 2 - 2, topY - 2, headW + 4, headH + 4);
-          // Torso Back + Jacket Back
           drawUV(img, 32, 20, 8, 12, bodyX, bodyY, bodyW, bodyH);
           if (isModern) drawUV(img, 32, 36, 8, 12, bodyX, bodyY, bodyW, bodyH);
-          // Arms Back
           const aw = isSlim ? 3 : 4;
           const armBackX = isSlim ? 51 : 52;
           drawUV(img, armBackX, 20, aw, 12, bodyX + bodyW, bodyY, armW, armH);
@@ -1201,7 +1237,6 @@
           } else {
             drawUV(img, 52, 20, 4, 12, bodyX - armW, bodyY, armW, armH);
           }
-          // Legs Back
           drawUV(img, 12, 20, 4, 12, bodyX + legW, legsY, legW, legH);
           if (isModern) {
             drawUV(img, 12, 36, 4, 12, bodyX + legW, legsY, legW, legH);
@@ -1212,59 +1247,41 @@
           }
         }
       } else {
-        // Authentic Pixel-Grid Preset Rendering (Exact MC Proportions)
-        const px = (x, y, w, h, color) => {
-          ctx.fillStyle = color;
-          ctx.fillRect(x, y, w, h);
-        };
-
-        // Head (8x8)
+        const px = (x, y, w, h, color) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
         px(cx - headW / 2, topY, headW, headH, skin.skin);
         if (angle === 'front') {
           px(cx - headW / 2, topY, headW, 2 * S, skin.hair);
           px(cx - headW / 2, topY + 2 * S, S, S, skin.hair);
           px(cx + headW / 2 - S, topY + 2 * S, S, S, skin.hair);
-          // Classic MC Eyes (2x1 each)
           px(cx - 3 * S, topY + 4 * S, S, S, '#ffffff');
           px(cx - 2 * S, topY + 4 * S, S, S, skin.accent);
           px(cx + S, topY + 4 * S, S, S, skin.accent);
           px(cx + 2 * S, topY + 4 * S, S, S, '#ffffff');
-          // Subtle Nose & Mouth
           px(cx - S, topY + 5 * S, 2 * S, S, 'rgba(0,0,0,0.16)');
           px(cx - S, topY + 6 * S, 2 * S, S, 'rgba(0,0,0,0.22)');
         } else {
           px(cx - headW / 2, topY, headW, 6 * S, skin.hair);
           px(cx - headW / 2 + S, topY + 6 * S, 6 * S, S, skin.hair);
         }
-
-        // Torso (8x12)
         px(bodyX, bodyY, bodyW, bodyH, skin.shirt);
         px(bodyX, bodyY, bodyW, 2 * S, skin.accent);
         if (angle === 'front') {
           px(bodyX + 3 * S, bodyY, 2 * S, S, skin.skin);
           px(bodyX, bodyY + 10 * S, bodyW, 2 * S, skin.accent);
         }
-
-        // Arms (4x12 or 3x12)
         px(bodyX - armW, bodyY, armW, 5 * S, skin.shirt);
         px(bodyX - armW, bodyY, armW, S, skin.accent);
         px(bodyX - armW, bodyY + 5 * S, armW, 7 * S, skin.skin);
-
         px(bodyX + bodyW, bodyY, armW, 5 * S, skin.shirt);
         px(bodyX + bodyW, bodyY, armW, S, skin.accent);
         px(bodyX + bodyW, bodyY + 5 * S, armW, 7 * S, skin.skin);
-
-        // Legs (4x12 each)
         px(bodyX, legsY, legW, 10 * S, skin.pants);
         px(bodyX + legW, legsY, legW, 10 * S, skin.pants);
-        // Subtle seam between legs
         px(cx - 1, legsY, 2, 10 * S, 'rgba(0,0,0,0.25)');
-        // Shoes (2px high)
         px(bodyX, legsY + 10 * S, legW, 2 * S, '#18181b');
         px(bodyX + legW, legsY + 10 * S, legW, 2 * S, '#18181b');
       }
 
-      // Authentic 10x16 Back View Cape
       if (angle === 'back' && hasCape) {
         const capeW = 10 * S;
         const capeH = 16 * S;
@@ -1272,15 +1289,11 @@
         const capeY = bodyY + 1;
         if (state.customCapeImg) {
           const isSheet = state.customCapeImg.width >= 64 && state.customCapeImg.height >= 32;
-          if (isSheet) {
-            drawUV(state.customCapeImg, 1, 1, 10, 16, capeX, capeY, capeW, capeH);
-          } else {
-            ctx.drawImage(state.customCapeImg, capeX, capeY, capeW, capeH);
-          }
+          if (isSheet) drawUV(state.customCapeImg, 1, 1, 10, 16, capeX, capeY, capeW, capeH);
+          else ctx.drawImage(state.customCapeImg, capeX, capeY, capeW, capeH);
         } else {
           ctx.fillStyle = cape.bg;
           ctx.fillRect(capeX, capeY, capeW, capeH);
-          // Border & Top/Bottom MC cape trim
           ctx.strokeStyle = 'rgba(0,0,0,0.35)';
           ctx.lineWidth = 2;
           ctx.strokeRect(capeX + 1, capeY + 1, capeW - 2, capeH - 2);
@@ -1299,10 +1312,8 @@
     function renderAllPreviews() {
       drawCharacterToCanvas('skinPreviewCanvas', state.skinAngle);
       drawCharacterToCanvas('capePreviewCanvas', 'back');
-
       const skin = presetSkins.find(s => s.id === state.selectedSkinId) || presetSkins[0];
       const cape = presetCapes.find(c => c.id === state.selectedCapeId) || presetCapes[0];
-
       document.getElementById('skinModelTag').textContent = state.skinModel === 'slim' ? 'Slim (Alex 3px)' : 'Classic (Steve 4px)';
       document.getElementById('homeModelBadge').textContent = state.skinModel === 'slim' ? 'Slim (3px)' : 'Classic (4px)';
       document.getElementById('homeSkinBadge').textContent = state.customSkinImg ? 'Custom PNG' : skin.name;
@@ -1361,9 +1372,6 @@
       });
     }
 
-    // =====================================
-    // Versions List (Search + Filter)
-    // =====================================
     function getTypeBadgeStyle(type) {
       switch (type) {
         case 'Release': return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
@@ -1383,15 +1391,12 @@
         const matchSearch = !q || v.name.toLowerCase().includes(q) || v.id.toLowerCase().includes(q) || v.type.toLowerCase().includes(q);
         return matchType && matchSearch;
       });
-
       document.getElementById('versionsResultCount').textContent = filtered.length;
       grid.innerHTML = '';
-
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-zinc-400 text-sm">لا توجد إصدارات مطابقة للبحث "${state.versionSearch}".</div>`;
         return;
       }
-
       filtered.forEach(v => {
         const selected = state.version === v.id;
         const card = document.createElement('div');
@@ -1412,7 +1417,6 @@
         `;
         grid.appendChild(card);
       });
-
       grid.querySelectorAll('.select-ver-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.version = btn.dataset.ver;
@@ -1424,9 +1428,6 @@
       });
     }
 
-    // =====================================
-    // Accounts Management
-    // =====================================
     function renderAccountsList() {
       const grid = document.getElementById('accountsListGrid');
       grid.innerHTML = '';
@@ -1455,7 +1456,6 @@
         `;
         grid.appendChild(card);
       });
-
       grid.querySelectorAll('.switch-acc-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.username = btn.dataset.name;
@@ -1465,7 +1465,6 @@
           appendLog(`[Auth] Switched active profile to ${state.username}`, 'text-emerald-400');
         });
       });
-
       grid.querySelectorAll('.del-acc-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = Number(btn.dataset.id);
@@ -1481,9 +1480,6 @@
       });
     }
 
-    // =====================================
-    // Mods Management
-    // =====================================
     function renderModsList() {
       const grid = document.getElementById('modsListGrid');
       grid.innerHTML = '';
@@ -1506,9 +1502,7 @@
         `;
         grid.appendChild(card);
       });
-
       document.getElementById('homeModsBadge').textContent = `${activeCount} / ${modsList.length} Active`;
-
       grid.querySelectorAll('.toggle-mod-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const mod = modsList.find(x => x.id === Number(btn.dataset.mod));
@@ -1523,7 +1517,12 @@
     // =====================================
     // Event Listeners
     // =====================================
-    // RAM slider
+    document.getElementById('homeUsernameInput').addEventListener('input', e => {
+      const val = e.target.value.trim() || 'LoueyXD';
+      state.username = val;
+      syncUserUI();
+    });
+
     document.getElementById('ramSlider').addEventListener('input', e => {
       state.ram = e.target.value;
       document.getElementById('ramValueText').textContent = `${state.ram} GB`;
@@ -1533,7 +1532,6 @@
       if (bottomRam) bottomRam.textContent = `RAM: ${state.ram} GB`;
     });
 
-    // Bottom Bar Play Button triggers main Play Button
     const bottomPlayBtn = document.getElementById('bottomPlayBtn');
     if (bottomPlayBtn) {
       bottomPlayBtn.addEventListener('click', () => {
@@ -1541,6 +1539,7 @@
         document.getElementById('playBtn').click();
       });
     }
+
     document.getElementById('quickVersionSelect').addEventListener('change', e => {
       state.version = e.target.value;
       syncVersionUI();
@@ -1549,13 +1548,11 @@
       appendLog(`[Version] Switched to ${state.version}`, 'text-emerald-400');
     });
 
-    // Microsoft placeholder button
     document.getElementById('msLoginBtn').addEventListener('click', () => {
-      showToast('ربط Microsoft OAuth يتطلب نسخة سطح المكتب (Electron/Tauri)', 'info');
-      appendLog('[Auth] Microsoft OAuth ready to connect in desktop build.', 'text-sky-400');
+      showToast('ربط Microsoft OAuth سيتم إضافته في تحديث قادم', 'info');
+      appendLog('[Auth] Microsoft OAuth placeholder clicked.', 'text-sky-400');
     });
 
-    // Console Logs controls
     document.getElementById('clearLogsBtn').addEventListener('click', () => {
       document.getElementById('consoleLogBox').innerHTML = '';
       appendLog('[LoueyXD] Console cleared.', 'text-zinc-500');
@@ -1567,7 +1564,7 @@
       box.classList.toggle('max-h-[480px]', state.logsExpanded);
     });
 
-    // Launch Button Simulation
+    // Launch Button (Real Electron IPC or Browser Preview Simulation)
     document.getElementById('playBtn').addEventListener('click', () => {
       if (state.isLaunching) return;
       state.isLaunching = true;
@@ -1584,13 +1581,31 @@
       btnText.textContent = 'جاري تشغيل Minecraft...';
       wrap.classList.remove('hidden');
       wrap.classList.add('flex');
+      bar.style.width = '5%';
+      pct.textContent = '5%';
+      status.textContent = 'جاري الاتصال بمحرك التشغيل...';
 
+      if (ipcRenderer) {
+        const javaPath = (document.getElementById('javaPathInput')?.value || '').trim();
+        const fullscreen = Boolean(document.getElementById('fullscreenToggle')?.checked);
+        appendLog(`[Electron] Launching Minecraft ${state.version} as ${state.username} (${state.ram}GB RAM)...`, 'text-emerald-400');
+        ipcRenderer.send('launch-game', {
+          username: state.username,
+          version: state.version,
+          ram: Number(state.ram),
+          javaPath,
+          fullscreen,
+        });
+        return;
+      }
+
+      // Fallback simulation when previewing in browser
       const steps = [
         { p: 20, msg: 'التحقق من ملفات Java والحساب...', log: `[Auth] Logging in as ${state.username}...`, color: 'text-zinc-300' },
         { p: 45, msg: `تجهيز الإصدار ${state.version}...`, log: `[Assets] Loading version ${state.version}...`, color: 'text-sky-400' },
         { p: 72, msg: 'تطبيق السكن والكاب والمودات...', log: `[Cosmetics] Skin(${state.skinModel}) + Cape(${state.selectedCapeId})`, color: 'text-emerald-300' },
         { p: 92, msg: `تشغيل JVM مع ${state.ram}GB RAM...`, log: `[JVM] -Xmx${state.ram}G -Xms2G`, color: 'text-amber-300' },
-        { p: 100, msg: 'تم تشغيل اللعبة بنجاح!', log: `[Success] Minecraft ${state.version} launched!`, color: 'text-emerald-400' },
+        { p: 100, msg: 'تم تشغيل اللعبة بنجاح! (معاينة متصفح)', log: `[Preview] Launch complete for ${state.version}.`, color: 'text-emerald-400' },
       ];
 
       let i = 0;
@@ -1603,13 +1618,8 @@
         i++;
         if (i >= steps.length) {
           clearInterval(timer);
-          showToast(`تم تشغيل ${state.version} بنجاح!`);
-          setTimeout(() => {
-            state.isLaunching = false;
-            btn.classList.remove('opacity-80');
-            btnIcon.className = 'fa-solid fa-play';
-            btnText.textContent = 'تشغيل اللعبة — PLAY';
-          }, 1200);
+          showToast(`تم تشغيل ${state.version} (وضع المعاينة)`);
+          setTimeout(resetPlayButton, 1200);
         }
       }, 600);
     });
@@ -1715,8 +1725,8 @@
 
     // Settings buttons
     document.getElementById('autoDetectJavaBtn').addEventListener('click', () => {
-      document.getElementById('javaPathInput').value = 'C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.5\\bin\\javaw.exe';
-      showToast('تم اكتشاف Java 21 تلقائياً');
+      document.getElementById('javaPathInput').value = '';
+      showToast('تم تفعيل الاكتشاف التلقائي لـ Java عند التشغيل');
     });
     document.getElementById('checkUpdateBtn').addEventListener('click', () => {
       showToast('أنت تستخدم أحدث إصدار من GitHub (v2.5.0)', 'info');
@@ -1736,6 +1746,10 @@
       renderAccountsList();
       renderModsList();
       renderAllPreviews();
+
+      if (ipcRenderer) {
+        appendLog('[Core] Connected to Electron Minecraft Engine.', 'text-emerald-400');
+      }
 
       // SKLauncher First-Time Login Logic
       const loginOverlay = document.getElementById('loginOverlay');
@@ -1788,7 +1802,7 @@
 
       if (loginMsActionBtn) {
         loginMsActionBtn.addEventListener('click', () => {
-          showToast('ربط Microsoft OAuth يتطلب نسخة سطح المكتب (Electron/Tauri)', 'info');
+          showToast('ربط Microsoft OAuth سيتم إضافته في تحديث قادم', 'info');
           appendLog('[Auth] Microsoft login triggered from welcome screen.', 'text-sky-400');
         });
       }
