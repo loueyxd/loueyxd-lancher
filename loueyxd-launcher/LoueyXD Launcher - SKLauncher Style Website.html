@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoueyXD Launcher — الموقع الرسمي (SKLauncher Style)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #090a0f;
+      color: #f4f4f5;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .mc-pixel { image-rendering: pixelated; }
+    .sk-hero-bg {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 15%, rgba(59, 130, 246, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(234, 179, 8, 0.14), transparent 50%),
+        linear-gradient(180deg, #0d1017 0%, #090a0f 100%);
+    }
+    .sk-grid {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .glass-card {
+      background: rgba(17, 19, 28, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .rainbow-bar {
+      background: linear-gradient(90deg, #ef4444, #22c55e, #eab308, #3b82f6, #a855f7, #ffffff);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Accent Stripe -->
+  <div class="h-1 w-full rainbow-bar"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#090a0f]/90 backdrop-blur-lg border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-green-600 to-blue-600 flex items-center justify-center shadow-lg border border-white/25">
+          <i class="fa-solid fa-cube text-white text-lg"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="font-black text-base tracking-tight text-white">LoueyXD</span>
+          <span class="block text-[10px] font-mono text-emerald-400">LAUNCHER • v2.5.0</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-zinc-300">
+        <a href="#features" class="hover:text-emerald-400 transition">المميزات</a>
+        <a href="#webplay" class="hover:text-amber-300 transition">لعب في المتصفح</a>
+        <a href="#download" class="hover:text-emerald-400 transition">التحميل</a>
+        <a href="#faq" class="hover:text-emerald-400 transition">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="langToggleBtn" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-200 transition cursor-pointer">
+          EN
+        </button>
+        <a href="#download" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20">
+          تحميل مجاني
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="sk-hero-bg sk-grid border-b border-white/10 py-14 sm:py-20 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-col gap-6 text-center lg:text-right items-center lg:items-start">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+        <i class="fa-solid fa-shield-check"></i>
+        <span>متوافق مع Windows • Java Edition</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+        لانشر <span class="text-emerald-400">LoueyXD</span><br />
+        لنسخة Minecraft Java
+      </h1>
+
+      <p class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
+        تجربة سريعة وبسيطة مستوحاة من SKLauncher: إدارة الإصدارات من Alpha حتى 1.21.6، دعم Fabric و Forge و OptiFine، معاينة السكنات والكابات، وسجل إطلاق واضح.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+        <a href="#download" class="px-7 py-3.5 rounded-xl bg-gradient-to-l from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-extrabold text-sm sm:text-base border-b-4 border-emerald-800 active:border-b-0 transition flex items-center gap-2.5 shadow-xl shadow-emerald-500/20">
+          <i class="fa-brands fa-windows text-lg"></i>
+          <span>تحميل Windows (.EXE)</span>
+        </a>
+        <button id="heroPlayDownloadBtn" type="button" class="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-sm sm:text-base border-b-4 border-amber-700 active:border-b-0 transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-play"></i>
+          <span>PLAY &amp; تحميل</span>
+        </button>
+        <a href="#webplay" class="px-5 py-3.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-extrabold text-sm sm:text-base transition flex items-center gap-2">
+          <i class="fa-solid fa-globe"></i>
+          <span>لعب في المتصفح</span>
+        </a>
+        <button id="copyBuildCmdBtn" class="px-5 py-3.5 rounded-xl glass-card hover:bg-white/10 text-zinc-200 font-bold text-sm transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-brands fa-github"></i>
+          <span>GitHub Actions Build</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-2 text-xs text-zinc-400 font-mono">
+        <span><i class="fa-solid fa-check text-emerald-400 ml-1"></i>Offline &amp; MS Ready</span>
+        <span><i class="fa-solid fa-check text-emerald-400 ml-1"></i>160+ Versions</span>
+        <span><i class="fa-solid fa-check text-emerald-400 ml-1"></i>Java 21 / 27</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Browser Play Section (Eaglercraft / Web) -->
+  <section id="webplay" class="py-14 px-4 sm:px-6 max-w-6xl mx-auto w-full">
+    <div class="glass-card rounded-3xl p-5 sm:p-8 border border-sky-500/25 flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 mb-2">
+            <i class="fa-solid fa-globe"></i>
+            Web Edition • بدون تثبيت
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">العب ماين كرافت في المتصفح</h2>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+            نسخة الويب تعمل عبر بوابات <strong>Eaglercraft</strong> (عادةً 1.8.8 أو 1.12.2 حسب توفر السيرفر). أما <strong>1.21.4</strong> فتحتاج اللانشر المكتبي (.exe).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="webClientSelect" class="bg-[#12141d] border border-white/15 text-xs font-mono font-bold text-sky-300 rounded-xl px-3 py-2.5 focus:outline-none">
+            <option value="https://eaglercraft.com/">Eaglercraft Portal (1.8.8)</option>
+            <option value="https://g.eags.us/eaglercraft/1.8.8/">Eags Mirror (1.8.8)</option>
+            <option value="https://eaglercraft.ir/">Eaglercraft IR</option>
+          </select>
+          <button id="startWebPlayBtn" type="button" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-zinc-950 font-black text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-play"></i>
+            <span>تشغيل الآن</span>
+          </button>
+          <button id="webFullscreenBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition cursor-pointer" title="ملء الشاشة">
+            <i class="fa-solid fa-expand"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="webPlayerFrameWrap" class="relative w-full h-[420px] sm:h-[520px] rounded-2xl overflow-hidden bg-black border border-white/10 flex items-center justify-center">
+        <div id="webPlayerPlaceholder" class="text-center p-6 max-w-md flex flex-col items-center gap-3">
+          <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-2xl border border-sky-500/30">
+            <i class="fa-solid fa-gamepad"></i>
+          </div>
+          <h3 class="text-base font-extrabold text-white">جاهز للعب في المتصفح</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            اضغط <strong>تشغيل الآن</strong> لتحميل نسخة الويب داخل الإطار. إذا حظر موقع خارجي العرض داخل iframe (X-Frame-Options)، يمكنك فتحه في تبويب جديد.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button id="placeholderStartBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs transition cursor-pointer">
+              بدء اللعب
+            </button>
+            <a id="openWebExternalLink" href="https://eaglercraft.com/" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition">
+              فتح في نافذة جديدة
+            </a>
+          </div>
+        </div>
+        <iframe id="webGameIframe" src="" class="hidden w-full h-full border-0" allow="fullscreen; pointer-lock" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto w-full">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">لماذا LoueyXD Launcher؟</h2>
+      <p class="text-sm text-zinc-400">كل ما تحتاجه لتشغيل ماين كرافت بسلاسة في واجهة عصرية خفيفة.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="glass-card rounded-2xl p-5 flex flex-col gap-2">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-cubes"></i></div>
+        <h3 class="font-extrabold text-white text-base">جميع الإصدارات والمودات</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">تصفح وبحث سريع بين Releases و Snapshots و Beta و Alpha بالإضافة إلى Fabric و Forge و OptiFine.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 flex flex-col gap-2">
+        <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-lg"><i class="fa-solid fa-shirt"></i></div>
+        <h3 class="font-extrabold text-white text-base">سكنات وكابات مباشرة</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">معاينة فورية للسكن (Classic/Slim) والكاب من الأمام والخلف مع دعم رفع ملفات PNG.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 flex flex-col gap-2">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-terminal"></i></div>
+        <h3 class="font-extrabold text-white text-base">سجل إطلاق وتشخيص فوري</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">عرض مباشر لرسائل Java و Logs لتحديد أي مشكلة بسرعة وتخصيص الذاكرة RAM.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download Section -->
+  <section id="download" class="py-14 px-4 sm:px-6 max-w-5xl mx-auto w-full">
+    <div class="glass-card rounded-3xl p-6 sm:p-10 border border-emerald-500/25 flex flex-col gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">تحميل LoueyXD Launcher</h2>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">الإصدار 2.5.0 • يتطلب تثبيت Java 21 أو أحدث لإصدارات 1.21+</p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Stable Release</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-black/50 border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-white font-extrabold"><i class="fa-brands fa-windows text-sky-400 text-xl"></i> Windows Installer</div>
+            <p class="text-xs text-zinc-400 mt-1">ملف Setup (.exe) من Artifacts في GitHub Actions.</p>
+          </div>
+          <button data-dl="LoueyXD-Launcher-Setup-2.5.0.exe" class="dl-btn w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs transition cursor-pointer">
+            تنزيل (.exe)
+          </button>
+        </div>
+
+        <div class="bg-black/50 border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-white font-extrabold"><i class="fa-brands fa-java text-amber-400 text-xl"></i> Java 21 / 27</div>
+            <p class="text-xs text-zinc-400 mt-1">ضروري لتشغيل إصدارات Minecraft 1.21.4 و 1.21.6.</p>
+          </div>
+          <a href="https://www.oracle.com/java/technologies/downloads/#java21" target="_blank" rel="noopener noreferrer"
+            class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs transition text-center block">
+            موقع Oracle الرسمي
+          </a>
+        </div>
+
+        <div class="bg-black/50 border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-white font-extrabold"><i class="fa-brands fa-github text-purple-400 text-xl"></i> Source &amp; Workflow</div>
+            <p class="text-xs text-zinc-400 mt-1">ملف <code>build.yml</code> لبناء النسخة تلقائياً على GitHub.</p>
+          </div>
+          <button id="copyWorkflowBtn" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs transition cursor-pointer">
+            نسخ أمر البناء
+          </button>
+        </div>
+      </div>
+
+      <div id="statusBanner" class="hidden rounded-xl px-4 py-3 text-xs font-bold bg-emerald-500/15 border border-emerald-500/30 text-emerald-200"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-12 px-4 sm:px-6 max-w-4xl mx-auto w-full flex flex-col gap-3">
+    <h2 class="text-xl sm:text-2xl font-black text-white mb-2">الأسئلة الشائعة</h2>
+    <div class="glass-card rounded-2xl p-4">
+      <h3 class="text-sm font-extrabold text-emerald-300">لماذا يظهر خطأ "java is not recognized"؟</h3>
+      <p class="text-xs text-zinc-300 mt-1 leading-relaxed">لأن Java غير مثبتة أو غير مضافة في متغيرات النظام. ثبّت Java ثم أعد فتح اللانشر.</p>
+    </div>
+    <div class="glass-card rounded-2xl p-4">
+      <h3 class="text-sm font-extrabold text-emerald-300">لماذا تظهر شاشة بيضاء عند أول تشغيل لـ 1.21.4؟</h3>
+      <p class="text-xs text-zinc-300 mt-1 leading-relaxed">هذا طبيعي أثناء تهيئة الرسوميات لأول مرة؛ انتظر دقيقة أو دقيقتين ولا تغلق النافذة.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-white/10 py-6 px-4 text-center text-xs text-zinc-500">
+    LoueyXD Launcher • واجهة تعريفية مستوحاة من SKLauncher
+  </footer>
+
+  <script>
+    const banner = document.getElementById('statusBanner');
+    function notify(msg) {
+      banner.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function downloadLauncherPackage(filename, user, ver) {
+      const content = [
+        '@echo off',
+        'chcp 65001 >nul',
+        'title LoueyXD Launcher v2.5.0',
+        'echo ==========================================',
+        `echo   LoueyXD Launcher - Player: ${user}`,
+        `echo   Selected Version: ${ver}`,
+        'echo ==========================================',
+        'echo [1/2] Checking Java...',
+        'java -version',
+        'echo [2/2] Download the official .exe artifact from GitHub Actions if not installed.',
+        'pause'
+      ].join('\r\n');
+
+      const blob = new Blob([content], { type: 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function triggerPlayAndDownload() {
+      const user = 'LoueyXD';
+      const ver = '1.21.4';
+
+      const safeFile = `LoueyXD-Launcher-${ver}-Starter.bat`;
+      downloadLauncherPackage(safeFile, user, ver);
+      notify(`بدأ تحميل ملف التشغيل ${safeFile} للإصدار ${ver}. (المتصفح لا يشغّل ملفات .exe مباشرة لأسباب أمنية، لذا يتم تنزيل حزمة البدء).`);
+    }
+
+    document.getElementById('heroPlayDownloadBtn').addEventListener('click', triggerPlayAndDownload);
+
+    document.querySelectorAll('.dl-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const user = 'LoueyXD';
+        const ver = '1.21.4';
+        const starterName = 'LoueyXD-Launcher-Setup-2.5.0-Starter.bat';
+        downloadLauncherPackage(starterName, user, ver);
+        notify(`تم تنزيل ${starterName}. للحصول على ملف ${btn.dataset.dl} الرسمي، راجع تبويب Actions في GitHub.`);
+      });
+    });
+
+    function copyText(txt, label) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      notify(`${label}: ${txt}`);
+    }
+
+    document.getElementById('copyBuildCmdBtn').addEventListener('click', () => {
+      copyText('npm run build', 'تم نسخ أمر البناء');
+    });
+    document.getElementById('copyWorkflowBtn').addEventListener('click', () => {
+      copyText('electron-builder --win', 'تم نسخ أمر Electron Builder');
+    });
+
+    // Browser Play (Eaglercraft iframe controls)
+    const webClientSelect = document.getElementById('webClientSelect');
+    const webGameIframe = document.getElementById('webGameIframe');
+    const webPlayerPlaceholder = document.getElementById('webPlayerPlaceholder');
+    const openWebExternalLink = document.getElementById('openWebExternalLink');
+
+    function startWebGame() {
+      const url = webClientSelect.value;
+      openWebExternalLink.href = url;
+      webPlayerPlaceholder.classList.add('hidden');
+      webGameIframe.classList.remove('hidden');
+      webGameIframe.src = url;
+      notify(`جاري تحميل نسخة الويب من ${url}... إذا لم يظهر الإطار بسبب حماية الموقع، اضغط "فتح في نافذة جديدة".`);
+    }
+
+    webClientSelect.addEventListener('change', () => {
+      openWebExternalLink.href = webClientSelect.value;
+      if (!webGameIframe.classList.contains('hidden')) {
+        webGameIframe.src = webClientSelect.value;
+      }
+    });
+
+    document.getElementById('startWebPlayBtn').addEventListener('click', startWebGame);
+    document.getElementById('placeholderStartBtn').addEventListener('click', startWebGame);
+
+    document.getElementById('webFullscreenBtn').addEventListener('click', () => {
+      const wrap = document.getElementById('webPlayerFrameWrap');
+      if (wrap && wrap.requestFullscreen) {
+        wrap.requestFullscreen().catch(() => {});
+      }
+    });
+
+    let isEn = false;
+    document.getElementById('langToggleBtn').addEventListener('click', function () {
+      isEn = !isEn;
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+      document.documentElement.lang = isEn ? 'en' : 'ar';
+      this.textContent = isEn ? 'AR' : 'EN';
+    });
+  </script>
+</body>
+</html>
