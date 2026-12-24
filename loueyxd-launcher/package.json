@@ -1,0 +1,41 @@
+{
+  "name": "loueyxd-launcher",
+  "version": "2.5.0",
+  "description": "LoueyXD Custom Minecraft Java Edition Launcher",
+  "main": "main.js",
+  "author": "LoueyXD",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "dependencies": {
+    "minecraft-launcher-core": "^3.18.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.loueyxd.launcher",
+    "productName": "LoueyXD Launcher",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "loueyxd_launcher.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "LoueyXD-Launcher-Setup-${version}.${ext}"
+    }
+  }
+}
