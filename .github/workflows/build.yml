@@ -1,0 +1,34 @@
+name: Build LoueyXD Launcher (.exe)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: loueyxd-launcher
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Windows Installer (.exe)
+        run: npm run build
+
+      - name: Upload LoueyXD Launcher EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: LoueyXD-Launcher-Windows-EXE
+          path: loueyxd-launcher/dist/*.exe
