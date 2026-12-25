@@ -3,1810 +3,1298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LoueyXD Launcher - Minecraft Java Edition</title>
-  <!-- Tailwind CSS -->
+  <title>LoueyXD Launcher</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cairo & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Cairo', 'Inter', 'sans-serif'],
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-          },
-          colors: {
-            obsidian: {
-              950: '#09090b',
-              900: '#101014',
-              850: '#16161d',
-              800: '#1e1e28',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
-    * { box-sizing: border-box; }
     body {
+      font-family: 'Cairo', 'Inter', sans-serif;
       background-color: #09090b;
       color: #f4f4f5;
-      font-family: 'Cairo', 'Inter', sans-serif;
-      overflow-x: hidden;
+      overflow: hidden;
     }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #101014; }
-    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #10b981; }
-
-    /* Glassmorphism Panel */
-    .glass-panel {
-      background: rgba(15, 15, 20, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 8px 30px -12px rgba(0, 0, 0, 0.75);
-    }
-
-    /* Multi-color Rainbow Accent Bar (Red, Green, Yellow, Black, Blue, White) */
-    .color-strip {
-      background: linear-gradient(90deg, #ef4444 0%, #22c55e 20%, #eab308 40%, #09090b 60%, #3b82f6 80%, #ffffff 100%);
-    }
-
-    /* Subtle Hero Grid Background with Red, Green, Yellow, Blue accents */
-    .hero-grid {
-      background-image:
-        radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.25), transparent 40%),
-        radial-gradient(circle at 50% 10%, rgba(234, 179, 8, 0.20), transparent 38%),
-        radial-gradient(circle at 15% 80%, rgba(59, 130, 246, 0.28), transparent 42%),
-        radial-gradient(circle at 80% 85%, rgba(34, 197, 94, 0.24), transparent 40%),
-        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26px 26px, 26px 26px;
-    }
-
-    /* Pixelated Canvas */
     .mc-pixel { image-rendering: pixelated; }
-
-    /* Range Slider */
-    input[type="range"].mc-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      border-radius: 9999px;
-      background: #27272a;
-      outline: none;
+    .glass-panel {
+      background: rgba(17, 17, 23, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    input[type="range"].mc-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 6px;
-      background: #10b981;
-      border: 2px solid #ecfdf5;
-      cursor: pointer;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
-      transition: transform 0.15s ease;
-    }
-    input[type="range"].mc-slider::-webkit-slider-thumb:hover { transform: scale(1.12); }
-
-    /* Play Button Glow */
-    .play-btn-glow {
-      box-shadow: 0 10px 30px -6px rgba(16, 185, 129, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-    .play-btn-glow:hover {
-      box-shadow: 0 14px 36px -6px rgba(16, 185, 129, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    }
-
-    /* Smooth Tab Fade */
-    @keyframes tabFade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .tab-animate { animation: tabFade 0.22s ease forwards; }
-
-    /* Toast */
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .toast-anim { animation: toastIn 0.24s ease forwards; }
-
-    /* Toggle Switch */
-    .toggle-dot { transition: transform 0.2s ease; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.28); }
   </style>
 </head>
-<body class="min-h-screen w-full flex flex-col lg:flex-row bg-obsidian-950 text-white selection:bg-blue-500 selection:text-white">
+<body class="h-screen w-screen flex bg-[#09090b] text-zinc-100 select-none">
 
-  <!-- Top Multi-color Stripe -->
-  <div class="fixed top-0 left-0 right-0 h-1 z-50 color-strip"></div>
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed bottom-5 left-5 z-50 px-4 py-3 rounded-xl bg-zinc-900 border border-indigo-500/40 text-indigo-200 text-xs font-extrabold shadow-2xl"></div>
 
-  <!-- SKLauncher Style First-Time Login Overlay -->
-  <div id="loginOverlay" class="fixed inset-0 z-[60] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="relative w-full max-w-md rounded-2xl bg-[#101015] border-2 border-white/15 shadow-2xl overflow-hidden">
-      <div class="h-1.5 w-full color-strip"></div>
-      <div class="p-6 sm:p-7 flex flex-col gap-5">
-        <!-- Brand Header -->
-        <div class="flex flex-col items-center text-center gap-2">
-          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-500 via-yellow-400 to-blue-600 flex items-center justify-center shadow-lg border-2 border-white/80">
-            <svg class="w-8 h-8 text-black" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3l6.8 3.7L12 11.7 5.2 8 12 4.3zM5 9.8l6 3.3v6.5l-6-3.3V9.8zm8 9.8v-6.5l6-3.3v6.5l-6 3.3z"/>
-            </svg>
+  <!-- Sidebar Navigation (SKlauncher Style) -->
+  <aside class="w-[72px] shrink-0 bg-[#101116] border-l border-white/10 flex flex-col items-center py-4 justify-between">
+    <div class="flex flex-col items-center gap-3 w-full">
+      <button type="button" data-tab="home" class="sidebar-btn w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-black flex items-center justify-center shadow-lg shadow-indigo-500/20 cursor-pointer transition" title="الرئيسية">
+        <i class="fa-solid fa-cube text-lg"></i>
+      </button>
+
+      <div class="w-8 h-px bg-white/10 my-1"></div>
+
+      <button type="button" data-tab="home" class="quick-nav-btn w-11 h-11 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 flex items-center justify-center transition cursor-pointer" title="الرئيسية">
+        <i class="fa-solid fa-house text-base"></i>
+      </button>
+      <button type="button" data-tab="library" class="quick-nav-btn w-11 h-11 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent flex items-center justify-center transition cursor-pointer" title="Library">
+        <i class="fa-solid fa-box-archive text-base"></i>
+      </button>
+      <button type="button" data-tab="mods" class="quick-nav-btn w-11 h-11 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent flex items-center justify-center transition cursor-pointer" title="Content Hub">
+        <i class="fa-solid fa-cubes text-base"></i>
+      </button>
+      <button type="button" data-tab="versions" class="quick-nav-btn w-11 h-11 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent flex items-center justify-center transition cursor-pointer" title="الإصدارات">
+        <i class="fa-solid fa-layer-group text-base"></i>
+      </button>
+      <button type="button" data-tab="characters" class="quick-nav-btn w-11 h-11 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent flex items-center justify-center transition cursor-pointer" title="الشخصيات">
+        <i class="fa-solid fa-shirt text-base"></i>
+      </button>
+    </div>
+
+    <button type="button" data-tab="settings" class="quick-nav-btn w-11 h-11 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent flex items-center justify-center transition cursor-pointer" title="Settings">
+      <i class="fa-solid fa-gear text-base"></i>
+    </button>
+  </aside>
+
+  <!-- Workspace Column (Header + Scrollable Main) -->
+  <div class="flex-1 min-w-0 h-full flex flex-col overflow-hidden">
+    <header class="h-14 shrink-0 px-5 bg-[#0d0e13] border-b border-white/10 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="font-black text-sm text-white">LoueyXD <span class="text-indigo-400">Launcher</span></span>
+        <span id="headerVersionBadge" class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-extrabold">1.21.4</span>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs relative">
+        <span id="headerRamBadge" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300 font-bold">4 GB</span>
+        <button id="accountSwitcherBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/35 text-indigo-200 font-extrabold flex items-center gap-2 cursor-pointer transition">
+          <i class="fa-solid fa-user-astronaut text-indigo-300"></i>
+          <span id="headerUserBadge">LoueyXD</span>
+          <i class="fa-solid fa-chevron-down text-[10px] opacity-75"></i>
+        </button>
+
+        <!-- Account Switcher Dropdown (SKlauncher Style) -->
+        <div id="accountSwitcherDropdown" class="hidden absolute top-11 left-0 z-50 w-72 rounded-2xl bg-[#13141b] border border-white/15 shadow-2xl p-3 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-black flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-user text-xs"></i>
+              </div>
+              <div class="min-w-0">
+                <p id="activeAccountNameLabel" class="text-xs font-black text-white truncate">LoueyXD</p>
+                <p id="activeAccountTypeLabel" class="text-[10px] text-emerald-400">Offline account</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">Active</span>
           </div>
-          <h2 class="text-xl font-extrabold text-white mt-1">
-            مرحباً بك في <span class="text-red-400">Louey</span><span class="text-yellow-400">XD</span> <span class="text-blue-400">Launcher</span>
-          </h2>
-          <p class="text-xs text-zinc-400">سجّل دخولك للبدء في لعب Minecraft Java Edition</p>
-        </div>
 
-        <!-- Account Mode Switch (SKLauncher Style) -->
-        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/60 border border-white/10">
-          <button id="loginTabOffline" type="button" class="py-2 rounded-lg text-xs font-bold bg-green-600 text-white transition cursor-pointer">
-            <i class="fa-solid fa-user ml-1"></i> Offline / اسم فقط
-          </button>
-          <button id="loginTabMs" type="button" class="py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer">
-            <i class="fa-brands fa-microsoft ml-1"></i> Microsoft
-          </button>
-        </div>
-
-        <!-- Offline Login Form -->
-        <form id="offlineLoginForm" class="flex flex-col gap-3.5">
-          <div class="flex flex-col gap-1.5">
-            <label for="loginUsernameInput" class="text-xs font-bold text-zinc-300">اسم اللاعب (Username)</label>
-            <input id="loginUsernameInput" type="text" maxlength="16" placeholder="مثال: LoueyXD" value="LoueyXD" required
-              class="w-full rounded-xl bg-black/80 border border-white/15 px-4 py-3 text-sm font-bold text-white focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/25" />
+          <div class="flex flex-col gap-1">
+            <span class="text-[10px] font-extrabold text-zinc-500 px-1 tracking-wider">OTHER ACCOUNTS</span>
+            <div id="otherAccountsList" class="flex flex-col gap-1 max-h-40 overflow-y-auto custom-scroll"></div>
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-extrabold text-sm border-b-4 border-green-800 active:border-b-0 transition cursor-pointer">
-            دخول إلى اللانشر (PLAY)
-          </button>
-        </form>
 
-        <!-- Microsoft Login Panel -->
-        <div id="msLoginPanel" class="hidden flex-col gap-3.5 text-center">
-          <p class="text-xs text-zinc-300 leading-relaxed bg-blue-500/10 border border-blue-500/30 rounded-xl p-3">
-            يتيح لك حساب <strong class="text-blue-400">Microsoft</strong> الدخول إلى السيرفرات الرسمية مثل Hypixel ومزامنة سكنك الرسمي.
-          </p>
-          <button id="loginMsActionBtn" type="button" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm border-b-4 border-blue-900 active:border-b-0 transition cursor-pointer flex items-center justify-center gap-2">
-            <i class="fa-brands fa-microsoft"></i>
-            تسجيل الدخول عبر Microsoft
+          <button id="openAddAccountModalBtn" type="button" class="w-full py-2 rounded-xl bg-white/5 hover:bg-indigo-500/20 border border-white/10 hover:border-indigo-400/40 text-zinc-200 hover:text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition">
+            <i class="fa-solid fa-plus"></i>
+            <span>Add account</span>
           </button>
         </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Tabs Container -->
+    <main class="flex-1 overflow-y-auto custom-scroll p-5">
+
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="tab-section flex flex-col gap-5 max-w-6xl mx-auto">
+        <div class="glass-panel rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-gradient-to-br from-indigo-950/40 via-[#111117] to-[#111117]">
+          <div class="flex flex-col gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Ready to Play • Java Edition</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">مرحباً بك، <span id="heroUsername">LoueyXD</span></h2>
+            <p class="text-xs text-zinc-400 max-w-xl">شغّل ماين كرافت فوراً، أدر الـ Instances من Library، واستعرض 100+ مود ومودباك من Content Hub.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="quickVersionSelect" class="rounded-xl bg-black/60 border border-white/15 px-3.5 py-3 text-xs font-bold text-white focus:outline-none focus:border-indigo-400">
+              <option value="1.21.4">1.21.4 (Release)</option>
+              <option value="1.21.1">1.21.1 (Release)</option>
+              <option value="1.20.4">1.20.4 (Release)</option>
+              <option value="1.20.1">1.20.1 (Release)</option>
+              <option value="1.19.4">1.19.4 (Release)</option>
+              <option value="1.8.9">1.8.9 (Release)</option>
+            </select>
+            <button id="playBtn" type="button" class="px-8 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-zinc-950 font-black text-sm shadow-lg shadow-emerald-500/20 flex items-center gap-2 cursor-pointer transition">
+              <i class="fa-solid fa-play"></i>
+              <span>PLAY</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="glass-panel rounded-2xl p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-300">الذاكرة (RAM)</span>
+              <span id="ramValueText" class="text-xs font-black text-indigo-300">4 GB</span>
+            </div>
+            <input id="ramSlider" type="range" min="2" max="16" step="1" value="4" class="w-full accent-indigo-500 cursor-pointer" />
+            <p class="text-[11px] text-zinc-500">الموصى به: 4–6 GB للعب السلس مع المودات.</p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 flex flex-col gap-2">
+            <span class="text-xs font-bold text-zinc-300">المحتوى المثبّت</span>
+            <span id="installedCountText" class="text-2xl font-black text-white">0</span>
+            <p class="text-[11px] text-zinc-500">مودات ومودباكات مضافة من Content Hub.</p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 flex flex-col gap-2">
+            <span class="text-xs font-bold text-zinc-300">الإصدار النشط</span>
+            <span id="activeVersionCard" class="text-2xl font-black text-emerald-400">1.21.4</span>
+            <p class="text-[11px] text-zinc-500">يمكنك التغيير من تبويب الإصدارات.</p>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-zinc-200"><i class="fa-solid fa-terminal text-emerald-400 ml-1.5"></i>سجل الإطلاق (Logs)</span>
+            <button id="clearLogsBtn" type="button" class="text-[11px] text-zinc-400 hover:text-white cursor-pointer">مسح</button>
+          </div>
+          <div id="consoleLogBox" class="h-44 overflow-y-auto custom-scroll rounded-xl bg-black/70 border border-white/10 p-3 font-mono text-[11px] text-zinc-300 space-y-1">
+            <div class="text-emerald-400">[LoueyXD] Launcher initialized and ready.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LIBRARY -->
+      <section id="tab-library" class="tab-section hidden max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-8 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-2xl font-black text-white">Library</h2>
+                <p class="text-xs text-zinc-400">Manage your Minecraft instances</p>
+              </div>
+              <button id="openNewInstanceModalBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-black flex items-center gap-2 cursor-pointer transition">
+                <i class="fa-solid fa-plus"></i> New Instance
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="librarySearchInput" type="text" placeholder="Search instances..." class="flex-1 min-w-[200px] rounded-xl bg-[#13141b] border border-white/10 px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-400" />
+              <select id="librarySortSelect" class="rounded-xl bg-[#13141b] border border-white/10 px-3 py-2.5 text-xs font-bold text-zinc-200">
+                <option value="recent">Last Played</option>
+                <option value="name">Name</option>
+              </select>
+            </div>
+
+            <div id="libraryInstancesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+          </div>
+
+          <aside class="lg:col-span-4 glass-panel rounded-2xl p-4 flex flex-col gap-3">
+            <h3 class="text-xs font-black text-zinc-200 flex items-center gap-2"><i class="fa-regular fa-newspaper text-indigo-400"></i>News</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-bold text-white">Minecraft 1.21.4 Available</p>
+                <p class="text-[11px] text-zinc-400 mt-0.5">The Garden Awakens update is ready to play.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <p class="font-bold text-white">LoueyXD Content Hub</p>
+                <p class="text-[11px] text-zinc-400 mt-0.5">Browse 100+ Modpacks, Mods, Shaders & Resource Packs.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: CONTENT HUB -->
+      <section id="tab-mods" class="tab-section hidden max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-9 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-2xl font-black text-white">Content Hub</h2>
+                <p class="text-xs text-zinc-400">Find and install modpacks, mods, resource packs, and shaders (up to 100 results)</p>
+              </div>
+              <span id="hubResultsCount" class="text-xs font-bold text-indigo-300">0 results</span>
+            </div>
+
+            <div class="flex gap-2">
+              <input id="hubSearchInput" type="text" placeholder="Search modpacks, mods, shaders..." class="flex-1 rounded-xl bg-[#13141b] border border-white/10 px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-400" />
+              <button id="hubSearchBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-black cursor-pointer transition">بحث</button>
+            </div>
+
+            <div id="hubGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+          </div>
+
+          <aside class="lg:col-span-3 glass-panel rounded-2xl p-4 flex flex-col gap-4">
+            <h3 class="text-xs font-black text-zinc-200"><i class="fa-solid fa-filter text-indigo-400 ml-1.5"></i>Filters</h3>
+            <div class="flex flex-col gap-1.5">
+              <span class="text-[11px] font-bold text-zinc-400">CONTENT TYPE</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-type="modpack" class="hub-type-btn px-2.5 py-2 rounded-lg text-[11px] font-bold bg-indigo-500 text-white cursor-pointer">Modpack</button>
+                <button type="button" data-type="mod" class="hub-type-btn px-2.5 py-2 rounded-lg text-[11px] font-bold bg-white/5 text-zinc-300 cursor-pointer">Mod</button>
+                <button type="button" data-type="resourcepack" class="hub-type-btn px-2.5 py-2 rounded-lg text-[11px] font-bold bg-white/5 text-zinc-300 cursor-pointer">Resource Pack</button>
+                <button type="button" data-type="shader" class="hub-type-btn px-2.5 py-2 rounded-lg text-[11px] font-bold bg-white/5 text-zinc-300 cursor-pointer">Shader</button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <span class="text-[11px] font-bold text-zinc-400">INSTALLED (<span id="installedSidebarCount">0</span>)</span>
+              <div id="installedSidebarList" class="text-[11px] text-zinc-400 space-y-1"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 4: VERSIONS (ALL MOJANG VERSIONS) -->
+      <section id="tab-versions" class="tab-section hidden max-w-6xl mx-auto flex flex-col gap-4">
+        <div class="glass-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-black text-white">جميع إصدارات Minecraft (<span id="versionsTotalCount">0</span>)</h2>
+            <p class="text-xs text-zinc-400">قائمة حية من خادم Mojang الرسمي تشمل Release و Snapshot و Beta و Alpha.</p>
+          </div>
+          <button id="refreshVersionsBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-black flex items-center gap-2 cursor-pointer transition">
+            <i class="fa-solid fa-rotate"></i> تحديث القائمة
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="versionSearchInput" type="text" placeholder="ابحث عن إصدار (مثل 1.21.4 أو 25w...)" class="flex-1 min-w-[220px] rounded-xl bg-[#13141b] border border-white/10 px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400" />
+          <button type="button" data-vtype="all" class="ver-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950 cursor-pointer">الكل</button>
+          <button type="button" data-vtype="release" class="ver-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300 cursor-pointer">Release</button>
+          <button type="button" data-vtype="snapshot" class="ver-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300 cursor-pointer">Snapshot</button>
+          <button type="button" data-vtype="old_beta" class="ver-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300 cursor-pointer">Beta</button>
+          <button type="button" data-vtype="old_alpha" class="ver-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300 cursor-pointer">Alpha</button>
+        </div>
+
+        <div id="versionsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5"></div>
+      </section>
+
+      <!-- TAB 5: CHARACTERS (SKLAUNCHER 3D CUSTOMIZATION) -->
+      <section id="tab-characters" class="tab-section hidden max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 glass-panel rounded-2xl p-5 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-2xl font-black text-white">Customization</h2>
+                <p class="text-xs text-zinc-400">اختر شخصيتك أو أضف سكن PNG خاص بك مع الكاب.</p>
+              </div>
+              <button id="saveCharBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-black cursor-pointer transition">
+                <i class="fa-solid fa-check ml-1"></i> Apply / Save
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-extrabold text-zinc-300">Saved skins (<span id="savedSkinsCount">0</span>)</span>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label for="launcherSkinUpload" class="w-20 h-28 rounded-xl border border-dashed border-white/20 hover:border-indigo-400 bg-white/5 flex flex-col items-center justify-center gap-1 text-zinc-300 cursor-pointer transition">
+                  <i class="fa-solid fa-plus text-lg text-indigo-300"></i>
+                  <span class="text-[10px] font-bold">Add a skin</span>
+                </label>
+                <input id="launcherSkinUpload" type="file" accept="image/png" class="hidden" />
+                <div id="savedSkinsGrid" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-extrabold text-zinc-300">Default skins</span>
+              <div id="defaultSkinsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-zinc-400">Cape:</span>
+                <button type="button" data-cape="none" class="cape-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-200 cursor-pointer">None</button>
+                <button type="button" data-cape="cobalt" class="cape-btn px-3 py-1.5 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 text-blue-200 text-xs font-bold cursor-pointer">Cobalt</button>
+                <button type="button" data-cape="migrator" class="cape-btn px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-bold cursor-pointer">Migrator</button>
+                <button type="button" data-cape="loueyxd" class="cape-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold cursor-pointer">LoueyXD</button>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-zinc-200 cursor-pointer">
+                <input id="slimCheckbox" type="checkbox" class="w-4 h-4 accent-indigo-500 cursor-pointer" />
+                <span>Slim (3px)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 glass-panel rounded-2xl p-5 flex flex-col items-center gap-3">
+            <div class="w-full flex items-center justify-between">
+              <span class="text-xs font-extrabold text-zinc-200">Customization Preview</span>
+              <button id="toggleWalkBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold text-white cursor-pointer">مشي / إيقاف</button>
+            </div>
+            <div class="w-full h-[380px] rounded-2xl bg-[#0b0d13] border border-white/10 flex flex-col items-center justify-center">
+              <canvas id="charCanvas" width="280" height="330" class="mc-pixel"></canvas>
+              <span id="charInfoText" class="text-[11px] font-mono text-zinc-400 mt-1">Steve • Cape: loueyxd • Classic</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: SETTINGS (SKlauncher Style) -->
+      <section id="tab-settings" class="tab-section hidden max-w-5xl mx-auto">
+        <div class="glass-panel rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[520px]">
+          <aside class="md:col-span-3 bg-[#101116] border-l border-white/10 p-3 flex flex-col gap-1">
+            <h2 class="text-sm font-black text-white px-3 py-2">Settings</h2>
+            <button type="button" data-spane="general" class="settings-nav-btn w-full px-3 py-2.5 rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-500/35 text-xs font-bold flex items-center gap-2.5 cursor-pointer text-right">
+              <i class="fa-solid fa-gear"></i> General
+            </button>
+            <button type="button" data-spane="appearance" class="settings-nav-btn w-full px-3 py-2.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent text-xs font-bold flex items-center gap-2.5 cursor-pointer text-right">
+              <i class="fa-solid fa-palette"></i> Appearance
+            </button>
+            <button type="button" data-spane="java" class="settings-nav-btn w-full px-3 py-2.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent text-xs font-bold flex items-center gap-2.5 cursor-pointer text-right">
+              <i class="fa-solid fa-mug-hot"></i> Java Manager
+            </button>
+            <button type="button" data-spane="about" class="settings-nav-btn w-full px-3 py-2.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent text-xs font-bold flex items-center gap-2.5 cursor-pointer text-right">
+              <i class="fa-solid fa-circle-info"></i> About
+            </button>
+            <div class="mt-auto pt-4 px-3 text-[10px] text-zinc-500">
+              <p class="font-bold text-zinc-400">LoueyXD Launcher</p>
+              <p>v2.5.0 • Electron UI</p>
+            </div>
+          </aside>
+
+          <div class="md:col-span-9 p-6 flex flex-col gap-5">
+            <!-- General -->
+            <div id="spane-general" class="settings-pane flex flex-col gap-4">
+              <div>
+                <h3 class="text-xl font-black text-white">General</h3>
+                <p class="text-xs text-zinc-400">General application settings and preferences</p>
+              </div>
+              <div class="space-y-2.5">
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-bold text-white">Active Player Username</p>
+                    <p class="text-[11px] text-zinc-400">الاسم المستخدم عند تشغيل Minecraft</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="settingsUsernameInput" type="text" maxlength="16" class="w-36 rounded-lg bg-black/60 border border-white/15 px-3 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-indigo-400" />
+                    <button id="saveSettingsBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-black cursor-pointer">حفظ</button>
+                  </div>
+                </div>
+                <label class="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between cursor-pointer">
+                  <div>
+                    <p class="text-xs font-bold text-white">24-Hour Clock</p>
+                    <p class="text-[11px] text-zinc-400">Show times like 14:30 instead of 2:30 PM</p>
+                  </div>
+                  <input type="checkbox" class="w-4 h-4 accent-indigo-500 cursor-pointer" />
+                </label>
+                <label class="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between cursor-pointer">
+                  <div>
+                    <p class="text-xs font-bold text-white">Classic Version Names</p>
+                    <p class="text-[11px] text-zinc-400">Show versions like 26.1 as 1.26.1</p>
+                  </div>
+                  <input type="checkbox" class="w-4 h-4 accent-indigo-500 cursor-pointer" />
+                </label>
+                <label class="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between cursor-pointer">
+                  <div>
+                    <p class="text-xs font-bold text-white">Minimize to Tray</p>
+                    <p class="text-[11px] text-zinc-400">Keep LoueyXD Launcher running in background</p>
+                  </div>
+                  <input type="checkbox" checked class="w-4 h-4 accent-indigo-500 cursor-pointer" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Appearance -->
+            <div id="spane-appearance" class="settings-pane hidden flex flex-col gap-4">
+              <div>
+                <h3 class="text-xl font-black text-white">Appearance</h3>
+                <p class="text-xs text-zinc-400">تخصيص المظهر والوضع الداكن للانشر</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-300">
+                الوضع الداكن (SKlauncher Dark Theme) مفعّل حالياً بشكل افتراضي.
+              </div>
+            </div>
+
+            <!-- Java Manager -->
+            <div id="spane-java" class="settings-pane hidden flex flex-col gap-4">
+              <div>
+                <h3 class="text-xl font-black text-white">Java Manager</h3>
+                <p class="text-xs text-zinc-400">إدارة مسار Java والذاكرة المخصصة</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-300">
+                الذاكرة الحالية: <strong class="text-indigo-300">Configurable from Home tab (2GB - 16GB)</strong>
+              </div>
+            </div>
+
+            <!-- About -->
+            <div id="spane-about" class="settings-pane hidden flex flex-col gap-4">
+              <div>
+                <h3 class="text-xl font-black text-white">About LoueyXD Launcher</h3>
+                <p class="text-xs text-zinc-400">إصدار مخصص مع Content Hub و Library و Customization 3D</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-300">
+                الإصدار: <strong>v2.5.0</strong> — متوافق مع Minecraft Java Edition.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Account Modal -->
+  <div id="addAccountModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-sm rounded-2xl p-6 flex flex-col gap-4 border border-white/15">
+      <h3 class="text-lg font-black text-white">Add Account</h3>
+      <input id="newAccountNameInput" type="text" maxlength="16" placeholder="Username (e.g. louayxd)" class="rounded-xl bg-black/60 border border-white/15 px-4 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-indigo-400" />
+      <select id="newAccountTypeSelect" class="rounded-xl bg-black/60 border border-white/15 px-4 py-2.5 text-xs text-white">
+        <option value="Offline account">Offline account</option>
+        <option value="Microsoft account">Microsoft account</option>
+      </select>
+      <div class="flex justify-end gap-2">
+        <button id="cancelAddAccountBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-bold text-zinc-300 cursor-pointer">Cancel</button>
+        <button id="confirmAddAccountBtn" type="button" class="px-5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-xs font-black text-white cursor-pointer">Add</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification Container -->
-  <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
-
-  <!-- Sidebar Navigation -->
-  <aside class="w-full lg:w-64 shrink-0 bg-black/95 border-b lg:border-b-0 lg:border-l border-white/15 flex flex-col justify-between p-4 pt-5 z-20">
-    <div>
-      <!-- Brand -->
-      <div class="flex items-center justify-between lg:justify-start gap-3 px-2 py-2 mb-5">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-500 via-yellow-400 to-blue-600 flex items-center justify-center shadow-lg shadow-blue-900/50 border-2 border-white/70">
-            <svg class="w-6 h-6 text-black drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3l6.8 3.7L12 11.7 5.2 8 12 4.3zM5 9.8l6 3.3v6.5l-6-3.3V9.8zm8 9.8v-6.5l6-3.3v6.5l-6 3.3z"/>
-            </svg>
-          </div>
-          <div>
-            <h1 class="font-extrabold text-base tracking-tight text-white leading-tight">
-              <span class="text-red-400">Louey</span><span class="text-yellow-400">XD</span> <span class="text-blue-400">Launcher</span>
-            </h1>
-            <p class="text-[11px] text-green-400 font-semibold">Java Edition • v2.5.0</p>
-          </div>
-        </div>
-        <span class="lg:hidden text-[11px] px-2.5 py-1 rounded-full bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 font-mono">v2.5</span>
-      </div>
-
-      <!-- Dedicated Tabs Navigation (7 Tabs) -->
-      <nav id="sidebarNav" class="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0">
-        <button data-tab="home" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 cursor-pointer">
-          <svg class="w-5 h-5 shrink-0 mc-pixel" viewBox="0 0 16 16" fill="none">
-            <rect x="2" y="2" width="12" height="4" fill="#34d399"/>
-            <rect x="2" y="6" width="12" height="8" fill="#78350f"/>
-            <rect x="4" y="6" width="2" height="2" fill="#10b981"/>
-            <rect x="10" y="6" width="2" height="2" fill="#10b981"/>
-            <rect x="1" y="1" width="14" height="14" stroke="currentColor" stroke-width="1" stroke-opacity="0.3"/>
-          </svg>
-          <span>الرئيسية (Play)</span>
-        </button>
-
-        <button data-tab="versions" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent cursor-pointer">
-          <svg class="w-5 h-5 shrink-0 mc-pixel" viewBox="0 0 16 16" fill="none">
-            <path d="M8 1L14 4.5V11.5L8 15L2 11.5V4.5L8 1Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.3"/>
-            <path d="M8 8L14 4.5M8 8L2 4.5M8 8V15" stroke="currentColor" stroke-width="1.2"/>
-          </svg>
-          <span>الإصدارات (Versions)</span>
-          <span id="sidebarVersionCount" class="mr-auto hidden lg:inline-block text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-mono border border-emerald-500/25">95+</span>
-        </button>
-
-        <button data-tab="skins" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent cursor-pointer">
-          <svg class="w-5 h-5 shrink-0 mc-pixel" viewBox="0 0 16 16" fill="none">
-            <rect x="3" y="2" width="10" height="10" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="3" y="2" width="10" height="3" fill="currentColor"/>
-            <rect x="5" y="7" width="2" height="2" fill="currentColor"/>
-            <rect x="9" y="7" width="2" height="2" fill="currentColor"/>
-            <rect x="6" y="10" width="4" height="1.5" fill="currentColor"/>
-          </svg>
-          <span>السكنات (Skins)</span>
-        </button>
-
-        <button data-tab="capes" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent cursor-pointer">
-          <svg class="w-5 h-5 shrink-0 mc-pixel" viewBox="0 0 16 16" fill="none">
-            <path d="M4 2H12V14L8 12L4 14V2Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.3"/>
-            <rect x="6" y="4" width="4" height="2" fill="currentColor"/>
-          </svg>
-          <span>الكابات (Capes)</span>
-        </button>
-
-        <button data-tab="mods" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent cursor-pointer">
-          <svg class="w-5 h-5 shrink-0 mc-pixel" viewBox="0 0 16 16" fill="none">
-            <path d="M4 3H12V5H10V6H9V7H7V13H5V11H6V7H4V5H2V3H4Z" fill="currentColor"/>
-          </svg>
-          <span>المودات (Mods)</span>
-        </button>
-
-        <button data-tab="accounts" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent cursor-pointer">
-          <svg class="w-5 h-5 shrink-0 mc-pixel" viewBox="0 0 16 16" fill="none">
-            <rect x="5" y="2" width="6" height="6" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity="0.18"/>
-            <rect x="3" y="9" width="10" height="5" stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity="0.18"/>
-          </svg>
-          <span>الحسابات (Accounts)</span>
-        </button>
-
-        <button data-tab="settings" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent cursor-pointer">
-          <svg class="w-5 h-5 shrink-0 mc-pixel" viewBox="0 0 16 16" fill="none">
-            <rect x="6" y="1" width="4" height="2" fill="currentColor"/>
-            <rect x="6" y="13" width="4" height="2" fill="currentColor"/>
-            <rect x="1" y="6" width="2" height="4" fill="currentColor"/>
-            <rect x="13" y="6" width="2" height="4" fill="currentColor"/>
-            <rect x="3.5" y="3.5" width="9" height="9" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.15"/>
-            <rect x="6.5" y="6.5" width="3" height="3" fill="currentColor"/>
-          </svg>
-          <span>الإعدادات (Settings)</span>
-        </button>
-      </nav>
-    </div>
-
-    <!-- Bottom Active Account Card -->
-    <div class="hidden lg:flex flex-col gap-3 mt-6 pt-4 border-t border-white/10">
-      <div class="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 border border-white/5">
-        <div id="sidebarAvatar" class="w-10 h-10 rounded-lg border border-emerald-400/50 bg-emerald-900/40 flex items-center justify-center overflow-hidden shrink-0 font-extrabold text-xs text-white">XD</div>
-        <div class="min-w-0 flex-1">
-          <p id="sidebarUsername" class="text-sm font-bold text-white truncate">LoueyXD</p>
-          <p class="text-[11px] text-emerald-400 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Java جاهز للتشغيل
-          </p>
-        </div>
-      </div>
-      <div class="flex items-center justify-between text-[11px] text-zinc-500 px-1">
-        <span><i class="fa-brands fa-github ml-1"></i>GitHub Build</span>
-        <span class="font-mono text-zinc-400">v2.5.0</span>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Main Content -->
-  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-28 flex flex-col gap-6 max-w-6xl mx-auto w-full">
-
-    <!-- Top Header Bar -->
-    <header class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h2 id="pageTitle" class="text-xl sm:text-2xl font-extrabold text-white">الرئيسية (Play)</h2>
-        <p id="pageSubtitle" class="text-xs sm:text-sm text-zinc-300">لوحة التشغيل السريع لنسخة Minecraft Java Edition</p>
-      </div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <div class="px-3 py-1.5 rounded-xl glass-panel border-yellow-400/40 text-xs text-white flex items-center gap-2">
-          <i class="fa-solid fa-memory text-yellow-400"></i>
-          <strong id="headerRamBadge" class="text-yellow-300 font-mono">4 GB</strong>
-        </div>
-        <button data-goto="versions" class="quick-goto px-3 py-1.5 rounded-xl glass-panel border-blue-500/40 hover:border-blue-400 text-xs text-white flex items-center gap-2 transition cursor-pointer">
-          <i class="fa-solid fa-cube text-blue-400"></i>
-          <span>الإصدار:</span>
-          <strong id="headerActiveVersion" class="text-blue-300 font-mono">1.21.4</strong>
-        </button>
-        <button data-goto="accounts" class="quick-goto px-3 py-1.5 rounded-xl glass-panel border-red-500/40 hover:border-red-400 text-xs text-white flex items-center gap-2 transition cursor-pointer">
-          <i class="fa-solid fa-user text-red-400"></i>
-          <strong id="headerActiveUser" class="text-white">LoueyXD</strong>
-        </button>
-      </div>
-    </header>
-
-    <!-- ================= TAB 1: HOME (PLAY) ================= -->
-    <section id="tab-home" class="tab-panel tab-animate flex flex-col gap-6">
-      <!-- Hero Banner -->
-      <div class="relative rounded-2xl overflow-hidden border border-white/10 hero-grid p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="relative z-10 max-w-xl">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-3">
-            <i class="fa-solid fa-bolt"></i>
-            جاهز للإطلاق • Java Edition
-          </span>
-          <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug mb-2">
-            أهلاً بك، <span id="heroUsername" class="text-emerald-400">LoueyXD</span> 👋
-          </h3>
-          <p class="text-sm text-zinc-300 leading-relaxed">
-            أنت الآن على الإصدار <strong id="heroVersionText" class="text-white font-mono">1.21.4</strong> مع تخصيص كامل للسكن والكاب والمودات من تبويبات اللانشر الجانبية.
-          </p>
-        </div>
-
-        <!-- Quick Stats -->
-        <div class="relative z-10 w-full md:w-auto grid grid-cols-2 md:grid-cols-1 gap-3 shrink-0">
-          <div class="glass-panel rounded-xl px-4 py-3 text-center md:text-right">
-            <p class="text-[11px] text-zinc-400">الـ RAM المخصص</p>
-            <p id="heroRamBadge" class="text-lg font-extrabold text-emerald-400 font-mono">4 GB</p>
-          </div>
-          <div class="glass-panel rounded-xl px-4 py-3 text-center md:text-right">
-            <p class="text-[11px] text-zinc-400">الكاب النشط</p>
-            <p id="heroCapeBadge" class="text-xs font-bold text-white truncate max-w-[140px]">LoueyXD Custom</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Launch Controls Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-8 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col gap-5">
-          <!-- Username & Quick Version Row -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div class="flex flex-col gap-1.5">
-              <label for="homeUsernameInput" class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                <i class="fa-solid fa-id-badge text-emerald-400"></i>
-                اسم اللاعب (Username)
-              </label>
-              <input id="homeUsernameInput" type="text" maxlength="16" value="LoueyXD"
-                class="w-full rounded-xl bg-obsidian-950/90 border border-white/10 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20" />
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="quickVersionSelect" class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                <i class="fa-solid fa-cube text-emerald-400"></i>
-                اختيار سريع للإصدار (Quick Version)
-              </label>
-              <select id="quickVersionSelect"
-                class="w-full rounded-xl bg-obsidian-950/90 border border-white/10 px-3.5 py-2.5 text-sm font-mono font-bold text-white focus:outline-none focus:border-emerald-500 cursor-pointer"></select>
-            </div>
-          </div>
-
-          <!-- RAM Slider -->
-          <div class="flex flex-col gap-2.5 bg-obsidian-950/60 p-4 rounded-xl border border-white/5">
-            <div class="flex items-center justify-between">
-              <label for="ramSlider" class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                <i class="fa-solid fa-memory text-emerald-400"></i>
-                تخصيص الذاكرة (RAM Allocation)
-              </label>
-              <span id="ramValueText" class="text-sm font-extrabold text-emerald-400 font-mono bg-emerald-500/10 px-2.5 py-0.5 rounded-lg border border-emerald-500/25">4 GB</span>
-            </div>
-            <input id="ramSlider" type="range" min="2" max="16" step="1" value="4" class="mc-slider" />
-            <div class="flex justify-between text-[11px] text-zinc-500 font-mono">
-              <span>2 GB</span><span>6 GB</span><span>10 GB</span><span>16 GB</span>
-            </div>
-          </div>
-
-          <!-- Quick Info Row -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-            <div class="bg-obsidian-950/60 border border-white/5 rounded-xl p-3">
-              <p class="text-zinc-500 mb-1">السكن الحالي</p>
-              <p id="homeSkinBadge" class="font-bold text-white truncate">LoueyXD Green</p>
-            </div>
-            <div class="bg-obsidian-950/60 border border-white/5 rounded-xl p-3">
-              <p class="text-zinc-500 mb-1">نوع اليدين</p>
-              <p id="homeModelBadge" class="font-bold text-white">Classic (4px)</p>
-            </div>
-            <div class="bg-obsidian-950/60 border border-white/5 rounded-xl p-3 col-span-2 sm:col-span-1">
-              <p class="text-zinc-500 mb-1">المودات المفعّلة</p>
-              <p id="homeModsBadge" class="font-bold text-emerald-400 font-mono">3 / 5 Active</p>
-            </div>
-          </div>
-
-          <!-- PLAY Button -->
-          <div class="flex flex-col gap-3">
-            <button id="playBtn" class="play-btn-glow w-full rounded-xl bg-gradient-to-l from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 active:scale-[0.99] text-white font-extrabold text-lg py-4 px-6 flex items-center justify-center gap-3 transition-all cursor-pointer border-b-4 border-emerald-800 active:border-b-0">
-              <i id="playBtnIcon" class="fa-solid fa-play"></i>
-              <span id="playBtnText">تشغيل اللعبة — PLAY</span>
-            </button>
-
-            <!-- Progress Bar -->
-            <div id="launchProgressWrap" class="hidden flex-col gap-1.5 bg-obsidian-950/80 p-3.5 rounded-xl border border-emerald-500/25">
-              <div class="flex items-center justify-between text-xs">
-                <span id="launchStatusText" class="text-emerald-300 font-semibold">جاري التحضير...</span>
-                <span id="launchPercentText" class="font-mono text-zinc-300">0%</span>
-              </div>
-              <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
-                <div id="launchProgressBar" class="h-full w-0 bg-gradient-to-l from-emerald-400 to-emerald-600 rounded-full transition-all duration-200"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Console Logs Viewer -->
-        <div class="lg:col-span-4 glass-panel rounded-2xl p-5 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <h4 class="text-sm font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-terminal text-emerald-400"></i>
-              سجل الإطلاق (Logs)
-            </h4>
-            <div class="flex items-center gap-1">
-              <button id="toggleExpandLogsBtn" class="text-[11px] text-zinc-400 hover:text-emerald-300 transition px-2 py-1 rounded-lg hover:bg-white/5 cursor-pointer" title="توسيع السجل">
-                <i class="fa-solid fa-expand"></i>
-              </button>
-              <button id="clearLogsBtn" class="text-[11px] text-zinc-400 hover:text-white transition px-2 py-1 rounded-lg hover:bg-white/5 cursor-pointer">مسح</button>
-            </div>
-          </div>
-          <div id="consoleLogBox" dir="ltr" class="flex-1 min-h-[210px] max-h-[260px] overflow-y-auto bg-obsidian-950 rounded-xl p-3 font-mono text-[11px] leading-relaxed border border-white/5 text-zinc-300 space-y-1 transition-all">
-            <div class="text-emerald-400">[LoueyXD] Launcher v2.5.0 ready.</div>
-            <div class="text-zinc-400">[Info] All Java versions indexed (Alpha → 1.21.6).</div>
-            <div class="text-zinc-500">[Profile] Active account: LoueyXD</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 2: SKINS ================= -->
-    <section id="tab-skins" class="tab-panel hidden flex-col gap-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Skin Live Preview -->
-        <div class="lg:col-span-5 glass-panel rounded-2xl p-6 flex flex-col items-center justify-between gap-4">
-          <div class="w-full flex items-center justify-between">
-            <div>
-              <h3 class="text-base font-bold text-white">معاينة السكن</h3>
-              <p class="text-xs text-zinc-400">عرض مباشر مع تدوير الشخصية</p>
-            </div>
-            <button id="skinFlipBtn" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 transition cursor-pointer">
-              <i class="fa-solid fa-rotate"></i>
-              <span id="skinAngleLabel">أمام</span>
-            </button>
-          </div>
-
-          <div class="w-full flex-1 min-h-[300px] rounded-2xl bg-obsidian-950 border border-white/10 flex flex-col items-center justify-center hero-grid p-4">
-            <canvas id="skinPreviewCanvas" width="220" height="280" class="mc-pixel max-w-full h-auto drop-shadow-[0_18px_24px_rgba(0,0,0,0.65)]"></canvas>
-            <span id="skinModelTag" class="mt-2 px-3 py-0.5 rounded-full text-[11px] font-bold bg-zinc-800 text-zinc-200 border border-white/10">Classic (Steve 4px)</span>
-          </div>
-
-          <button id="saveSkinBtn" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-check"></i>
-            تطبيق السكن على الحساب
-          </button>
-        </div>
-
-        <!-- Skin Controls -->
-        <div class="lg:col-span-7 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col gap-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-shirt text-emerald-400"></i>
-              إعدادات السكن
-            </h3>
-            <div class="flex items-center p-1 rounded-xl bg-obsidian-950 border border-white/10">
-              <button id="modelClassicBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white transition cursor-pointer">Classic (4px Steve)</button>
-              <button id="modelSlimBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer">Slim (3px Alex)</button>
-            </div>
-          </div>
-
-          <!-- Upload PNG -->
-          <label for="skinUploadInput" class="border-2 border-dashed border-white/15 hover:border-emerald-500/60 bg-obsidian-950/60 hover:bg-emerald-500/5 rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 cursor-pointer transition">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
-              </div>
-              <div>
-                <p class="text-sm font-bold text-white">ارفع ملف السكن الخاص بك (PNG)</p>
-                <p class="text-xs text-zinc-400">يدعم المقاسات القياسية 64×64 أو 64×32</p>
-              </div>
-            </div>
-            <span class="px-4 py-2 rounded-xl bg-white/10 text-xs font-bold text-white shrink-0">اختيار ملف</span>
-            <input id="skinUploadInput" type="file" accept="image/png" class="hidden" />
-          </label>
-
-          <!-- Preset Skins -->
-          <div>
-            <p class="text-xs font-bold text-zinc-400 mb-3">السكنات الجاهزة (Presets):</p>
-            <div id="presetSkinsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 3: CAPES ================= -->
-    <section id="tab-capes" class="tab-panel hidden flex-col gap-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Cape Back-View Live Preview -->
-        <div class="lg:col-span-5 glass-panel rounded-2xl p-6 flex flex-col items-center justify-between gap-4">
-          <div class="w-full flex items-center justify-between">
-            <div>
-              <h3 class="text-base font-bold text-white">معاينة الكاب (من الخلف)</h3>
-              <p class="text-xs text-zinc-400">يظهر الكاب مركّباً على ظهر الشخصية</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Back View</span>
-          </div>
-
-          <div class="w-full flex-1 min-h-[300px] rounded-2xl bg-obsidian-950 border border-white/10 flex flex-col items-center justify-center hero-grid p-4">
-            <canvas id="capePreviewCanvas" width="220" height="280" class="mc-pixel max-w-full h-auto drop-shadow-[0_18px_24px_rgba(0,0,0,0.65)]"></canvas>
-            <span id="activeCapeLabel" class="mt-2 px-3 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">LoueyXD Custom</span>
-          </div>
-
-          <button id="saveCapeBtn" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-check"></i>
-            حفظ وتطبيق الكاب
-          </button>
-        </div>
-
-        <!-- Cape Controls -->
-        <div class="lg:col-span-7 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col gap-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-              مكتبة الكابات (Cape Library)
-            </h3>
-            <label for="capeUploadInput" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-xs font-bold text-emerald-300 cursor-pointer transition flex items-center gap-1.5">
-              <i class="fa-solid fa-upload"></i>
-              رفع Cape PNG مخصص
-              <input id="capeUploadInput" type="file" accept="image/png" class="hidden" />
-            </label>
-          </div>
-
-          <div id="presetCapesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 4: VERSIONS ================= -->
-    <section id="tab-versions" class="tab-panel hidden flex-col gap-5">
-      <!-- Search & Filter Bar -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
-        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-          <div class="relative flex-1">
-            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"></i>
-            <input id="versionSearchInput" type="text" placeholder="ابحث عن إصدار (مثال: 1.21.4, Fabric, 1.8.9, Alpha)..."
-              class="w-full rounded-xl bg-obsidian-950 border border-white/10 pr-10 pl-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20" />
-          </div>
-          <div class="text-xs text-zinc-400 font-semibold px-3 py-2 rounded-xl bg-obsidian-950 border border-white/5 text-center shrink-0">
-            النتائج: <strong id="versionsResultCount" class="text-emerald-400 font-mono">0</strong>
-          </div>
-        </div>
-
-        <!-- Filter Pills -->
-        <div id="versionFilterPills" class="flex flex-wrap gap-2">
-          <button data-filter="all" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-white transition cursor-pointer">الكل (All)</button>
-          <button data-filter="Release" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/5 text-zinc-300 hover:bg-white/10 transition cursor-pointer">Release</button>
-          <button data-filter="Modded" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/5 text-zinc-300 hover:bg-white/10 transition cursor-pointer">Modded (Fabric/Forge/OptiFine)</button>
-          <button data-filter="Snapshot" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/5 text-zinc-300 hover:bg-white/10 transition cursor-pointer">Snapshot</button>
-          <button data-filter="Beta" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/5 text-zinc-300 hover:bg-white/10 transition cursor-pointer">Beta</button>
-          <button data-filter="Alpha" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/5 text-zinc-300 hover:bg-white/10 transition cursor-pointer">Alpha</button>
-        </div>
-      </div>
-
-      <!-- Versions Grid -->
-      <div id="versionsListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-    </section>
-
-    <!-- ================= TAB 5: ACCOUNTS ================= -->
-    <section id="tab-accounts" class="tab-panel hidden flex-col gap-5">
-      <!-- Microsoft Account Placeholder Card -->
-      <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-sky-500/25 bg-sky-500/5 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/30 flex items-center justify-center text-xl shrink-0">
-            <i class="fa-brands fa-microsoft"></i>
-          </div>
-          <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-white">حساب Microsoft الرسمي (OAuth)</h3>
-            <p class="text-xs text-zinc-400">سجّل دخولك للعب على السيرفرات الرسمية مثل Hypixel ومزامنة سكنك الرسمي</p>
-          </div>
-        </div>
-        <button id="msLoginBtn" class="px-5 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-200 text-xs font-bold transition flex items-center gap-2 cursor-pointer">
-          <i class="fa-brands fa-microsoft"></i>
-          ربط حساب Microsoft
-        </button>
-      </div>
-
-      <div class="glass-panel rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-user-plus text-emerald-400"></i>
-          إضافة حساب جديد (Offline / Username)
-        </h3>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <input id="newAccountInput" type="text" maxlength="16" placeholder="أدخل اسم اللاعب الجديد (مثال: SteveDZ)..."
-            class="flex-1 rounded-xl bg-obsidian-950 border border-white/10 px-4 py-3 text-sm font-semibold text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
-          <button id="addAccountBtn" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer shrink-0">
-            <i class="fa-solid fa-plus"></i>
-            إضافة الحساب
-          </button>
-        </div>
-      </div>
-
-      <div id="accountsListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- ================= TAB 6: MODS ================= -->
-    <section id="tab-mods" class="tab-panel hidden flex-col gap-5">
-      <div class="glass-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-cubes text-emerald-400"></i>
-            المودات المثبّتة (Installed Mods)
-          </h3>
-          <p class="text-xs text-zinc-400">قم بتفعيل أو تعطيل المودات بسرعة قبل تشغيل اللعبة</p>
-        </div>
-        <button id="addModJarBtn" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs transition flex items-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-file-circle-plus"></i>
-          إضافة مود (JAR)
-        </button>
-      </div>
-
-      <div id="modsListGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-    </section>
-
-    <!-- ================= TAB 7: SETTINGS ================= -->
-    <section id="tab-settings" class="tab-panel hidden flex-col gap-5">
-      <div class="glass-panel rounded-2xl p-6 flex flex-col gap-5">
-        <h3 class="text-base font-bold text-white flex items-center gap-2 border-b border-white/10 pb-3">
-          <i class="fa-brands fa-java text-emerald-400 text-lg"></i>
-          إعدادات Java والأداء
-        </h3>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="flex flex-col gap-2">
-            <label for="javaPathInput" class="text-xs font-bold text-zinc-300">مسار Java التنفيذي (Java Path)</label>
-            <div class="flex gap-2">
-              <input id="javaPathInput" type="text" dir="ltr" placeholder="اتركه فارغاً للاكتشاف التلقائي"
-                class="flex-1 rounded-xl bg-obsidian-950 border border-white/10 px-3.5 py-2.5 text-xs font-mono text-zinc-200 focus:outline-none focus:border-emerald-500" />
-              <button id="autoDetectJavaBtn" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-300 text-xs font-bold transition whitespace-nowrap cursor-pointer">
-                اكتشاف تلقائي
-              </button>
-            </div>
-          </div>
-
-          <div class="flex flex-col gap-2">
-            <label for="resolutionSelect" class="text-xs font-bold text-zinc-300">دقة الشاشة (Resolution)</label>
-            <select id="resolutionSelect" class="w-full rounded-xl bg-obsidian-950 border border-white/10 px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-emerald-500 cursor-pointer">
-              <option value="1280x720">1280 × 720 (HD)</option>
-              <option value="1920x1080">1920 × 1080 (Full HD)</option>
-              <option value="fullscreen">ملء الشاشة (Fullscreen)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="flex flex-col gap-2">
-            <label for="langSelect" class="text-xs font-bold text-zinc-300">لغة اللانشر (Language)</label>
-            <select id="langSelect" class="w-full rounded-xl bg-obsidian-950 border border-white/10 px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-emerald-500 cursor-pointer">
-              <option value="ar">العربية (RTL)</option>
-              <option value="en">English (LTR)</option>
-            </select>
-          </div>
-
-          <div class="flex flex-col gap-2">
-            <label for="themeSelect" class="text-xs font-bold text-zinc-300">المظهر (Theme)</label>
-            <select id="themeSelect" class="w-full rounded-xl bg-obsidian-950 border border-white/10 px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-emerald-500 cursor-pointer">
-              <option value="obsidian">Obsidian &amp; Emerald (الافتراضي)</option>
-              <option value="midnight">Midnight Dark</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
-          <div class="flex flex-col gap-2">
-            <label for="jvmArgsInput" class="text-xs font-bold text-zinc-300">وسائط JVM (JVM Arguments)</label>
-            <input id="jvmArgsInput" type="text" dir="ltr" value="-XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=20"
-              class="w-full rounded-xl bg-obsidian-950 border border-white/10 px-3.5 py-2.5 text-xs font-mono text-zinc-200 focus:outline-none focus:border-emerald-500" />
-          </div>
-          <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-obsidian-950/80 border border-white/10 cursor-pointer">
-            <span class="text-xs font-bold text-zinc-200 flex items-center gap-2">
-              <i class="fa-solid fa-expand text-emerald-400"></i>
-              تشغيل اللعبة بوضع ملء الشاشة (Fullscreen)
-            </span>
-            <input id="fullscreenToggle" type="checkbox" class="w-4 h-4 accent-emerald-500 cursor-pointer" />
-          </label>
-        </div>
-
-        <div>
-          <button id="checkUpdateBtn" class="px-5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-bold transition flex items-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-arrows-rotate"></i>
-            تحقق من تحديثات GitHub
-          </button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- SKLauncher Style Fixed Bottom Launch Bar -->
-  <footer class="fixed bottom-0 left-0 right-0 lg:right-64 z-30 bg-black/95 backdrop-blur-xl border-t-2 border-white/20 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
-    <div class="absolute top-0 left-0 right-0 h-1 color-strip"></div>
-    <!-- Left: Selected Version / Profile Quick Switch -->
-    <div class="flex items-center gap-3 min-w-0">
-      <div class="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/50 flex items-center justify-center text-blue-400 shrink-0">
-        <i class="fa-solid fa-cube text-lg"></i>
-      </div>
-      <div class="min-w-0">
-        <p class="text-[11px] text-zinc-300 leading-tight">البروفايل النشط (SK Style)</p>
-        <div class="flex items-center gap-2">
-          <strong id="bottomBarVersion" class="text-sm font-mono font-extrabold text-white truncate">1.21.4</strong>
-          <button data-goto="versions" class="quick-goto text-[11px] text-yellow-400 hover:underline font-bold cursor-pointer">تغيير</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Center: Big SKLauncher Play Button -->
-    <button id="bottomPlayBtn" class="play-btn-glow px-8 sm:px-12 py-2.5 rounded-xl bg-gradient-to-l from-green-500 via-emerald-500 to-green-600 hover:from-green-400 hover:to-emerald-500 active:scale-[0.98] text-white font-extrabold text-base flex items-center gap-2.5 transition-all cursor-pointer border-b-4 border-green-800 active:border-b-0">
-      <svg class="w-4 h-4 fill-current" viewBox="0 0 16 16"><path d="M4 2L14 8L4 14V2Z"/></svg>
-      <span>PLAY</span>
-    </button>
-
-    <!-- Right: Player Badge & Quick Skin/Cape -->
-    <div class="hidden sm:flex items-center gap-3">
-      <div class="text-left">
-        <p id="bottomBarUser" class="text-xs font-bold text-white leading-tight">LoueyXD</p>
-        <p class="text-[10px] text-yellow-400 font-mono" id="bottomBarRam">RAM: 4 GB</p>
-      </div>
-      <button data-goto="skins" class="quick-goto px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/35 border border-red-400/40 text-[11px] font-bold text-white transition cursor-pointer">
-        <i class="fa-solid fa-shirt ml-1 text-red-300"></i>السكن
-      </button>
-      <button data-goto="capes" class="quick-goto px-3 py-1.5 rounded-lg bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/40 text-[11px] font-bold text-white transition cursor-pointer">
-        <i class="fa-solid fa-shield-halved ml-1 text-blue-300"></i>الكاب
-      </button>
-    </div>
-  </footer>
-
   <script>
-    // =====================================
-    // Electron IPC Bridge Detection
-    // =====================================
-    let ipcRenderer = null;
-    try {
-      if (typeof require === 'function') {
-        ipcRenderer = require('electron').ipcRenderer;
-      }
-    } catch (_) {
-      ipcRenderer = null;
-    }
-
-    // =====================================
-    // State & Data
-    // =====================================
     const state = {
-      activeTab: 'home',
-      username: 'LoueyXD',
-      version: '1.21.4',
-      ram: 4,
-      skinModel: 'classic',
-      skinAngle: 'front',
-      selectedSkinId: 'louey_green',
-      selectedCapeId: 'louey_custom',
+      username: localStorage.getItem('loueyxd_user') || 'LoueyXD',
+      accounts: JSON.parse(localStorage.getItem('loueyxd_accounts_list') || '[{"name":"LoueyXD","type":"Offline account"}]'),
+      version: localStorage.getItem('loueyxd_version') || '1.21.4',
+      ram: Number(localStorage.getItem('loueyxd_ram') || 4),
+      skinId: localStorage.getItem('loueyxd_skin_id') || 'steve',
+      capeId: localStorage.getItem('loueyxd_cape_id') || 'loueyxd',
+      slim: localStorage.getItem('loueyxd_skin_model') === 'slim',
+      walking: true,
+      walkPhase: 0,
+      hubType: 'modpack',
+      installed: JSON.parse(localStorage.getItem('loueyxd_installed_mods') || '[]'),
+      instances: JSON.parse(localStorage.getItem('loueyxd_instances') || '[]'),
+      savedSkins: JSON.parse(localStorage.getItem('loueyxd_saved_skins') || '[]'),
+      customSkinDataUrl: localStorage.getItem('loueyxd_custom_skin_png') || '',
       customSkinImg: null,
-      customCapeImg: null,
-      versionSearch: '',
-      versionFilter: 'all',
-      isLaunching: false,
-      logsExpanded: false,
-      accounts: [
-        { id: 1, name: 'LoueyXD', type: 'Offline', color: '#10b981' },
-      ],
     };
 
-    const presetSkins = [
-      { id: 'louey_green', name: 'LoueyXD Green', skin: '#e8be9e', hair: '#27272a', shirt: '#10b981', pants: '#1e293b', accent: '#047857' },
-      { id: 'steve', name: 'Classic Steve', skin: '#c68c53', hair: '#3b2416', shirt: '#0ea5e9', pants: '#3730a3', accent: '#0369a1' },
-      { id: 'alex', name: 'Classic Alex', skin: '#f1c29b', hair: '#d97706', shirt: '#65a30d', pants: '#57534e', accent: '#4d7c0f' },
-      { id: 'obsidian', name: 'Obsidian Knight', skin: '#e2e8f0', hair: '#09090b', shirt: '#18181b', pants: '#09090b', accent: '#a855f7' },
-      { id: 'crimson', name: 'Crimson PvP', skin: '#e5b89b', hair: '#18181b', shirt: '#e11d48', pants: '#1f2937', accent: '#9f1239' },
-      { id: 'diamond', name: 'Diamond Pro', skin: '#f0c8a8', hair: '#0f172a', shirt: '#06b6d4', pants: '#1e3a8a', accent: '#0e7490' },
-    ];
-
-    const presetCapes = [
-      { id: 'louey_custom', name: 'LoueyXD Custom', bg: '#059669', stripe: '#34d399', icon: 'XD' },
-      { id: 'migrator', name: 'Migrator', bg: '#991b1b', stripe: '#f59e0b', icon: '★' },
-      { id: 'cherry', name: 'Cherry Blossom', bg: '#db2777', stripe: '#fbcfe8', icon: '❀' },
-      { id: 'optifine', name: 'OptiFine OF', bg: '#7f1d1d', stripe: '#ef4444', icon: 'OF' },
-      { id: 'pan', name: 'Pan Cape', bg: '#0284c7', stripe: '#fde047', icon: '◆' },
-      { id: 'mojang', name: 'Mojang Classic', bg: '#dc2626', stripe: '#fef2f2', icon: 'M' },
-      { id: 'creeper', name: '15th Creeper', bg: '#16a34a', stripe: '#14532d', icon: '▣' },
-      { id: 'none', name: 'بدون كاب (None)', bg: '#27272a', stripe: '#3f3f46', icon: '×' },
-    ];
-
-    const allVersions = [
-      // Latest Releases
-      { id: '1.21.6', name: 'Minecraft 1.21.6', type: 'Release', date: '2025-06' },
-      { id: '1.21.5', name: 'Minecraft 1.21.5 (Spring to Life)', type: 'Release', date: '2025-03' },
-      { id: '1.21.4', name: 'Minecraft 1.21.4 (The Garden Awakens)', type: 'Release', date: '2024-12' },
-      { id: '1.21.3', name: 'Minecraft 1.21.3', type: 'Release', date: '2024-10' },
-      { id: '1.21.2', name: 'Minecraft 1.21.2 (Bundles of Bravery)', type: 'Release', date: '2024-10' },
-      { id: '1.21.1', name: 'Minecraft 1.21.1', type: 'Release', date: '2024-08' },
-      { id: '1.21', name: 'Minecraft 1.21 (Tricky Trials)', type: 'Release', date: '2024-06' },
-      { id: '1.20.6', name: 'Minecraft 1.20.6', type: 'Release', date: '2024-04' },
-      { id: '1.20.5', name: 'Minecraft 1.20.5 (Armored Paws)', type: 'Release', date: '2024-04' },
-      { id: '1.20.4', name: 'Minecraft 1.20.4', type: 'Release', date: '2023-12' },
-      { id: '1.20.3', name: 'Minecraft 1.20.3', type: 'Release', date: '2023-12' },
-      { id: '1.20.2', name: 'Minecraft 1.20.2', type: 'Release', date: '2023-09' },
-      { id: '1.20.1', name: 'Minecraft 1.20.1', type: 'Release', date: '2023-06' },
-      { id: '1.20', name: 'Minecraft 1.20 (Trails & Tales)', type: 'Release', date: '2023-06' },
-      { id: '1.19.4', name: 'Minecraft 1.19.4', type: 'Release', date: '2023-03' },
-      { id: '1.19.3', name: 'Minecraft 1.19.3', type: 'Release', date: '2022-12' },
-      { id: '1.19.2', name: 'Minecraft 1.19.2', type: 'Release', date: '2022-08' },
-      { id: '1.19.1', name: 'Minecraft 1.19.1', type: 'Release', date: '2022-07' },
-      { id: '1.19', name: 'Minecraft 1.19 (The Wild Update)', type: 'Release', date: '2022-06' },
-      { id: '1.18.2', name: 'Minecraft 1.18.2', type: 'Release', date: '2022-02' },
-      { id: '1.18.1', name: 'Minecraft 1.18.1', type: 'Release', date: '2021-12' },
-      { id: '1.18', name: 'Minecraft 1.18 (Caves & Cliffs II)', type: 'Release', date: '2021-11' },
-      { id: '1.17.1', name: 'Minecraft 1.17.1', type: 'Release', date: '2021-07' },
-      { id: '1.17', name: 'Minecraft 1.17 (Caves & Cliffs I)', type: 'Release', date: '2021-06' },
-      { id: '1.16.5', name: 'Minecraft 1.16.5', type: 'Release', date: '2021-01' },
-      { id: '1.16.4', name: 'Minecraft 1.16.4', type: 'Release', date: '2020-11' },
-      { id: '1.16.3', name: 'Minecraft 1.16.3', type: 'Release', date: '2020-09' },
-      { id: '1.16.2', name: 'Minecraft 1.16.2', type: 'Release', date: '2020-08' },
-      { id: '1.16.1', name: 'Minecraft 1.16.1', type: 'Release', date: '2020-06' },
-      { id: '1.16', name: 'Minecraft 1.16 (Nether Update)', type: 'Release', date: '2020-06' },
-      { id: '1.15.2', name: 'Minecraft 1.15.2', type: 'Release', date: '2020-01' },
-      { id: '1.15.1', name: 'Minecraft 1.15.1', type: 'Release', date: '2019-12' },
-      { id: '1.15', name: 'Minecraft 1.15 (Buzzy Bees)', type: 'Release', date: '2019-12' },
-      { id: '1.14.4', name: 'Minecraft 1.14.4', type: 'Release', date: '2019-07' },
-      { id: '1.14.3', name: 'Minecraft 1.14.3', type: 'Release', date: '2019-06' },
-      { id: '1.14.2', name: 'Minecraft 1.14.2', type: 'Release', date: '2019-05' },
-      { id: '1.14.1', name: 'Minecraft 1.14.1', type: 'Release', date: '2019-05' },
-      { id: '1.14', name: 'Minecraft 1.14 (Village & Pillage)', type: 'Release', date: '2019-04' },
-      { id: '1.13.2', name: 'Minecraft 1.13.2', type: 'Release', date: '2018-10' },
-      { id: '1.13.1', name: 'Minecraft 1.13.1', type: 'Release', date: '2018-08' },
-      { id: '1.13', name: 'Minecraft 1.13 (Update Aquatic)', type: 'Release', date: '2018-07' },
-      { id: '1.12.2', name: 'Minecraft 1.12.2', type: 'Release', date: '2017-09' },
-      { id: '1.12.1', name: 'Minecraft 1.12.1', type: 'Release', date: '2017-08' },
-      { id: '1.12', name: 'Minecraft 1.12 (World of Color)', type: 'Release', date: '2017-06' },
-      { id: '1.11.2', name: 'Minecraft 1.11.2', type: 'Release', date: '2016-12' },
-      { id: '1.11.1', name: 'Minecraft 1.11.1', type: 'Release', date: '2016-12' },
-      { id: '1.11', name: 'Minecraft 1.11 (Exploration)', type: 'Release', date: '2016-11' },
-      { id: '1.10.2', name: 'Minecraft 1.10.2', type: 'Release', date: '2016-06' },
-      { id: '1.10.1', name: 'Minecraft 1.10.1', type: 'Release', date: '2016-06' },
-      { id: '1.10', name: 'Minecraft 1.10 (Frostburn)', type: 'Release', date: '2016-06' },
-      { id: '1.9.4', name: 'Minecraft 1.9.4', type: 'Release', date: '2016-05' },
-      { id: '1.9.3', name: 'Minecraft 1.9.3', type: 'Release', date: '2016-05' },
-      { id: '1.9.2', name: 'Minecraft 1.9.2', type: 'Release', date: '2016-03' },
-      { id: '1.9.1', name: 'Minecraft 1.9.1', type: 'Release', date: '2016-03' },
-      { id: '1.9', name: 'Minecraft 1.9 (Combat Update)', type: 'Release', date: '2016-02' },
-      { id: '1.8.9', name: 'Minecraft 1.8.9 (PvP Classic)', type: 'Release', date: '2015-12' },
-      { id: '1.8.8', name: 'Minecraft 1.8.8', type: 'Release', date: '2015-07' },
-      { id: '1.8.7', name: 'Minecraft 1.8.7', type: 'Release', date: '2015-06' },
-      { id: '1.8.6', name: 'Minecraft 1.8.6', type: 'Release', date: '2015-05' },
-      { id: '1.8.5', name: 'Minecraft 1.8.5', type: 'Release', date: '2015-05' },
-      { id: '1.8.4', name: 'Minecraft 1.8.4', type: 'Release', date: '2015-04' },
-      { id: '1.8.3', name: 'Minecraft 1.8.3', type: 'Release', date: '2015-02' },
-      { id: '1.8.2', name: 'Minecraft 1.8.2', type: 'Release', date: '2015-02' },
-      { id: '1.8.1', name: 'Minecraft 1.8.1', type: 'Release', date: '2014-11' },
-      { id: '1.8', name: 'Minecraft 1.8 (Bountiful Update)', type: 'Release', date: '2014-09' },
-      { id: '1.7.10', name: 'Minecraft 1.7.10', type: 'Release', date: '2014-06' },
-      { id: '1.7.9', name: 'Minecraft 1.7.9', type: 'Release', date: '2014-04' },
-      { id: '1.7.8', name: 'Minecraft 1.7.8', type: 'Release', date: '2014-04' },
-      { id: '1.7.5', name: 'Minecraft 1.7.5', type: 'Release', date: '2014-02' },
-      { id: '1.7.4', name: 'Minecraft 1.7.4', type: 'Release', date: '2013-12' },
-      { id: '1.7.2', name: 'Minecraft 1.7.2', type: 'Release', date: '2013-10' },
-      { id: '1.6.4', name: 'Minecraft 1.6.4', type: 'Release', date: '2013-09' },
-      { id: '1.6.2', name: 'Minecraft 1.6.2', type: 'Release', date: '2013-07' },
-      { id: '1.6.1', name: 'Minecraft 1.6.1 (Horse Update)', type: 'Release', date: '2013-07' },
-      { id: '1.5.2', name: 'Minecraft 1.5.2', type: 'Release', date: '2013-05' },
-      { id: '1.5.1', name: 'Minecraft 1.5.1', type: 'Release', date: '2013-03' },
-      { id: '1.5', name: 'Minecraft 1.5 (Redstone Update)', type: 'Release', date: '2013-03' },
-      { id: '1.4.7', name: 'Minecraft 1.4.7', type: 'Release', date: '2013-01' },
-      { id: '1.4.6', name: 'Minecraft 1.4.6', type: 'Release', date: '2012-12' },
-      { id: '1.4.5', name: 'Minecraft 1.4.5', type: 'Release', date: '2012-11' },
-      { id: '1.4.4', name: 'Minecraft 1.4.4', type: 'Release', date: '2012-11' },
-      { id: '1.4.2', name: 'Minecraft 1.4.2 (Pretty Scary)', type: 'Release', date: '2012-10' },
-      { id: '1.3.2', name: 'Minecraft 1.3.2', type: 'Release', date: '2012-08' },
-      { id: '1.3.1', name: 'Minecraft 1.3.1', type: 'Release', date: '2012-08' },
-      { id: '1.2.5', name: 'Minecraft 1.2.5', type: 'Release', date: '2012-04' },
-      { id: '1.2.4', name: 'Minecraft 1.2.4', type: 'Release', date: '2012-03' },
-      { id: '1.2.3', name: 'Minecraft 1.2.3', type: 'Release', date: '2012-03' },
-      { id: '1.2.2', name: 'Minecraft 1.2.2', type: 'Release', date: '2012-03' },
-      { id: '1.2.1', name: 'Minecraft 1.2.1', type: 'Release', date: '2012-03' },
-      { id: '1.1', name: 'Minecraft 1.1', type: 'Release', date: '2012-01' },
-      { id: '1.0', name: 'Minecraft 1.0.0', type: 'Release', date: '2011-11' },
-      // Modded
-      { id: 'fabric-1.21.6', name: 'Fabric 1.21.6', type: 'Modded', date: '2025-06' },
-      { id: 'fabric-1.21.5', name: 'Fabric 1.21.5', type: 'Modded', date: '2025-03' },
-      { id: 'fabric-1.21.4', name: 'Fabric 1.21.4', type: 'Modded', date: '2024-12' },
-      { id: 'fabric-1.21.1', name: 'Fabric 1.21.1', type: 'Modded', date: '2024-08' },
-      { id: 'fabric-1.20.6', name: 'Fabric 1.20.6', type: 'Modded', date: '2024-04' },
-      { id: 'fabric-1.20.4', name: 'Fabric 1.20.4', type: 'Modded', date: '2023-12' },
-      { id: 'fabric-1.20.1', name: 'Fabric 1.20.1', type: 'Modded', date: '2023-06' },
-      { id: 'fabric-1.19.4', name: 'Fabric 1.19.4', type: 'Modded', date: '2023-03' },
-      { id: 'fabric-1.19.2', name: 'Fabric 1.19.2', type: 'Modded', date: '2022-08' },
-      { id: 'fabric-1.18.2', name: 'Fabric 1.18.2', type: 'Modded', date: '2022-02' },
-      { id: 'fabric-1.16.5', name: 'Fabric 1.16.5', type: 'Modded', date: '2021-01' },
-      { id: 'fabric-1.14.4', name: 'Fabric 1.14.4', type: 'Modded', date: '2019-07' },
-      { id: 'neoforge-1.21.5', name: 'NeoForge 1.21.5', type: 'Modded', date: '2025-03' },
-      { id: 'neoforge-1.21.4', name: 'NeoForge 1.21.4', type: 'Modded', date: '2024-12' },
-      { id: 'neoforge-1.21.1', name: 'NeoForge 1.21.1', type: 'Modded', date: '2024-08' },
-      { id: 'neoforge-1.20.4', name: 'NeoForge 1.20.4', type: 'Modded', date: '2023-12' },
-      { id: 'quilt-1.21.4', name: 'Quilt 1.21.4', type: 'Modded', date: '2024-12' },
-      { id: 'quilt-1.20.4', name: 'Quilt 1.20.4', type: 'Modded', date: '2023-12' },
-      { id: 'forge-1.21.5', name: 'Forge 1.21.5', type: 'Modded', date: '2025-03' },
-      { id: 'forge-1.21.4', name: 'Forge 1.21.4', type: 'Modded', date: '2024-12' },
-      { id: 'forge-1.20.4', name: 'Forge 1.20.4', type: 'Modded', date: '2023-12' },
-      { id: 'forge-1.20.1', name: 'Forge 1.20.1', type: 'Modded', date: '2023-06' },
-      { id: 'forge-1.19.2', name: 'Forge 1.19.2', type: 'Modded', date: '2022-08' },
-      { id: 'forge-1.18.2', name: 'Forge 1.18.2', type: 'Modded', date: '2022-02' },
-      { id: 'forge-1.16.5', name: 'Forge 1.16.5', type: 'Modded', date: '2021-01' },
-      { id: 'forge-1.12.2', name: 'Forge 1.12.2', type: 'Modded', date: '2017-09' },
-      { id: 'forge-1.8.9', name: 'Forge 1.8.9', type: 'Modded', date: '2015-12' },
-      { id: 'forge-1.7.10', name: 'Forge 1.7.10', type: 'Modded', date: '2014-06' },
-      { id: 'forge-1.6.4', name: 'Forge 1.6.4', type: 'Modded', date: '2013-09' },
-      { id: 'optifine-1.21.5', name: 'OptiFine 1.21.5 HD', type: 'Modded', date: '2025-03' },
-      { id: 'optifine-1.21.4', name: 'OptiFine 1.21.4 HD', type: 'Modded', date: '2024-12' },
-      { id: 'optifine-1.21.1', name: 'OptiFine 1.21.1 HD', type: 'Modded', date: '2024-08' },
-      { id: 'optifine-1.20.4', name: 'OptiFine 1.20.4 HD', type: 'Modded', date: '2023-12' },
-      { id: 'optifine-1.20.1', name: 'OptiFine 1.20.1 HD', type: 'Modded', date: '2023-06' },
-      { id: 'optifine-1.19.4', name: 'OptiFine 1.19.4 HD', type: 'Modded', date: '2023-03' },
-      { id: 'optifine-1.18.2', name: 'OptiFine 1.18.2 HD', type: 'Modded', date: '2022-02' },
-      { id: 'optifine-1.16.5', name: 'OptiFine 1.16.5 HD', type: 'Modded', date: '2021-01' },
-      { id: 'optifine-1.12.2', name: 'OptiFine 1.12.2 HD', type: 'Modded', date: '2017-09' },
-      { id: 'optifine-1.8.9', name: 'OptiFine 1.8.9 HD', type: 'Modded', date: '2015-12' },
-      { id: 'optifine-1.7.10', name: 'OptiFine 1.7.10 HD', type: 'Modded', date: '2014-06' },
-      // Snapshots
-      { id: '25w20a', name: 'Snapshot 25w20a', type: 'Snapshot', date: '2025-05' },
-      { id: '25w14craftmine', name: 'April Fools 25w14craftmine', type: 'Snapshot', date: '2025-04' },
-      { id: '25w08a', name: 'Snapshot 25w08a', type: 'Snapshot', date: '2025-02' },
-      { id: '25w04a', name: 'Snapshot 25w04a', type: 'Snapshot', date: '2025-01' },
-      { id: '25w02a', name: 'Snapshot 25w02a', type: 'Snapshot', date: '2025-01' },
-      { id: '24w46a', name: 'Snapshot 24w46a', type: 'Snapshot', date: '2024-11' },
-      { id: '24w40a', name: 'Snapshot 24w40a', type: 'Snapshot', date: '2024-10' },
-      { id: '24w33a', name: 'Snapshot 24w33a', type: 'Snapshot', date: '2024-08' },
-      { id: '24w14a', name: 'Snapshot 24w14a', type: 'Snapshot', date: '2024-04' },
-      { id: '23w51b', name: 'Snapshot 23w51b', type: 'Snapshot', date: '2023-12' },
-      { id: '20w14infinite', name: 'April Fools 20w14infinite', type: 'Snapshot', date: '2020-04' },
-      { id: '15w14a', name: 'April Fools 15w14a', type: 'Snapshot', date: '2015-04' },
-      // Beta
-      { id: 'b1.8.1', name: 'Beta 1.8.1', type: 'Beta', date: '2011-09' },
-      { id: 'b1.8', name: 'Beta 1.8 (Adventure Update)', type: 'Beta', date: '2011-09' },
-      { id: 'b1.7.3', name: 'Beta 1.7.3', type: 'Beta', date: '2011-07' },
-      { id: 'b1.6.6', name: 'Beta 1.6.6', type: 'Beta', date: '2011-05' },
-      { id: 'b1.5_01', name: 'Beta 1.5_01', type: 'Beta', date: '2011-04' },
-      { id: 'b1.4_01', name: 'Beta 1.4_01', type: 'Beta', date: '2011-04' },
-      { id: 'b1.3_01', name: 'Beta 1.3_01', type: 'Beta', date: '2011-02' },
-      { id: 'b1.2_02', name: 'Beta 1.2_02', type: 'Beta', date: '2011-01' },
-      { id: 'b1.1_02', name: 'Beta 1.1_02', type: 'Beta', date: '2010-12' },
-      { id: 'b1.0', name: 'Beta 1.0', type: 'Beta', date: '2010-12' },
-      // Alpha
-      { id: 'a1.2.6', name: 'Alpha 1.2.6', type: 'Alpha', date: '2010-12' },
-      { id: 'a1.2.5', name: 'Alpha 1.2.5', type: 'Alpha', date: '2010-12' },
-      { id: 'a1.2.3_04', name: 'Alpha 1.2.3_04', type: 'Alpha', date: '2010-11' },
-      { id: 'a1.2.0', name: 'Alpha 1.2.0 (Halloween Update)', type: 'Alpha', date: '2010-10' },
-      { id: 'a1.1.2_01', name: 'Alpha 1.1.2_01', type: 'Alpha', date: '2010-09' },
-      { id: 'a1.1.0', name: 'Alpha 1.1.0', type: 'Alpha', date: '2010-09' },
-      { id: 'a1.0.17_04', name: 'Alpha 1.0.17_04', type: 'Alpha', date: '2010-08' },
-      { id: 'a1.0.4', name: 'Alpha 1.0.4', type: 'Alpha', date: '2010-07' },
-      // Historical
-      { id: 'inf-20100618', name: 'Infdev 20100618', type: 'Alpha', date: '2010-06' },
-      { id: 'in-20100223', name: 'Indev 20100223', type: 'Alpha', date: '2010-02' },
-      { id: 'c0.30_01c', name: 'Classic 0.30', type: 'Alpha', date: '2009-11' },
-      { id: 'c0.0.13a', name: 'Classic 0.0.13a', type: 'Alpha', date: '2009-05' },
-      { id: 'rd-132211', name: 'Pre-Classic rd-132211', type: 'Alpha', date: '2009-05' },
-    ];
-
-    const modsList = [
-      { id: 1, name: 'Sodium', ver: '0.6.0', desc: 'تحسين جذري لمعدل الإطارات (FPS) وأداء الرسوميات.', enabled: true },
-      { id: 2, name: 'Iris Shaders', ver: '1.8.0', desc: 'دعم الشيدرز الحديثة بالتوافق الكامل مع Sodium.', enabled: true },
-      { id: 3, name: 'OptiFine', ver: 'HD U J1', desc: 'تحسين الأداء وإضافة ميزة الزوم ودعم الكابات.', enabled: true },
-      { id: 4, name: 'Lithium', ver: '0.14.2', desc: 'تحسين منطق اللعبة والفيزياء بدون تغيير طريقة اللعب.', enabled: false },
-      { id: 5, name: 'JourneyMap', ver: '5.10.3', desc: 'خريطة تفاعلية حية للعالم داخل اللعبة.', enabled: false },
-    ];
-
-    // =====================================
-    // UI Helpers
-    // =====================================
-    const tabMeta = {
-      home: { title: 'الرئيسية (Play)', subtitle: 'لوحة التشغيل السريع لنسخة Minecraft Java Edition' },
-      versions: { title: 'الإصدارات (Versions)', subtitle: 'جميع إصدارات Java Edition من Alpha حتى 1.21.6 + Modded' },
-      skins: { title: 'السكنات (Skins)', subtitle: 'معاينة ورفع سكنات ماين كرافت القياسية (64×64 / 64×32)' },
-      capes: { title: 'الكابات (Capes)', subtitle: 'اختر كاب جاهز أو ارفع ملف Cape PNG مخصص' },
-      mods: { title: 'المودات (Mods)', subtitle: 'إدارة وتفعيل المودات المثبتة قبل التشغيل' },
-      accounts: { title: 'الحسابات (Accounts)', subtitle: 'التبديل بين حساباتك أو ربط حساب Microsoft' },
-      settings: { title: 'الإعدادات (Settings)', subtitle: 'إعدادات Java والذاكرة ودقة الشاشة والتحديثات' },
-    };
-
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      if (!container) return;
-      const el = document.createElement('div');
-      const colors = type === 'info'
-        ? 'bg-sky-950/95 border-sky-500/40 text-sky-200'
-        : type === 'error'
-          ? 'bg-rose-950/95 border-rose-500/40 text-rose-200'
-          : 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200';
-      el.className = `toast-anim pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-bold shadow-lg ${colors}`;
-      el.textContent = message;
-      container.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => box.classList.add('hidden'), 2800);
     }
 
-    function appendLog(text, colorClass = 'text-zinc-300') {
+    function appendLog(text, cls = 'text-zinc-300') {
       const box = document.getElementById('consoleLogBox');
       if (!box) return;
       const line = document.createElement('div');
-      line.className = colorClass;
+      line.className = cls;
       line.textContent = text;
       box.appendChild(line);
       box.scrollTop = box.scrollHeight;
     }
 
-    function switchTab(tabId) {
-      if (!tabMeta[tabId]) return;
-      state.activeTab = tabId;
-      document.querySelectorAll('.tab-panel').forEach(p => {
-        p.classList.add('hidden');
-        p.classList.remove('flex');
-      });
-      const target = document.getElementById(`tab-${tabId}`);
-      if (target) {
-        target.classList.remove('hidden');
-        target.classList.add('flex');
-      }
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === tabId;
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.quick-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
         btn.className = active
-          ? 'nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 cursor-pointer'
-          : 'nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent cursor-pointer';
-      });
-      document.getElementById('pageTitle').textContent = tabMeta[tabId].title;
-      document.getElementById('pageSubtitle').textContent = tabMeta[tabId].subtitle;
-    }
-
-    function populateQuickVersionSelect() {
-      const sel = document.getElementById('quickVersionSelect');
-      if (!sel) return;
-      sel.innerHTML = '';
-      allVersions.forEach(v => {
-        const opt = document.createElement('option');
-        opt.value = v.id;
-        opt.textContent = `${v.id} (${v.type})`;
-        sel.appendChild(opt);
-      });
-      sel.value = state.version;
-    }
-
-    function syncUserUI() {
-      const u = state.username;
-      const initials = u.slice(0, 2).toUpperCase();
-      document.getElementById('sidebarUsername').textContent = u;
-      document.getElementById('sidebarAvatar').textContent = initials;
-      document.getElementById('headerActiveUser').textContent = u;
-      document.getElementById('heroUsername').textContent = u;
-      const bottomUser = document.getElementById('bottomBarUser');
-      if (bottomUser) bottomUser.textContent = u;
-      const input = document.getElementById('homeUsernameInput');
-      if (input && input.value !== u) input.value = u;
-    }
-
-    function syncVersionUI() {
-      document.getElementById('headerActiveVersion').textContent = state.version;
-      document.getElementById('heroVersionText').textContent = state.version;
-      const bottomVer = document.getElementById('bottomBarVersion');
-      if (bottomVer) bottomVer.textContent = state.version;
-      const sel = document.getElementById('quickVersionSelect');
-      if (sel) sel.value = state.version;
-      const badge = document.getElementById('sidebarVersionCount');
-      if (badge) badge.textContent = allVersions.length;
-    }
-
-    function resetPlayButton() {
-      state.isLaunching = false;
-      const btn = document.getElementById('playBtn');
-      const btnText = document.getElementById('playBtnText');
-      const btnIcon = document.getElementById('playBtnIcon');
-      if (btn) btn.classList.remove('opacity-80');
-      if (btnIcon) btnIcon.className = 'fa-solid fa-play';
-      if (btnText) btnText.textContent = 'تشغيل اللعبة — PLAY';
-    }
-
-    // Bind Electron IPC Listeners if running in Desktop (.exe)
-    if (ipcRenderer) {
-      ipcRenderer.on('launch-log', (_, payload) => {
-        if (payload && payload.text) {
-          appendLog(payload.text, payload.color || 'text-zinc-300');
-        }
+          ? 'quick-nav-btn w-11 h-11 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 flex items-center justify-center transition cursor-pointer'
+          : 'quick-nav-btn w-11 h-11 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent flex items-center justify-center transition cursor-pointer';
       });
 
-      ipcRenderer.on('launch-progress', (_, payload) => {
-        const bar = document.getElementById('launchProgressBar');
-        const pct = document.getElementById('launchPercentText');
-        const status = document.getElementById('launchStatusText');
-        if (bar) bar.style.width = `${payload.percent || 0}%`;
-        if (pct) pct.textContent = `${payload.percent || 0}%`;
-        if (status && payload.status) status.textContent = payload.status;
-      });
-
-      ipcRenderer.on('launch-error', (_, errMsg) => {
-        appendLog(`[Error] ${errMsg}`, 'text-rose-400');
-        showToast(`خطأ أثناء التشغيل: ${errMsg}`, 'error');
-        resetPlayButton();
-      });
-
-      ipcRenderer.on('launch-closed', (_, code) => {
-        appendLog(`[Game] Minecraft exited with code ${code}`, 'text-amber-300');
-        showToast('تم إغلاق اللعبة', 'info');
-        resetPlayButton();
-      });
+      if (tabName === 'mods' && !switchTab._modsLoaded) {
+        switchTab._modsLoaded = true;
+        fetchModrinthHub();
+      }
     }
 
-    // Bind navigation buttons
-    document.querySelectorAll('.nav-btn').forEach(btn => {
+    document.querySelectorAll('.sidebar-btn, .quick-nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
-    document.querySelectorAll('.quick-goto').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+
+    function syncUI() {
+      const verBadge = document.getElementById('headerVersionBadge');
+      if (verBadge) verBadge.textContent = state.version;
+      const activeVerCard = document.getElementById('activeVersionCard');
+      if (activeVerCard) activeVerCard.textContent = state.version;
+      const ramBadge = document.getElementById('headerRamBadge');
+      if (ramBadge) ramBadge.textContent = `${state.ram} GB`;
+      const ramText = document.getElementById('ramValueText');
+      if (ramText) ramText.textContent = `${state.ram} GB`;
+      const ramSlider = document.getElementById('ramSlider');
+      if (ramSlider) ramSlider.value = state.ram;
+      const userBadge = document.getElementById('headerUserBadge');
+      if (userBadge) userBadge.textContent = state.username;
+      const heroUser = document.getElementById('heroUsername');
+      if (heroUser) heroUser.textContent = state.username;
+      const settingsUser = document.getElementById('settingsUsernameInput');
+      if (settingsUser) settingsUser.value = state.username;
+      const activeAccName = document.getElementById('activeAccountNameLabel');
+      const activeAccType = document.getElementById('activeAccountTypeLabel');
+      const activeObj = state.accounts.find(a => a.name === state.username) || { name: state.username, type: 'Offline account' };
+      if (activeAccName) activeAccName.textContent = activeObj.name;
+      if (activeAccType) activeAccType.textContent = activeObj.type;
+      const instCount = document.getElementById('installedCountText');
+      if (instCount) instCount.textContent = state.installed.length;
+      const sideCount = document.getElementById('installedSidebarCount');
+      if (sideCount) sideCount.textContent = state.installed.length;
+      const qs = document.getElementById('quickVersionSelect');
+      if (qs && Array.from(qs.options).some(o => o.value === state.version)) qs.value = state.version;
+    }
+
+    document.getElementById('ramSlider')?.addEventListener('input', e => {
+      state.ram = Number(e.target.value);
+      localStorage.setItem('loueyxd_ram', String(state.ram));
+      syncUI();
     });
-
-    // =====================================
-    // Character Canvas Renderer
-    // =====================================
-    function drawCharacterToCanvas(canvasId, angle) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.imageSmoothingEnabled = false;
-
-      const skin = presetSkins.find(s => s.id === state.selectedSkinId) || presetSkins[0];
-      const cape = presetCapes.find(c => c.id === state.selectedCapeId) || presetCapes[0];
-      const isSlim = state.skinModel === 'slim';
-
-      const S = 7;
-      const armW = (isSlim ? 3 : 4) * S;
-      const headW = 8 * S, headH = 8 * S;
-      const bodyW = 8 * S, bodyH = 12 * S;
-      const armH = 12 * S;
-      const legW = 4 * S, legH = 12 * S;
-      const cx = Math.floor(canvas.width / 2);
-      const topY = 26;
-
-      const bodyX = cx - bodyW / 2;
-      const bodyY = topY + headH;
-      const legsY = bodyY + bodyH;
-
-      ctx.fillStyle = 'rgba(0,0,0,0.45)';
-      ctx.beginPath();
-      ctx.ellipse(cx, legsY + legH + 6, 52, 9, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      const drawUV = (img, sx, sy, sw, sh, dx, dy, dw, dh) => {
-        try { ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh); } catch (_) {}
-      };
-
-      const hasCape = state.selectedCapeId !== 'none' || state.customCapeImg;
-
-      if (angle === 'front' && hasCape) {
-        const capeW = 10 * S;
-        const capeH = 16 * S;
-        const capeX = cx - capeW / 2;
-        const capeY = bodyY + 2;
-        if (state.customCapeImg) {
-          drawUV(state.customCapeImg, 1, 1, 10, 16, capeX, capeY, capeW, capeH);
-        } else {
-          ctx.fillStyle = cape.bg;
-          ctx.fillRect(capeX, capeY, capeW, capeH);
-          ctx.fillStyle = 'rgba(0,0,0,0.28)';
-          ctx.fillRect(capeX, capeY, capeW, capeH);
-        }
-      }
-
-      if (state.customSkinImg) {
-        const img = state.customSkinImg;
-        const isModern = img.height >= 64;
-
-        if (angle === 'front') {
-          drawUV(img, 8, 8, 8, 8, cx - headW / 2, topY, headW, headH);
-          drawUV(img, 40, 8, 8, 8, cx - headW / 2 - 2, topY - 2, headW + 4, headH + 4);
-          drawUV(img, 20, 20, 8, 12, bodyX, bodyY, bodyW, bodyH);
-          if (isModern) drawUV(img, 20, 36, 8, 12, bodyX, bodyY, bodyW, bodyH);
-          const aw = isSlim ? 3 : 4;
-          drawUV(img, 44, 20, aw, 12, bodyX - armW, bodyY, armW, armH);
-          if (isModern) {
-            drawUV(img, 44, 36, aw, 12, bodyX - armW, bodyY, armW, armH);
-            drawUV(img, 36, 52, aw, 12, bodyX + bodyW, bodyY, armW, armH);
-            drawUV(img, 52, 52, aw, 12, bodyX + bodyW, bodyY, armW, armH);
-          } else {
-            drawUV(img, 44, 20, 4, 12, bodyX + bodyW, bodyY, armW, armH);
-          }
-          drawUV(img, 4, 20, 4, 12, bodyX, legsY, legW, legH);
-          if (isModern) {
-            drawUV(img, 4, 36, 4, 12, bodyX, legsY, legW, legH);
-            drawUV(img, 20, 52, 4, 12, bodyX + legW, legsY, legW, legH);
-            drawUV(img, 4, 52, 4, 12, bodyX + legW, legsY, legW, legH);
-          } else {
-            drawUV(img, 4, 20, 4, 12, bodyX + legW, legsY, legW, legH);
-          }
-        } else {
-          drawUV(img, 24, 8, 8, 8, cx - headW / 2, topY, headW, headH);
-          drawUV(img, 56, 8, 8, 8, cx - headW / 2 - 2, topY - 2, headW + 4, headH + 4);
-          drawUV(img, 32, 20, 8, 12, bodyX, bodyY, bodyW, bodyH);
-          if (isModern) drawUV(img, 32, 36, 8, 12, bodyX, bodyY, bodyW, bodyH);
-          const aw = isSlim ? 3 : 4;
-          const armBackX = isSlim ? 51 : 52;
-          drawUV(img, armBackX, 20, aw, 12, bodyX + bodyW, bodyY, armW, armH);
-          if (isModern) {
-            drawUV(img, armBackX, 36, aw, 12, bodyX + bodyW, bodyY, armW, armH);
-            drawUV(img, isSlim ? 43 : 44, 52, aw, 12, bodyX - armW, bodyY, armW, armH);
-            drawUV(img, isSlim ? 59 : 60, 52, aw, 12, bodyX - armW, bodyY, armW, armH);
-          } else {
-            drawUV(img, 52, 20, 4, 12, bodyX - armW, bodyY, armW, armH);
-          }
-          drawUV(img, 12, 20, 4, 12, bodyX + legW, legsY, legW, legH);
-          if (isModern) {
-            drawUV(img, 12, 36, 4, 12, bodyX + legW, legsY, legW, legH);
-            drawUV(img, 28, 52, 4, 12, bodyX, legsY, legW, legH);
-            drawUV(img, 12, 52, 4, 12, bodyX, legsY, legW, legH);
-          } else {
-            drawUV(img, 12, 20, 4, 12, bodyX, legsY, legW, legH);
-          }
-        }
-      } else {
-        const px = (x, y, w, h, color) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
-        px(cx - headW / 2, topY, headW, headH, skin.skin);
-        if (angle === 'front') {
-          px(cx - headW / 2, topY, headW, 2 * S, skin.hair);
-          px(cx - headW / 2, topY + 2 * S, S, S, skin.hair);
-          px(cx + headW / 2 - S, topY + 2 * S, S, S, skin.hair);
-          px(cx - 3 * S, topY + 4 * S, S, S, '#ffffff');
-          px(cx - 2 * S, topY + 4 * S, S, S, skin.accent);
-          px(cx + S, topY + 4 * S, S, S, skin.accent);
-          px(cx + 2 * S, topY + 4 * S, S, S, '#ffffff');
-          px(cx - S, topY + 5 * S, 2 * S, S, 'rgba(0,0,0,0.16)');
-          px(cx - S, topY + 6 * S, 2 * S, S, 'rgba(0,0,0,0.22)');
-        } else {
-          px(cx - headW / 2, topY, headW, 6 * S, skin.hair);
-          px(cx - headW / 2 + S, topY + 6 * S, 6 * S, S, skin.hair);
-        }
-        px(bodyX, bodyY, bodyW, bodyH, skin.shirt);
-        px(bodyX, bodyY, bodyW, 2 * S, skin.accent);
-        if (angle === 'front') {
-          px(bodyX + 3 * S, bodyY, 2 * S, S, skin.skin);
-          px(bodyX, bodyY + 10 * S, bodyW, 2 * S, skin.accent);
-        }
-        px(bodyX - armW, bodyY, armW, 5 * S, skin.shirt);
-        px(bodyX - armW, bodyY, armW, S, skin.accent);
-        px(bodyX - armW, bodyY + 5 * S, armW, 7 * S, skin.skin);
-        px(bodyX + bodyW, bodyY, armW, 5 * S, skin.shirt);
-        px(bodyX + bodyW, bodyY, armW, S, skin.accent);
-        px(bodyX + bodyW, bodyY + 5 * S, armW, 7 * S, skin.skin);
-        px(bodyX, legsY, legW, 10 * S, skin.pants);
-        px(bodyX + legW, legsY, legW, 10 * S, skin.pants);
-        px(cx - 1, legsY, 2, 10 * S, 'rgba(0,0,0,0.25)');
-        px(bodyX, legsY + 10 * S, legW, 2 * S, '#18181b');
-        px(bodyX + legW, legsY + 10 * S, legW, 2 * S, '#18181b');
-      }
-
-      if (angle === 'back' && hasCape) {
-        const capeW = 10 * S;
-        const capeH = 16 * S;
-        const capeX = cx - capeW / 2;
-        const capeY = bodyY + 1;
-        if (state.customCapeImg) {
-          const isSheet = state.customCapeImg.width >= 64 && state.customCapeImg.height >= 32;
-          if (isSheet) drawUV(state.customCapeImg, 1, 1, 10, 16, capeX, capeY, capeW, capeH);
-          else ctx.drawImage(state.customCapeImg, capeX, capeY, capeW, capeH);
-        } else {
-          ctx.fillStyle = cape.bg;
-          ctx.fillRect(capeX, capeY, capeW, capeH);
-          ctx.strokeStyle = 'rgba(0,0,0,0.35)';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(capeX + 1, capeY + 1, capeW - 2, capeH - 2);
-          ctx.fillStyle = cape.stripe;
-          ctx.fillRect(capeX + S, capeY + S, capeW - 2 * S, S);
-          ctx.fillRect(capeX + S, capeY + capeH - 2 * S, capeW - 2 * S, S);
-          ctx.font = 'bold 20px Inter, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillStyle = '#ffffff';
-          ctx.fillText(cape.icon, cx, capeY + capeH / 2);
-        }
-      }
-    }
-
-    function renderAllPreviews() {
-      drawCharacterToCanvas('skinPreviewCanvas', state.skinAngle);
-      drawCharacterToCanvas('capePreviewCanvas', 'back');
-      const skin = presetSkins.find(s => s.id === state.selectedSkinId) || presetSkins[0];
-      const cape = presetCapes.find(c => c.id === state.selectedCapeId) || presetCapes[0];
-      document.getElementById('skinModelTag').textContent = state.skinModel === 'slim' ? 'Slim (Alex 3px)' : 'Classic (Steve 4px)';
-      document.getElementById('homeModelBadge').textContent = state.skinModel === 'slim' ? 'Slim (3px)' : 'Classic (4px)';
-      document.getElementById('homeSkinBadge').textContent = state.customSkinImg ? 'Custom PNG' : skin.name;
-      const capeName = state.customCapeImg ? 'Custom PNG' : cape.name;
-      document.getElementById('activeCapeLabel').textContent = capeName;
-      document.getElementById('heroCapeBadge').textContent = capeName;
-    }
-
-    function renderPresetSkins() {
-      const grid = document.getElementById('presetSkinsGrid');
-      grid.innerHTML = '';
-      presetSkins.forEach(s => {
-        const active = !state.customSkinImg && state.selectedSkinId === s.id;
-        const btn = document.createElement('button');
-        btn.className = `p-3 rounded-xl border text-center transition flex flex-col items-center gap-2 cursor-pointer ${
-          active ? 'bg-emerald-500/15 border-emerald-500 text-white' : 'bg-obsidian-950/70 border-white/10 text-zinc-400 hover:border-white/25 hover:text-white'
-        }`;
-        btn.innerHTML = `
-          <div class="w-10 h-10 rounded-lg border border-white/15 flex items-center justify-center" style="background:${s.shirt}">
-            <div class="w-5 h-5 rounded-sm" style="background:${s.skin}"></div>
-          </div>
-          <span class="text-xs font-bold truncate w-full">${s.name}</span>
-        `;
-        btn.addEventListener('click', () => {
-          state.customSkinImg = null;
-          state.selectedSkinId = s.id;
-          renderPresetSkins();
-          renderAllPreviews();
-        });
-        grid.appendChild(btn);
-      });
-    }
-
-    function renderPresetCapes() {
-      const grid = document.getElementById('presetCapesGrid');
-      grid.innerHTML = '';
-      presetCapes.forEach(c => {
-        const active = !state.customCapeImg && state.selectedCapeId === c.id;
-        const btn = document.createElement('button');
-        btn.className = `p-3 rounded-xl border text-center transition flex flex-col items-center gap-2 cursor-pointer ${
-          active ? 'bg-emerald-500/15 border-emerald-500 text-white' : 'bg-obsidian-950/70 border-white/10 text-zinc-400 hover:border-white/25 hover:text-white'
-        }`;
-        btn.innerHTML = `
-          <div class="w-9 h-12 rounded-md border border-white/20 flex items-center justify-center text-xs font-extrabold text-white" style="background:${c.bg}">
-            ${c.icon}
-          </div>
-          <span class="text-xs font-bold truncate w-full">${c.name}</span>
-        `;
-        btn.addEventListener('click', () => {
-          state.customCapeImg = null;
-          state.selectedCapeId = c.id;
-          renderPresetCapes();
-          renderAllPreviews();
-        });
-        grid.appendChild(btn);
-      });
-    }
-
-    function getTypeBadgeStyle(type) {
-      switch (type) {
-        case 'Release': return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
-        case 'Modded': return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
-        case 'Snapshot': return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
-        case 'Beta': return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
-        case 'Alpha': return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
-        default: return 'bg-zinc-700/40 text-zinc-300 border-zinc-600/40';
-      }
-    }
-
-    function renderVersionsList() {
-      const grid = document.getElementById('versionsListGrid');
-      const q = state.versionSearch.trim().toLowerCase();
-      const filtered = allVersions.filter(v => {
-        const matchType = state.versionFilter === 'all' || v.type === state.versionFilter;
-        const matchSearch = !q || v.name.toLowerCase().includes(q) || v.id.toLowerCase().includes(q) || v.type.toLowerCase().includes(q);
-        return matchType && matchSearch;
-      });
-      document.getElementById('versionsResultCount').textContent = filtered.length;
-      grid.innerHTML = '';
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-zinc-400 text-sm">لا توجد إصدارات مطابقة للبحث "${state.versionSearch}".</div>`;
-        return;
-      }
-      filtered.forEach(v => {
-        const selected = state.version === v.id;
-        const card = document.createElement('div');
-        card.className = `glass-panel rounded-2xl p-4 border flex flex-col justify-between gap-3 transition ${
-          selected ? 'border-emerald-500/70 bg-emerald-500/5' : 'border-white/10 hover:border-white/20'
-        }`;
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <h4 class="text-sm font-extrabold text-white truncate">${v.name}</h4>
-              <p class="text-[11px] font-mono text-zinc-500 mt-0.5">${v.id} • ${v.date}</p>
-            </div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${getTypeBadgeStyle(v.type)}">${v.type}</span>
-          </div>
-          <button data-ver="${v.id}" class="select-ver-btn w-full py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-            selected ? 'bg-emerald-500 text-white' : 'bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-300 text-zinc-200'
-          }">${selected ? '✓ مُختار حالياً' : 'اختيار'}</button>
-        `;
-        grid.appendChild(card);
-      });
-      grid.querySelectorAll('.select-ver-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.version = btn.dataset.ver;
-          syncVersionUI();
-          renderVersionsList();
-          showToast(`تم اختيار الإصدار ${state.version}`);
-          appendLog(`[Version] Selected ${state.version}`, 'text-emerald-400');
-        });
-      });
-    }
-
-    function renderAccountsList() {
-      const grid = document.getElementById('accountsListGrid');
-      grid.innerHTML = '';
-      state.accounts.forEach(acc => {
-        const isActive = state.username === acc.name;
-        const card = document.createElement('div');
-        card.className = `glass-panel rounded-2xl p-4 border flex items-center justify-between gap-3 ${
-          isActive ? 'border-emerald-500/60 bg-emerald-500/5' : 'border-white/10'
-        }`;
-        card.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center font-extrabold text-sm text-white shrink-0 border border-white/15" style="background:${acc.color}">
-              ${acc.name.slice(0, 2).toUpperCase()}
-            </div>
-            <div class="min-w-0">
-              <p class="text-sm font-bold text-white truncate">${acc.name}</p>
-              <p class="text-[11px] text-zinc-400">${acc.type} Account</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button data-name="${acc.name}" class="switch-acc-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-              isActive ? 'bg-emerald-500 text-white' : 'bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-300 text-zinc-200'
-            }">${isActive ? 'نشط' : 'تبديل'}</button>
-            ${state.accounts.length > 1 ? `<button data-id="${acc.id}" class="del-acc-btn w-8 h-8 rounded-xl bg-rose-500/10 hover:bg-rose-500/25 text-rose-400 text-xs transition cursor-pointer" title="حذف"><i class="fa-solid fa-trash"></i></button>` : ''}
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-      grid.querySelectorAll('.switch-acc-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.username = btn.dataset.name;
-          syncUserUI();
-          renderAccountsList();
-          showToast(`تم التبديل إلى الحساب ${state.username}`);
-          appendLog(`[Auth] Switched active profile to ${state.username}`, 'text-emerald-400');
-        });
-      });
-      grid.querySelectorAll('.del-acc-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = Number(btn.dataset.id);
-          const target = state.accounts.find(a => a.id === id);
-          state.accounts = state.accounts.filter(a => a.id !== id);
-          if (target && state.username === target.name && state.accounts.length > 0) {
-            state.username = state.accounts[0].name;
-            syncUserUI();
-          }
-          renderAccountsList();
-          showToast('تم حذف الحساب', 'info');
-        });
-      });
-    }
-
-    function renderModsList() {
-      const grid = document.getElementById('modsListGrid');
-      grid.innerHTML = '';
-      let activeCount = 0;
-      modsList.forEach(m => {
-        if (m.enabled) activeCount++;
-        const card = document.createElement('div');
-        card.className = 'glass-panel rounded-2xl p-4 border border-white/10 flex items-center justify-between gap-4';
-        card.innerHTML = `
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h4 class="text-sm font-extrabold text-white">${m.name}</h4>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-zinc-300">${m.ver}</span>
-            </div>
-            <p class="text-xs text-zinc-400 mt-1">${m.desc}</p>
-          </div>
-          <button data-mod="${m.id}" class="toggle-mod-btn w-12 h-6 rounded-full p-0.5 transition shrink-0 cursor-pointer ${m.enabled ? 'bg-emerald-500' : 'bg-zinc-700'}">
-            <div class="toggle-dot w-5 h-5 rounded-full bg-white shadow ${m.enabled ? 'translate-x-0' : '-translate-x-6'}"></div>
-          </button>
-        `;
-        grid.appendChild(card);
-      });
-      document.getElementById('homeModsBadge').textContent = `${activeCount} / ${modsList.length} Active`;
-      grid.querySelectorAll('.toggle-mod-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const mod = modsList.find(x => x.id === Number(btn.dataset.mod));
-          if (!mod) return;
-          mod.enabled = !mod.enabled;
-          renderModsList();
-          showToast(`${mod.name}: ${mod.enabled ? 'مفعّل' : 'معطّل'}`, mod.enabled ? 'success' : 'info');
-        });
-      });
-    }
-
-    // =====================================
-    // Event Listeners
-    // =====================================
-    document.getElementById('homeUsernameInput').addEventListener('input', e => {
-      const val = e.target.value.trim() || 'LoueyXD';
-      state.username = val;
-      syncUserUI();
-    });
-
-    document.getElementById('ramSlider').addEventListener('input', e => {
-      state.ram = e.target.value;
-      document.getElementById('ramValueText').textContent = `${state.ram} GB`;
-      document.getElementById('heroRamBadge').textContent = `${state.ram} GB`;
-      document.getElementById('headerRamBadge').textContent = `${state.ram} GB`;
-      const bottomRam = document.getElementById('bottomBarRam');
-      if (bottomRam) bottomRam.textContent = `RAM: ${state.ram} GB`;
-    });
-
-    const bottomPlayBtn = document.getElementById('bottomPlayBtn');
-    if (bottomPlayBtn) {
-      bottomPlayBtn.addEventListener('click', () => {
-        switchTab('home');
-        document.getElementById('playBtn').click();
-      });
-    }
-
-    document.getElementById('quickVersionSelect').addEventListener('change', e => {
+    document.getElementById('quickVersionSelect')?.addEventListener('change', e => {
       state.version = e.target.value;
-      syncVersionUI();
-      renderVersionsList();
+      localStorage.setItem('loueyxd_version', state.version);
+      syncUI();
       showToast(`تم اختيار الإصدار ${state.version}`);
-      appendLog(`[Version] Switched to ${state.version}`, 'text-emerald-400');
     });
-
-    document.getElementById('msLoginBtn').addEventListener('click', () => {
-      showToast('ربط Microsoft OAuth سيتم إضافته في تحديث قادم', 'info');
-      appendLog('[Auth] Microsoft OAuth placeholder clicked.', 'text-sky-400');
-    });
-
-    document.getElementById('clearLogsBtn').addEventListener('click', () => {
+    document.getElementById('clearLogsBtn')?.addEventListener('click', () => {
       document.getElementById('consoleLogBox').innerHTML = '';
       appendLog('[LoueyXD] Console cleared.', 'text-zinc-500');
     });
-    document.getElementById('toggleExpandLogsBtn').addEventListener('click', () => {
-      state.logsExpanded = !state.logsExpanded;
-      const box = document.getElementById('consoleLogBox');
-      box.classList.toggle('max-h-[260px]', !state.logsExpanded);
-      box.classList.toggle('max-h-[480px]', state.logsExpanded);
+    document.getElementById('saveSettingsBtn')?.addEventListener('click', () => {
+      const name = document.getElementById('settingsUsernameInput').value.trim();
+      if (name.length < 3) return showToast('الاسم قصير جداً.');
+      state.username = name;
+      if (!state.accounts.some(a => a.name === name)) {
+        state.accounts.push({ name, type: 'Offline account' });
+        localStorage.setItem('loueyxd_accounts_list', JSON.stringify(state.accounts));
+      }
+      localStorage.setItem('loueyxd_user', name);
+      syncUI();
+      renderAccountsDropdown();
+      showToast('تم حفظ الإعدادات.');
     });
 
-    // Launch Button (Real Electron IPC or Browser Preview Simulation)
-    document.getElementById('playBtn').addEventListener('click', () => {
-      if (state.isLaunching) return;
-      state.isLaunching = true;
-      const btn = document.getElementById('playBtn');
-      const btnText = document.getElementById('playBtnText');
-      const btnIcon = document.getElementById('playBtnIcon');
-      const wrap = document.getElementById('launchProgressWrap');
-      const bar = document.getElementById('launchProgressBar');
-      const status = document.getElementById('launchStatusText');
-      const pct = document.getElementById('launchPercentText');
-
-      btn.classList.add('opacity-80');
-      btnIcon.className = 'fa-solid fa-spinner fa-spin';
-      btnText.textContent = 'جاري تشغيل Minecraft...';
-      wrap.classList.remove('hidden');
-      wrap.classList.add('flex');
-      bar.style.width = '5%';
-      pct.textContent = '5%';
-      status.textContent = 'جاري الاتصال بمحرك التشغيل...';
-
-      if (ipcRenderer) {
-        const javaPath = (document.getElementById('javaPathInput')?.value || '').trim();
-        const fullscreen = Boolean(document.getElementById('fullscreenToggle')?.checked);
-        appendLog(`[Electron] Launching Minecraft ${state.version} as ${state.username} (${state.ram}GB RAM)...`, 'text-emerald-400');
-        ipcRenderer.send('launch-game', {
-          username: state.username,
-          version: state.version,
-          ram: Number(state.ram),
-          javaPath,
-          fullscreen,
+    // ACCOUNT SWITCHER (SKlauncher Style)
+    function renderAccountsDropdown() {
+      const list = document.getElementById('otherAccountsList');
+      if (!list) return;
+      const others = state.accounts.filter(a => a.name !== state.username);
+      if (!others.length) {
+        list.innerHTML = '<div class="text-[11px] text-zinc-500 px-2 py-2 text-center">لا توجد حسابات أخرى.</div>';
+        return;
+      }
+      list.innerHTML = '';
+      others.forEach(acc => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 p-2 rounded-xl hover:bg-white/5 transition';
+        row.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0 cursor-pointer switch-acc-hit flex-1">
+            <div class="w-7 h-7 rounded-lg bg-white/10 text-zinc-200 flex items-center justify-center text-[10px]"><i class="fa-solid fa-user"></i></div>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${acc.name}</p>
+              <p class="text-[10px] text-zinc-400">${acc.type}</p>
+            </div>
+          </div>
+          <button type="button" class="del-acc-btn w-6 h-6 rounded-lg hover:bg-rose-500/20 text-zinc-400 hover:text-rose-300 text-[10px] flex items-center justify-center cursor-pointer" title="حذف"><i class="fa-solid fa-trash"></i></button>
+        `;
+        row.querySelector('.switch-acc-hit').addEventListener('click', () => {
+          state.username = acc.name;
+          localStorage.setItem('loueyxd_user', acc.name);
+          syncUI();
+          renderAccountsDropdown();
+          document.getElementById('accountSwitcherDropdown')?.classList.add('hidden');
+          showToast(`تم التبديل إلى حساب ${acc.name}`);
         });
+        row.querySelector('.del-acc-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.accounts = state.accounts.filter(a => a.name !== acc.name);
+          localStorage.setItem('loueyxd_accounts_list', JSON.stringify(state.accounts));
+          renderAccountsDropdown();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById('accountSwitcherBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      renderAccountsDropdown();
+      document.getElementById('accountSwitcherDropdown')?.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('accountSwitcherDropdown');
+      const btn = document.getElementById('accountSwitcherBtn');
+      if (dd && !dd.contains(e.target) && btn && !btn.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+    document.getElementById('openAddAccountModalBtn')?.addEventListener('click', () => {
+      document.getElementById('accountSwitcherDropdown')?.classList.add('hidden');
+      document.getElementById('addAccountModal')?.classList.remove('hidden');
+    });
+    document.getElementById('cancelAddAccountBtn')?.addEventListener('click', () => {
+      document.getElementById('addAccountModal')?.classList.add('hidden');
+    });
+    document.getElementById('confirmAddAccountBtn')?.addEventListener('click', () => {
+      const name = (document.getElementById('newAccountNameInput')?.value || '').trim();
+      const type = document.getElementById('newAccountTypeSelect')?.value || 'Offline account';
+      if (name.length < 3) return showToast('أدخل اسماً من 3 أحرف على الأقل.');
+      if (!state.accounts.some(a => a.name.toLowerCase() === name.toLowerCase())) {
+        state.accounts.push({ name, type });
+      }
+      state.username = name;
+      localStorage.setItem('loueyxd_accounts_list', JSON.stringify(state.accounts));
+      localStorage.setItem('loueyxd_user', name);
+      document.getElementById('newAccountNameInput').value = '';
+      document.getElementById('addAccountModal')?.classList.add('hidden');
+      syncUI();
+      renderAccountsDropdown();
+      showToast(`تمت إضافة وتفعيل حساب ${name}`);
+    });
+
+    // SETTINGS SUB-NAVIGATION
+    document.querySelectorAll('.settings-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pane = btn.dataset.spane;
+        document.querySelectorAll('.settings-pane').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`spane-${pane}`)?.classList.remove('hidden');
+        document.querySelectorAll('.settings-nav-btn').forEach(b => {
+          const active = b.dataset.spane === pane;
+          b.className = active
+            ? 'settings-nav-btn w-full px-3 py-2.5 rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-500/35 text-xs font-bold flex items-center gap-2.5 cursor-pointer text-right'
+            : 'settings-nav-btn w-full px-3 py-2.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent text-xs font-bold flex items-center gap-2.5 cursor-pointer text-right';
+        });
+      });
+    });
+    document.getElementById('hubSearchBtn')?.addEventListener('click', fetchModrinthHub);
+
+    // LIBRARY & INSTALLED CONTENT HELPERS
+    function renderLibraryInstances() {
+      const grid = document.getElementById('libraryInstancesGrid');
+      const search = (document.getElementById('librarySearchInput')?.value || '').trim().toLowerCase();
+      const sort = document.getElementById('librarySortSelect')?.value || 'recent';
+      if (!grid) return;
+
+      let list = state.instances.filter(i => !search || (i.name || '').toLowerCase().includes(search));
+      if (sort === 'name') list.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-xs text-zinc-400">
+          لا توجد Instances بعد. اضغط <strong>New Instance</strong> لإضافة إصدار جديد.
+        </div>`;
         return;
       }
 
-      // Fallback simulation when previewing in browser
-      const steps = [
-        { p: 20, msg: 'التحقق من ملفات Java والحساب...', log: `[Auth] Logging in as ${state.username}...`, color: 'text-zinc-300' },
-        { p: 45, msg: `تجهيز الإصدار ${state.version}...`, log: `[Assets] Loading version ${state.version}...`, color: 'text-sky-400' },
-        { p: 72, msg: 'تطبيق السكن والكاب والمودات...', log: `[Cosmetics] Skin(${state.skinModel}) + Cape(${state.selectedCapeId})`, color: 'text-emerald-300' },
-        { p: 92, msg: `تشغيل JVM مع ${state.ram}GB RAM...`, log: `[JVM] -Xmx${state.ram}G -Xms2G`, color: 'text-amber-300' },
-        { p: 100, msg: 'تم تشغيل اللعبة بنجاح! (معاينة متصفح)', log: `[Preview] Launch complete for ${state.version}.`, color: 'text-emerald-400' },
-      ];
-
-      let i = 0;
-      const timer = setInterval(() => {
-        const s = steps[i];
-        bar.style.width = `${s.p}%`;
-        pct.textContent = `${s.p}%`;
-        status.textContent = s.msg;
-        appendLog(s.log, s.color);
-        i++;
-        if (i >= steps.length) {
-          clearInterval(timer);
-          showToast(`تم تشغيل ${state.version} (وضع المعاينة)`);
-          setTimeout(resetPlayButton, 1200);
-        }
-      }, 600);
-    });
-
-    // Skins controls
-    document.getElementById('skinFlipBtn').addEventListener('click', () => {
-      state.skinAngle = state.skinAngle === 'front' ? 'back' : 'front';
-      document.getElementById('skinAngleLabel').textContent = state.skinAngle === 'front' ? 'أمام' : 'خلف';
-      renderAllPreviews();
-    });
-    document.getElementById('modelClassicBtn').addEventListener('click', () => {
-      state.skinModel = 'classic';
-      document.getElementById('modelClassicBtn').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white transition cursor-pointer';
-      document.getElementById('modelSlimBtn').className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer';
-      renderAllPreviews();
-    });
-    document.getElementById('modelSlimBtn').addEventListener('click', () => {
-      state.skinModel = 'slim';
-      document.getElementById('modelSlimBtn').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white transition cursor-pointer';
-      document.getElementById('modelClassicBtn').className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer';
-      renderAllPreviews();
-    });
-    document.getElementById('skinUploadInput').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          state.customSkinImg = img;
-          renderPresetSkins();
-          renderAllPreviews();
-          showToast('تم رفع السكن المخصص بنجاح!');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-    document.getElementById('saveSkinBtn').addEventListener('click', () => {
-      showToast('تم تطبيق السكن على حسابك بنجاح');
-      appendLog(`[Skin] Applied for ${state.username}`, 'text-emerald-400');
-    });
-
-    // Capes controls
-    document.getElementById('capeUploadInput').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          state.customCapeImg = img;
-          renderPresetCapes();
-          renderAllPreviews();
-          showToast('تم رفع الكاب المخصص بنجاح!');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-    document.getElementById('saveCapeBtn').addEventListener('click', () => {
-      showToast('تم حفظ وتطبيق الكاب بنجاح');
-      appendLog(`[Cape] Applied cape (${state.selectedCapeId})`, 'text-emerald-400');
-    });
-
-    // Versions search & filter pills
-    document.getElementById('versionSearchInput').addEventListener('input', e => {
-      state.versionSearch = e.target.value;
-      renderVersionsList();
-    });
-    document.querySelectorAll('.filter-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        state.versionFilter = pill.dataset.filter;
-        document.querySelectorAll('.filter-pill').forEach(p => {
-          p.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/5 text-zinc-300 hover:bg-white/10 transition cursor-pointer';
+      grid.innerHTML = '';
+      list.forEach(inst => {
+        const card = document.createElement('div');
+        card.className = 'glass-panel rounded-2xl p-4 flex flex-col gap-2 border border-white/10 hover:border-indigo-400/50 transition';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[10px] font-bold">${inst.loader || 'Vanilla'}</span>
+            <button type="button" class="del-inst-btn text-zinc-500 hover:text-rose-400 text-xs cursor-pointer" title="حذف"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          <p class="text-sm font-black text-white truncate">${inst.name || inst.version}</p>
+          <p class="text-[11px] text-zinc-400">${inst.version}</p>
+        `;
+        card.querySelector('.del-inst-btn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.instances = state.instances.filter(x => x.id !== inst.id);
+          localStorage.setItem('loueyxd_instances', JSON.stringify(state.instances));
+          renderLibraryInstances();
+          showToast('تم حذف الـ Instance.');
         });
-        pill.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-white transition cursor-pointer';
+        card.addEventListener('click', () => {
+          state.version = inst.version;
+          localStorage.setItem('loueyxd_version', inst.version);
+          syncUI();
+          showToast(`تم اختيار ${inst.name || inst.version}`);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderInstalledList() {
+      const countEl = document.getElementById('installedCountText');
+      const sideEl = document.getElementById('installedSidebarCount');
+      if (countEl) countEl.textContent = String(state.installed.length);
+      if (sideEl) sideEl.textContent = String(state.installed.length);
+    }
+
+    // CONTENT HUB (MODRINTH API)
+    async function fetchModrinthHub() {
+      const grid = document.getElementById('hubGrid');
+      const countEl = document.getElementById('hubResultsCount');
+      const q = (document.getElementById('hubSearchInput')?.value || '').trim();
+      if (!grid) return;
+
+      grid.innerHTML = '<div class="col-span-full text-center text-xs text-zinc-400 py-8">جاري البحث في Modrinth...</div>';
+      try {
+        const facets = encodeURIComponent(JSON.stringify([[`project_type:${state.hubType}`]]));
+        const url = `https://api.modrinth.com/v2/search?limit=100&facets=${facets}${q ? `&query=${encodeURIComponent(q)}` : ''}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const hits = Array.isArray(data.hits) ? data.hits : [];
+        if (countEl) countEl.textContent = `${hits.length} results`;
+
+        if (!hits.length) {
+          grid.innerHTML = '<div class="col-span-full text-center text-xs text-zinc-400 py-8">لا توجد نتائج.</div>';
+          return;
+        }
+
+        grid.innerHTML = '';
+        hits.forEach(item => {
+          const isInstalled = state.installed.some(x => x.id === item.project_id);
+          const card = document.createElement('div');
+          card.className = 'glass-panel rounded-2xl p-3.5 flex flex-col gap-2.5 border border-white/10 hover:border-indigo-400/40 transition';
+          card.innerHTML = `
+            <div class="flex items-start gap-2.5">
+              ${item.icon_url
+                ? `<img src="${item.icon_url}" alt="" class="w-10 h-10 rounded-xl object-cover bg-white/5 shrink-0" />`
+                : `<div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-cube"></i></div>`}
+              <div class="min-w-0 flex-1">
+                <p class="text-xs font-black text-white truncate">${item.title || item.slug}</p>
+                <p class="text-[10px] text-zinc-400 truncate">${item.author || 'Unknown'}</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-zinc-400 line-clamp-2 flex-1">${item.description || ''}</p>
+            <button type="button" class="install-hub-btn w-full py-1.5 rounded-lg text-[11px] font-black cursor-pointer transition ${
+              isInstalled ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-indigo-500 hover:bg-indigo-400 text-white'
+            }">${isInstalled ? 'Installed' : 'Install'}</button>
+          `;
+          card.querySelector('.install-hub-btn')?.addEventListener('click', () => {
+            if (isInstalled) {
+              state.installed = state.installed.filter(x => x.id !== item.project_id);
+            } else {
+              state.installed.push({ id: item.project_id, title: item.title, type: state.hubType });
+            }
+            localStorage.setItem('loueyxd_installed_mods', JSON.stringify(state.installed));
+            renderInstalledList();
+            syncUI();
+            fetchModrinthHub();
+            showToast(isInstalled ? `تمت إزالة ${item.title}` : `تمت إضافة ${item.title}`);
+          });
+          grid.appendChild(card);
+        });
+      } catch (_) {
+        grid.innerHTML = '<div class="col-span-full text-center text-xs text-rose-400 py-8">تعذّر الاتصال بـ Modrinth API.</div>';
+      }
+    }
+
+    document.querySelectorAll('.hub-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.hubType = btn.dataset.type || 'modpack';
+        document.querySelectorAll('.hub-type-btn').forEach(b => {
+          b.className = b.dataset.type === state.hubType
+            ? 'hub-type-btn px-2.5 py-2 rounded-lg text-[11px] font-bold bg-indigo-500 text-white cursor-pointer'
+            : 'hub-type-btn px-2.5 py-2 rounded-lg text-[11px] font-bold bg-white/5 text-zinc-300 cursor-pointer';
+        });
+        fetchModrinthHub();
+      });
+    });
+
+    // ALL MOJANG VERSIONS
+    const versionsList = [
+      { id: '1.21.4', type: 'release', desc: 'أحدث إصدار مستقر' },
+      { id: '1.21.1', type: 'release', desc: 'شائع للمودات' },
+      { id: '1.20.4', type: 'release', desc: 'دعم Fabric/Forge' },
+      { id: '1.20.1', type: 'release', desc: 'الأفضل للمودباكات' },
+      { id: '1.19.4', type: 'release', desc: 'أداء ممتاز' },
+      { id: '1.8.9', type: 'release', desc: 'كلاسيكي PvP' },
+    ];
+    let allMojangVersions = [...versionsList];
+    let currentVersionFilter = 'all';
+
+    async function fetchAllMojangVersions() {
+      const countEl = document.getElementById('versionsTotalCount');
+      if (countEl) countEl.textContent = '...';
+      try {
+        const res = await fetch('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json', { cache: 'no-store' });
+        const data = await res.json();
+        if (Array.isArray(data.versions) && data.versions.length > 0) {
+          allMojangVersions = data.versions.map(v => ({
+            id: v.id,
+            type: v.type || 'release',
+            desc: v.releaseTime ? new Date(v.releaseTime).toLocaleDateString('ar-DZ') : (v.type || ''),
+          }));
+          const qs = document.getElementById('quickVersionSelect');
+          if (qs) {
+            const topReleases = allMojangVersions.filter(v => v.type === 'release').slice(0, 40);
+            qs.innerHTML = topReleases.map(v => `<option value="${v.id}">${v.id} (Release)</option>`).join('');
+            if (allMojangVersions.some(v => v.id === state.version)) qs.value = state.version;
+          }
+          appendLog(`[Mojang API] Loaded ${allMojangVersions.length} Minecraft versions.`, 'text-emerald-400');
+        }
+      } catch (_) {
+        appendLog('[Mojang API] Using local fallback versions list.', 'text-amber-300');
+      }
+      renderVersionsList();
+    }
+
+    function renderVersionsList() {
+      const grid = document.getElementById('versionsGrid');
+      const countEl = document.getElementById('versionsTotalCount');
+      const search = (document.getElementById('versionSearchInput')?.value || '').trim().toLowerCase();
+      if (!grid) return;
+
+      const filtered = allMojangVersions.filter(v => {
+        const matchType = currentVersionFilter === 'all' || v.type === currentVersionFilter;
+        const matchQuery = !search || v.id.toLowerCase().includes(search);
+        return matchType && matchQuery;
+      });
+      if (countEl) countEl.textContent = String(filtered.length);
+      grid.innerHTML = '';
+
+      filtered.slice(0, 200).forEach(v => {
+        const active = v.id === state.version;
+        const badgeCls = v.type === 'release' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-zinc-300';
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `glass-panel rounded-xl p-3 text-right flex flex-col gap-1 border transition cursor-pointer ${
+          active ? 'border-emerald-400 bg-emerald-500/10' : 'border-white/10 hover:border-white/25'
+        }`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="text-xs font-black text-white truncate">${v.id}</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${badgeCls}">${v.type.replace('old_', '')}</span>
+          </div>
+          <span class="text-[10px] text-zinc-400 truncate">${v.desc || ''}</span>
+        `;
+        card.addEventListener('click', () => {
+          state.version = v.id;
+          localStorage.setItem('loueyxd_version', v.id);
+          syncUI();
+          renderVersionsList();
+          showToast(`تم اختيار الإصدار ${v.id}`);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('refreshVersionsBtn')?.addEventListener('click', fetchAllMojangVersions);
+    document.getElementById('versionSearchInput')?.addEventListener('input', renderVersionsList);
+    document.querySelectorAll('.ver-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentVersionFilter = btn.dataset.vtype || 'all';
+        document.querySelectorAll('.ver-filter-btn').forEach(b => {
+          b.className = b.dataset.vtype === currentVersionFilter
+            ? 'ver-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950 cursor-pointer'
+            : 'ver-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300 cursor-pointer';
+        });
         renderVersionsList();
       });
     });
 
-    // Accounts add
-    document.getElementById('addAccountBtn').addEventListener('click', () => {
-      const input = document.getElementById('newAccountInput');
-      const name = input.value.trim();
-      if (!name) return;
-      const palette = ['#10b981', '#0ea5e9', '#8b5cf6', '#f59e0b', '#ec4899'];
-      state.accounts.push({ id: Date.now(), name, type: 'Offline', color: palette[state.accounts.length % palette.length] });
-      state.username = name;
-      input.value = '';
-      syncUserUI();
-      renderAccountsList();
-      showToast(`تمت إضافة الحساب ${name} وتفعيله`);
-    });
+    // CHARACTERS (SKLAUNCHER 3D STYLE RENDERER + SAVED SKINS)
+    const defaultSkins = [
+      { id: 'steve', name: 'Steve', skin: '#b57b52', skinDark: '#9e6843', hair: '#3b2416', beard: '#4a2e1b', shirt: '#00a8a8', shirtDark: '#008c8c', pants: '#3b37a0', pantsDark: '#2e2b82', shoes: '#52525b', eye: '#3b2478' },
+      { id: 'alex', name: 'Alex', skin: '#f0c29e', skinDark: '#d9aa86', hair: '#d97706', beard: null, shirt: '#7cb342', shirtDark: '#689f38', pants: '#5d4037', pantsDark: '#4e342e', shoes: '#424242', eye: '#2e7d32' },
+      { id: 'zuri', name: 'Zuri', skin: '#6e4730', skinDark: '#593825', hair: '#211610', beard: null, shirt: '#c62828', shirtDark: '#a31f1f', pants: '#d7ccc8', pantsDark: '#bcaaa4', shoes: '#4e342e', eye: '#1b110d' },
+      { id: 'sunny', name: 'Sunny', skin: '#d9a47e', skinDark: '#bf8d69', hair: '#262626', beard: null, shirt: '#2e7d32', shirtDark: '#236127', pants: '#1e88e5', pantsDark: '#1565c0', shoes: '#3e2723', eye: '#1a1a1a' },
+      { id: 'noor', name: 'Noor', skin: '#a36843', skinDark: '#8a5534', hair: '#4e2715', beard: null, shirt: '#b71c1c', shirtDark: '#8e1515', pants: '#00695c', pantsDark: '#004d40', shoes: '#263238', eye: '#21120b' },
+      { id: 'makena', name: 'Makena', skin: '#543422', skinDark: '#42281a', hair: '#1c1410', beard: null, shirt: '#fbc02d', shirtDark: '#d49d15', pants: '#6d4c41', pantsDark: '#543a31', shoes: '#212121', eye: '#120b08' },
+      { id: 'kai', name: 'Kai', skin: '#e8c1a0', skinDark: '#cfab8b', hair: '#f5d061', beard: null, shirt: '#4a148c', shirtDark: '#380f6b', pants: '#212121', pantsDark: '#141414', shoes: '#37474f', eye: '#311b92' },
+      { id: 'efe', name: 'Efe', skin: '#c48d68', skinDark: '#ab7856', hair: '#7e57c2', beard: null, shirt: '#fdd835', shirtDark: '#d6b420', pants: '#4527a0', pantsDark: '#311b92', shoes: '#5d4037', eye: '#4a148c' },
+    ];
+    const capesPalette = { loueyxd: '#059669', migrator: '#991b1b', cobalt: '#1d4ed8', none: null };
 
-    // Mods simulated JAR add
-    document.getElementById('addModJarBtn').addEventListener('click', () => {
-      const newId = modsList.length + 1;
-      modsList.push({ id: newId, name: `CustomMod-${newId}.jar`, ver: '1.0.0', desc: 'مود محلي مضاف يدوياً إلى اللانشر.', enabled: true });
-      renderModsList();
-      showToast('تمت إضافة ملف JAR بنجاح');
-    });
+    function shadeHex(hex, factor) {
+      if (!hex || !hex.startsWith('#')) return hex || 'rgba(0,0,0,0)';
+      const n = parseInt(hex.replace('#', ''), 16);
+      const r = Math.max(0, Math.min(255, Math.round(((n >> 16) & 255) * factor)));
+      const g = Math.max(0, Math.min(255, Math.round(((n >> 8) & 255) * factor)));
+      const b = Math.max(0, Math.min(255, Math.round((n & 255) * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
 
-    // Settings buttons
-    document.getElementById('autoDetectJavaBtn').addEventListener('click', () => {
-      document.getElementById('javaPathInput').value = '';
-      showToast('تم تفعيل الاكتشاف التلقائي لـ Java عند التشغيل');
-    });
-    document.getElementById('checkUpdateBtn').addEventListener('click', () => {
-      showToast('أنت تستخدم أحدث إصدار من GitHub (v2.5.0)', 'info');
-      appendLog('[GitHub] LoueyXD Launcher is up to date (v2.5.0).', 'text-sky-400');
-    });
+    function rot3D(x, y, z, yaw, pitch = 0.14) {
+      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      const rx = x * cosY + z * sinY;
+      const rz = -x * sinY + z * cosY;
+      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+      const ry = y * cosP - rz * sinP;
+      const rz2 = y * sinP + rz * cosP;
+      return { x: rx, y: ry, z: rz2 };
+    }
 
-    // =====================================
-    // Initialize App
-    // =====================================
-    window.addEventListener('DOMContentLoaded', () => {
-      populateQuickVersionSelect();
-      syncUserUI();
-      syncVersionUI();
-      renderPresetSkins();
-      renderPresetCapes();
-      renderVersionsList();
-      renderAccountsList();
-      renderModsList();
-      renderAllPreviews();
+    function draw3DCuboid(ctx, ox, oy, w, h, d, yaw, colors, opts = {}) {
+      const pitch = opts.pitch ?? 0.14;
+      const swingX = opts.swingX ?? 0;
+      const swingZ = opts.swingZ ?? 0;
+      const hw = w / 2, hd = d / 2;
 
-      if (ipcRenderer) {
-        appendLog('[Core] Connected to Electron Minecraft Engine.', 'text-emerald-400');
-      }
+      const proj = (lx, ly, lz) => {
+        const cosS = Math.cos(swingX), sinS = Math.sin(swingX);
+        const sy = ly * cosS - lz * sinS;
+        const sz = ly * sinS + lz * cosS;
+        const cosZ = Math.cos(swingZ), sinZ = Math.sin(swingZ);
+        const sx = lx * cosZ - sy * sinZ;
+        const sy2 = lx * sinZ + sy * cosZ;
+        const p = rot3D(sx, sy2, sz, yaw, pitch);
+        return { x: ox + p.x, y: oy + p.y, z: p.z };
+      };
 
-      // SKLauncher First-Time Login Logic
-      const loginOverlay = document.getElementById('loginOverlay');
-      const loginTabOffline = document.getElementById('loginTabOffline');
-      const loginTabMs = document.getElementById('loginTabMs');
-      const offlineLoginForm = document.getElementById('offlineLoginForm');
-      const msLoginPanel = document.getElementById('msLoginPanel');
-      const loginUsernameInput = document.getElementById('loginUsernameInput');
-      const loginMsActionBtn = document.getElementById('loginMsActionBtn');
+      const pts = [
+        [-hw, 0, -hd], [hw, 0, -hd], [hw, 0, hd], [-hw, 0, hd],
+        [-hw, h, -hd], [hw, h, -hd], [hw, h, hd], [-hw, h, hd],
+      ].map(([lx, ly, lz]) => proj(lx, ly, lz));
 
-      const savedUser = localStorage.getItem('loueyxd_user');
-      if (savedUser) {
-        state.username = savedUser;
-        syncUserUI();
-        if (loginOverlay) loginOverlay.classList.add('hidden');
-      }
+      const faces = [
+        { key: 'top',    idx: [0, 1, 2, 3], shade: 1.0,  grid: opts.grids?.top },
+        { key: 'bottom', idx: [7, 6, 5, 4], shade: 0.88, grid: opts.grids?.bottom },
+        { key: 'front',  idx: [3, 2, 6, 7], shade: 1.0,  grid: opts.grids?.front },
+        { key: 'back',   idx: [1, 0, 4, 5], shade: 0.90, grid: opts.grids?.back },
+        { key: 'right',  idx: [0, 3, 7, 4], shade: 0.95, grid: opts.grids?.right },
+        { key: 'left',   idx: [2, 1, 5, 6], shade: 0.86, grid: opts.grids?.left },
+      ].map(f => ({ ...f, avgZ: f.idx.reduce((a, i) => a + pts[i].z, 0) / 4 }))
+       .sort((a, b) => a.avgZ - b.avgZ);
 
-      if (loginTabOffline && loginTabMs) {
-        loginTabOffline.addEventListener('click', () => {
-          loginTabOffline.className = 'py-2 rounded-lg text-xs font-bold bg-green-600 text-white transition cursor-pointer';
-          loginTabMs.className = 'py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer';
-          offlineLoginForm.classList.remove('hidden');
-          msLoginPanel.classList.add('hidden');
-          msLoginPanel.classList.remove('flex');
-        });
-        loginTabMs.addEventListener('click', () => {
-          loginTabMs.className = 'py-2 rounded-lg text-xs font-bold bg-blue-600 text-white transition cursor-pointer';
-          loginTabOffline.className = 'py-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer';
-          offlineLoginForm.classList.add('hidden');
-          msLoginPanel.classList.remove('hidden');
-          msLoginPanel.classList.add('flex');
-        });
-      }
-
-      if (offlineLoginForm) {
-        offlineLoginForm.addEventListener('submit', e => {
-          e.preventDefault();
-          const name = loginUsernameInput.value.trim() || 'LoueyXD';
-          state.username = name;
-          localStorage.setItem('loueyxd_user', name);
-          if (!state.accounts.some(a => a.name === name)) {
-            state.accounts.push({ id: Date.now(), name, type: 'Offline', color: '#22c55e' });
+      faces.forEach(f => {
+        if (f.grid) {
+          const rows = f.grid.length, cols = f.grid[0].length;
+          const [p00, p10, p11, p01] = f.idx.map(i => pts[i]);
+          for (let r = 0; r < rows; r++) {
+            const v0 = r / rows, v1 = (r + 1) / rows;
+            for (let c = 0; c < cols; c++) {
+              const col = f.grid[r][c];
+              if (!col) continue;
+              const u0 = c / cols, u1 = (c + 1) / cols;
+              const bl = (u, v) => ({
+                x: (1 - v) * ((1 - u) * p00.x + u * p10.x) + v * ((1 - u) * p01.x + u * p11.x),
+                y: (1 - v) * ((1 - u) * p00.y + u * p10.y) + v * ((1 - u) * p01.y + u * p11.y),
+              });
+              const q0 = bl(u0, v0), q1 = bl(u1, v0), q2 = bl(u1, v1), q3 = bl(u0, v1);
+              ctx.beginPath();
+              ctx.moveTo(q0.x, q0.y); ctx.lineTo(q1.x, q1.y);
+              ctx.lineTo(q2.x, q2.y); ctx.lineTo(q3.x, q3.y);
+              ctx.closePath();
+              ctx.fillStyle = col;
+              ctx.fill();
+              if (f.shade < 1) {
+                ctx.fillStyle = `rgba(0,0,0,${(1 - f.shade) * 0.45})`;
+                ctx.fill();
+              }
+            }
           }
-          syncUserUI();
-          renderAccountsList();
-          loginOverlay.classList.add('hidden');
-          showToast(`أهلاً بك يا ${name}!`);
-        });
+          return;
+        }
+        const fc = colors[f.key];
+        if (!fc) return;
+        ctx.beginPath();
+        f.idx.forEach((pi, i) => i ? ctx.lineTo(pts[pi].x, pts[pi].y) : ctx.moveTo(pts[pi].x, pts[pi].y));
+        ctx.closePath();
+        ctx.fillStyle = fc;
+        ctx.fill();
+      });
+    }
+
+    function sampleImgGrid(img, u0, v0, u1, v1, cols, rows) {
+      if (!img) return null;
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      const sctx = c.getContext('2d', { willReadFrequently: true });
+      sctx.drawImage(img, 0, 0);
+      const sx = img.width / 64, sy = img.height / (img.height >= 64 ? 64 : 32);
+      const x = Math.floor(u0 * sx), y = Math.floor(v0 * sy);
+      const w = Math.max(1, Math.floor((u1 - u0) * sx)), h = Math.max(1, Math.floor((v1 - v0) * sy));
+      const d = sctx.getImageData(x, y, w, h).data;
+      const out = []; let any = false;
+      for (let r = 0; r < rows; r++) {
+        const row = [];
+        for (let col = 0; col < cols; col++) {
+          const px = Math.min(w - 1, Math.floor((col / cols) * w));
+          const py = Math.min(h - 1, Math.floor((r / rows) * h));
+          const idx = (py * w + px) * 4;
+          if (d[idx + 3] < 25) row.push(null);
+          else { any = true; row.push(`rgb(${d[idx]},${d[idx + 1]},${d[idx + 2]})`); }
+        }
+        out.push(row);
+      }
+      return any ? out : null;
+    }
+
+    function makePresetHead(p) {
+      const front = Array.from({ length: 8 }, () => Array(8).fill(p.skin));
+      const back  = Array.from({ length: 8 }, () => Array(8).fill(p.hair));
+      const top   = Array.from({ length: 8 }, () => Array(8).fill(p.hair));
+      const bottom = Array.from({ length: 8 }, () => Array(8).fill(p.skinDark));
+      const right = Array.from({ length: 8 }, () => Array(8).fill(p.skinDark));
+      const left  = Array.from({ length: 8 }, () => Array(8).fill(p.skinDark));
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) { right[r][c] = p.hair; left[r][c] = p.hair; }
+      for (let c = 0; c < 8; c++) { front[0][c] = p.hair; front[1][c] = p.hair; }
+      front[2][0] = p.hair; front[2][7] = p.hair;
+      front[4][1] = '#ffffff'; front[4][2] = p.eye; front[4][5] = p.eye; front[4][6] = '#ffffff';
+      front[5][3] = p.skinDark; front[5][4] = p.skinDark;
+      if (p.beard) {
+        for (let c = 1; c < 7; c++) front[6][c] = p.beard;
+        for (let c = 2; c < 6; c++) front[7][c] = p.beard;
+      } else {
+        front[6][2] = p.skinDark; front[6][3] = p.skinDark; front[6][4] = p.skinDark; front[6][5] = p.skinDark;
+      }
+      return { front, back, top, bottom, right, left };
+    }
+
+    function renderPixelSkinToCanvas(canvas, p, capeColor = null, isSlim = false, swing = 0, customImg = null, yaw = -0.32) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const scale = Math.min(canvas.width / 26, canvas.height / 42);
+      const cx = canvas.width / 2;
+      const floorY = canvas.height * 0.90;
+      const pitch = 0.14;
+
+      const headSize = 8 * scale;
+      const bodyW = 8 * scale, bodyH = 12 * scale;
+      const armCols = isSlim ? 3 : 4;
+      const armW = armCols * scale;
+      const legW = 4 * scale, legH = 12 * scale;
+      const shoulderY = floorY - legH - bodyH;
+
+      ctx.fillStyle = 'rgba(0,0,0,0.42)';
+      ctx.beginPath();
+      ctx.ellipse(cx, floorY + 2 * scale * 0.3, 7 * scale, 1.4 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const piv = (lx, ly, lz) => {
+        const pt = rot3D(lx, ly, lz, yaw, pitch);
+        return { x: cx + pt.x, y: shoulderY + pt.y, z: pt.z };
+      };
+
+      const isMod = customImg && customImg.height >= 64;
+      const headG = customImg ? {
+        top: sampleImgGrid(customImg, 8, 0, 16, 8, 8, 8),
+        bottom: sampleImgGrid(customImg, 16, 0, 24, 8, 8, 8),
+        right: sampleImgGrid(customImg, 0, 8, 8, 16, 8, 8),
+        front: sampleImgGrid(customImg, 8, 8, 16, 16, 8, 8),
+        left: sampleImgGrid(customImg, 16, 8, 24, 16, 8, 8),
+        back: sampleImgGrid(customImg, 24, 8, 32, 16, 8, 8),
+      } : makePresetHead(p);
+
+      const bodyG = customImg ? {
+        top: sampleImgGrid(customImg, 20, 16, 28, 20, 8, 4),
+        bottom: sampleImgGrid(customImg, 28, 16, 36, 20, 8, 4),
+        right: sampleImgGrid(customImg, 16, 20, 20, 32, 4, 12),
+        front: sampleImgGrid(customImg, 20, 20, 28, 32, 8, 12),
+        left: sampleImgGrid(customImg, 28, 20, 32, 32, 4, 12),
+        back: sampleImgGrid(customImg, 32, 20, 40, 32, 8, 12),
+      } : null;
+
+      const rArmG = customImg ? {
+        top: sampleImgGrid(customImg, 44, 16, 44 + armCols, 20, armCols, 4),
+        bottom: sampleImgGrid(customImg, 44 + armCols, 16, 44 + armCols * 2, 20, armCols, 4),
+        right: sampleImgGrid(customImg, 40, 20, 44, 32, 4, 12),
+        front: sampleImgGrid(customImg, 44, 20, 44 + armCols, 32, armCols, 12),
+        left: sampleImgGrid(customImg, 44 + armCols, 20, 48 + armCols, 32, 4, 12),
+        back: sampleImgGrid(customImg, 48 + armCols, 20, 48 + armCols * 2, 32, armCols, 12),
+      } : null;
+
+      const lArmG = customImg && isMod ? {
+        top: sampleImgGrid(customImg, 36, 48, 36 + armCols, 52, armCols, 4),
+        bottom: sampleImgGrid(customImg, 36 + armCols, 48, 36 + armCols * 2, 52, armCols, 4),
+        right: sampleImgGrid(customImg, 32, 52, 36, 64, 4, 12),
+        front: sampleImgGrid(customImg, 36, 52, 36 + armCols, 64, armCols, 12),
+        left: sampleImgGrid(customImg, 36 + armCols, 52, 40 + armCols, 64, 4, 12),
+        back: sampleImgGrid(customImg, 40 + armCols, 52, 40 + armCols * 2, 64, armCols, 12),
+      } : rArmG;
+
+      const rLegG = customImg ? {
+        top: sampleImgGrid(customImg, 4, 16, 8, 20, 4, 4),
+        bottom: sampleImgGrid(customImg, 8, 16, 12, 20, 4, 4),
+        right: sampleImgGrid(customImg, 0, 20, 4, 32, 4, 12),
+        front: sampleImgGrid(customImg, 4, 20, 8, 32, 4, 12),
+        left: sampleImgGrid(customImg, 8, 20, 12, 32, 4, 12),
+        back: sampleImgGrid(customImg, 12, 20, 16, 32, 4, 12),
+      } : null;
+
+      const lLegG = customImg && isMod ? {
+        top: sampleImgGrid(customImg, 20, 48, 24, 52, 4, 4),
+        bottom: sampleImgGrid(customImg, 24, 48, 28, 52, 4, 4),
+        right: sampleImgGrid(customImg, 16, 52, 20, 64, 4, 12),
+        front: sampleImgGrid(customImg, 20, 52, 24, 64, 4, 12),
+        left: sampleImgGrid(customImg, 24, 52, 28, 64, 4, 12),
+        back: sampleImgGrid(customImg, 28, 52, 32, 64, 4, 12),
+      } : rLegG;
+
+      const bodyC = { top: shadeHex(p.shirt, 1.05), bottom: p.pantsDark, front: p.shirt, back: p.shirtDark, right: shadeHex(p.shirt, 0.94), left: shadeHex(p.shirt, 0.85) };
+      const armC  = { top: shadeHex(p.shirt, 1.05), bottom: p.skinDark, front: p.skin, back: p.skinDark, right: p.skinDark, left: shadeHex(p.skin, 0.82) };
+      const legC  = { top: p.pants, bottom: p.shoes, front: p.pants, back: p.pantsDark, right: p.pantsDark, left: shadeHex(p.pants, 0.8) };
+
+      const parts = [];
+      const rLegP = piv(-legW / 2, bodyH, 0);
+      parts.push({ z: rLegP.z, draw: () => draw3DCuboid(ctx, rLegP.x, rLegP.y, legW, legH, legW, yaw, legC, { pitch, swingX: swing * 0.65, grids: rLegG }) });
+      const lLegP = piv(legW / 2, bodyH, 0);
+      parts.push({ z: lLegP.z, draw: () => draw3DCuboid(ctx, lLegP.x, lLegP.y, legW, legH, legW, yaw, legC, { pitch, swingX: -swing * 0.65, grids: lLegG }) });
+
+      const bodyP = piv(0, 0, 0);
+      parts.push({ z: bodyP.z, draw: () => draw3DCuboid(ctx, bodyP.x, bodyP.y, bodyW, bodyH, legW, yaw, bodyC, { pitch, grids: bodyG }) });
+
+      const rArmP = piv(-(bodyW / 2 + armW / 2 + 0.15 * scale), 0, 0);
+      parts.push({ z: rArmP.z, draw: () => draw3DCuboid(ctx, rArmP.x, rArmP.y, armW, bodyH, legW, yaw, armC, { pitch, swingX: -swing * 0.55, swingZ: 0.10, grids: rArmG }) });
+      const lArmP = piv(bodyW / 2 + armW / 2 + 0.15 * scale, 0, 0);
+      parts.push({ z: lArmP.z, draw: () => draw3DCuboid(ctx, lArmP.x, lArmP.y, armW, bodyH, legW, yaw, armC, { pitch, swingX: swing * 0.55, swingZ: -0.10, grids: lArmG }) });
+
+      const headP = piv(0, -headSize, 0);
+      parts.push({ z: headP.z, draw: () => draw3DCuboid(ctx, headP.x, headP.y, headSize, headSize, headSize, yaw, bodyC, { pitch, grids: headG }) });
+
+      if (capeColor) {
+        const capeP = piv(0, 0.5 * scale, -legW / 2 - 0.5 * scale);
+        const cCols = { top: shadeHex(capeColor, 1.05), bottom: capeColor, front: shadeHex(capeColor, 0.78), back: capeColor, right: shadeHex(capeColor, 0.85), left: shadeHex(capeColor, 0.8) };
+        parts.push({ z: capeP.z, draw: () => draw3DCuboid(ctx, capeP.x, capeP.y, 9 * scale * 0.9, 14 * scale * 0.9, 0.8 * scale, yaw, cCols, { pitch, swingX: -0.16 }) });
       }
 
-      if (loginMsActionBtn) {
-        loginMsActionBtn.addEventListener('click', () => {
-          showToast('ربط Microsoft OAuth سيتم إضافته في تحديث قادم', 'info');
-          appendLog('[Auth] Microsoft login triggered from welcome screen.', 'text-sky-400');
+      parts.sort((a, b) => a.z - b.z).forEach(pt => pt.draw());
+    }
+
+    function renderSavedSkinsGrid() {
+      const grid = document.getElementById('savedSkinsGrid');
+      const countEl = document.getElementById('savedSkinsCount');
+      if (countEl) countEl.textContent = String(state.savedSkins.length);
+      if (!grid) return;
+      grid.innerHTML = '';
+      state.savedSkins.forEach((s, idx) => {
+        const active = state.customSkinDataUrl === s.dataUrl;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `w-20 h-28 rounded-xl p-1.5 flex flex-col items-center justify-center gap-1 border transition cursor-pointer ${
+          active ? 'bg-indigo-500/20 border-indigo-400' : 'bg-white/5 border-white/10 hover:border-white/25'
+        }`;
+        const mini = document.createElement('canvas');
+        mini.width = 52;
+        mini.height = 76;
+        mini.className = 'mc-pixel';
+        const img = new Image();
+        img.onload = () => renderPixelSkinToCanvas(mini, defaultSkins[0], null, state.slim, 0, img, -0.32);
+        img.src = s.dataUrl;
+        const lbl = document.createElement('span');
+        lbl.className = 'text-[10px] font-bold text-zinc-200 truncate w-full text-center';
+        lbl.textContent = s.name || `Skin ${idx + 1}`;
+        card.appendChild(mini);
+        card.appendChild(lbl);
+        card.addEventListener('click', () => {
+          state.customSkinDataUrl = s.dataUrl;
+          localStorage.setItem('loueyxd_custom_skin_png', s.dataUrl);
+          const ci = new Image();
+          ci.onload = () => { state.customSkinImg = ci; };
+          ci.src = s.dataUrl;
+          renderSavedSkinsGrid();
+          renderDefaultSkinsGrid();
+          showToast(`تم تفعيل ${lbl.textContent}`);
         });
-      }
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('launcherSkinUpload')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        const name = file.name.replace(/\.png$/i, '').slice(0, 14) || 'My Skin';
+        state.savedSkins.unshift({ name, dataUrl });
+        if (state.savedSkins.length > 8) state.savedSkins = state.savedSkins.slice(0, 8);
+        localStorage.setItem('loueyxd_saved_skins', JSON.stringify(state.savedSkins));
+        state.customSkinDataUrl = dataUrl;
+        localStorage.setItem('loueyxd_custom_skin_png', dataUrl);
+        const img = new Image();
+        img.onload = () => { state.customSkinImg = img; };
+        img.src = dataUrl;
+        renderSavedSkinsGrid();
+        renderDefaultSkinsGrid();
+        showToast(`تمت إضافة شخصية ${name}`);
+      };
+      reader.readAsDataURL(file);
     });
+
+    function renderDefaultSkinsGrid() {
+      const grid = document.getElementById('defaultSkinsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      defaultSkins.forEach(s => {
+        const active = !state.customSkinImg && state.skinId === s.id;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `rounded-xl p-2 flex flex-col items-center gap-1.5 border transition cursor-pointer ${
+          active ? 'bg-indigo-500/20 border-indigo-400 shadow-lg shadow-indigo-500/10' : 'bg-white/5 border-white/10 hover:border-white/25'
+        }`;
+        const mini = document.createElement('canvas');
+        mini.width = 58;
+        mini.height = 88;
+        mini.className = 'mc-pixel';
+        renderPixelSkinToCanvas(mini, s, null, s.id === 'alex', 0, null, -0.32);
+        const label = document.createElement('span');
+        label.className = 'text-[11px] font-bold text-zinc-200';
+        label.textContent = s.name;
+        card.appendChild(mini);
+        card.appendChild(label);
+        card.addEventListener('click', () => {
+          state.skinId = s.id;
+          state.customSkinImg = null;
+          state.customSkinDataUrl = '';
+          localStorage.setItem('loueyxd_skin_id', s.id);
+          localStorage.removeItem('loueyxd_custom_skin_png');
+          renderSavedSkinsGrid();
+          renderDefaultSkinsGrid();
+          showToast(`تم اختيار سكن ${s.name}`);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    let charYaw = -0.34;
+    let isDraggingChar = false;
+    let charLastX = 0;
+    const charCanvasEl = document.getElementById('charCanvas');
+    if (charCanvasEl) {
+      charCanvasEl.style.cursor = 'grab';
+      charCanvasEl.addEventListener('mousedown', (e) => { isDraggingChar = true; charLastX = e.clientX; });
+      window.addEventListener('mouseup', () => { isDraggingChar = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDraggingChar) return;
+        charYaw += (e.clientX - charLastX) * 0.015;
+        charLastX = e.clientX;
+      });
+    }
+
+    function drawCharacter() {
+      const canvas = document.getElementById('charCanvas');
+      if (!canvas) return;
+      const p = defaultSkins.find(s => s.id === state.skinId) || defaultSkins[0];
+      const capeColor = capesPalette[state.capeId];
+      const swing = state.walking ? Math.sin(state.walkPhase) * 0.38 : 0;
+
+      renderPixelSkinToCanvas(canvas, p, capeColor, state.slim, swing, state.customSkinImg, charYaw);
+      const info = document.getElementById('charInfoText');
+      if (info) info.textContent = `${state.customSkinImg ? 'Custom PNG' : p.name} • Cape: ${state.capeId} • ${state.slim ? 'Slim' : 'Classic'}`;
+      if (state.walking) state.walkPhase += 0.065;
+      requestAnimationFrame(drawCharacter);
+    }
+
+    document.getElementById('toggleWalkBtn')?.addEventListener('click', () => { state.walking = !state.walking; });
+    const slimCheckboxEl = document.getElementById('slimCheckbox');
+    if (slimCheckboxEl) slimCheckboxEl.checked = state.slim;
+    slimCheckboxEl?.addEventListener('change', e => { state.slim = e.target.checked; });
+    document.querySelectorAll('.cape-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.capeId = btn.dataset.cape || 'loueyxd';
+        showToast(`تم اختيار كاب ${state.capeId}`);
+      });
+    });
+    document.getElementById('saveCharBtn')?.addEventListener('click', () => {
+      localStorage.setItem('loueyxd_skin_id', state.skinId);
+      localStorage.setItem('loueyxd_cape_id', state.capeId);
+      localStorage.setItem('loueyxd_skin_model', state.slim ? 'slim' : 'classic');
+      showToast('تم حفظ إعدادات الشخصية.');
+    });
+
+    // Init
+    if (state.customSkinDataUrl) {
+      const initImg = new Image();
+      initImg.onload = () => { state.customSkinImg = initImg; };
+      initImg.src = state.customSkinDataUrl;
+    }
+    syncUI();
+    renderLibraryInstances();
+    renderInstalledList();
+    renderVersionsList();
+    renderSavedSkinsGrid();
+    renderDefaultSkinsGrid();
+    fetchAllMojangVersions();
+    drawCharacter();
   </script>
 </body>
 </html>
