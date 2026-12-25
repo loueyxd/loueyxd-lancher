@@ -1278,8 +1278,58 @@
       localStorage.setItem('loueyxd_skin_id', state.skinId);
       localStorage.setItem('loueyxd_cape_id', state.capeId);
       localStorage.setItem('loueyxd_skin_model', state.slim ? 'slim' : 'classic');
+      if (state.customSkinDataUrl) {
+        localStorage.setItem('loueyxd_custom_skin_png', state.customSkinDataUrl);
+      }
       showToast('تم حفظ إعدادات الشخصية.');
     });
+
+    // Bridge Character Settings to Electron Launcher on PLAY
+    function getCharacterPayload() {
+      return {
+        skinId: state.skinId,
+        capeId: state.capeId,
+        model: state.slim ? 'slim' : 'classic',
+        customSkinDataUrl: state.customSkinDataUrl || '',
+      };
+    }
+
+    document.getElementById('playBtn')?.addEventListener('click', () => {
+      const charData = getCharacterPayload();
+      appendLog(`[Skin] Applying ${charData.customSkinDataUrl ? 'Custom PNG' : charData.skinId} (${charData.model}) for ${state.username}...`, 'text-sky-300');
+
+      try {
+        if (typeof require === 'function') {
+          const { ipcRenderer } = require('electron');
+          ipcRenderer.send('launch-game', {
+            username: state.username,
+            version: state.version,
+            ram: state.ram,
+            character: charData,
+          });
+          showToast('جاري تشغيل Minecraft مع ربط الشخصية...');
+          return;
+        }
+      } catch (_) {}
+
+      showToast('تم تجهيز إعدادات الشخصية للتشغيل (يتطلب Electron .exe للتشغيل الفعلي).');
+    });
+
+    try {
+      if (typeof require === 'function') {
+        const { ipcRenderer } = require('electron');
+        ipcRenderer.on('launch-log', (_, payload) => {
+          if (payload?.text) appendLog(payload.text, payload.color || 'text-zinc-300');
+        });
+        ipcRenderer.on('launch-error', (_, msg) => {
+          appendLog(`[Error] ${msg}`, 'text-rose-400');
+          showToast('حدث خطأ أثناء التشغيل، راجع السجل.');
+        });
+        ipcRenderer.on('launch-closed', (_, code) => {
+          appendLog(`[Game] Exited with code ${code}`, 'text-amber-300');
+        });
+      }
+    } catch (_) {}
 
     // Init
     if (state.customSkinDataUrl) {
