@@ -36,7 +36,7 @@
 
   <div id="toastBox" class="hidden fixed bottom-5 left-5 z-50 px-4 py-3 rounded-xl bg-emerald-950 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold shadow-2xl"></div>
 
-  <!-- SKLauncher Style Account Modal -->
+  <!-- Account Modal -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-7 flex flex-col gap-5 border border-white/15 shadow-2xl">
       <div class="flex items-start justify-between gap-3">
@@ -61,20 +61,20 @@
         <div class="h-px flex-1 bg-white/10"></div>
       </div>
 
-      <form id="authForm" class="flex flex-col gap-3.5">
+      <form id="authForm" class="flex flex-col gap-3.5" novalidate>
         <div class="flex flex-col gap-1">
-          <input id="authEmailInput" type="email" required placeholder="Email address"
+          <input id="authEmailInput" type="text" placeholder="Email address or Username"
             class="rounded-xl bg-[#14151c] border border-white/15 px-4 py-3 text-sm font-semibold text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400" />
         </div>
 
         <div id="authUsernameWrap" class="flex flex-col gap-1">
-          <input id="authUsernameInput" type="text" maxlength="16" required placeholder="Username (unique, e.g. louayxd_pro)"
+          <input id="authUsernameInput" type="text" maxlength="16" placeholder="Username (unique, e.g. louayxd_pro)"
             class="rounded-xl bg-[#14151c] border border-white/15 px-4 py-3 text-sm font-bold text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400" />
           <span id="authNameStatus" class="text-[11px] text-zinc-400">3–16 حرفاً أو أرقام أو `_` (غير مكرر)</span>
         </div>
 
         <div class="relative flex flex-col gap-1">
-          <input id="authPasswordInput" type="password" minlength="6" required placeholder="Create password"
+          <input id="authPasswordInput" type="password" placeholder="Create password"
             class="rounded-xl bg-[#14151c] border border-white/15 pl-11 pr-4 py-3 text-sm font-semibold text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400" />
           <button id="togglePassBtn" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white cursor-pointer" aria-label="Show password">
             <i class="fa-regular fa-eye"></i>
@@ -82,7 +82,7 @@
         </div>
 
         <div id="authConfirmWrap" class="relative flex flex-col gap-1">
-          <input id="authConfirmPasswordInput" type="password" minlength="6" required placeholder="Confirm password"
+          <input id="authConfirmPasswordInput" type="password" placeholder="Confirm password"
             class="rounded-xl bg-[#14151c] border border-white/15 pl-11 pr-4 py-3 text-sm font-semibold text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400" />
           <button id="toggleConfirmPassBtn" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white cursor-pointer" aria-label="Show confirm password">
             <i class="fa-regular fa-eye"></i>
@@ -91,11 +91,11 @@
 
         <div id="authTermsWrap" class="flex flex-col gap-2 pt-1 text-xs text-zinc-300">
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-            <input id="acceptTermsCheckbox" type="checkbox" required class="w-4 h-4 rounded accent-sky-500 cursor-pointer" />
+            <input id="acceptTermsCheckbox" type="checkbox" class="w-4 h-4 rounded accent-sky-500 cursor-pointer" />
             <span>I accept <span class="text-sky-400 font-bold">Terms of service</span></span>
           </label>
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-            <input id="acceptPrivacyCheckbox" type="checkbox" required class="w-4 h-4 rounded accent-sky-500 cursor-pointer" />
+            <input id="acceptPrivacyCheckbox" type="checkbox" class="w-4 h-4 rounded accent-sky-500 cursor-pointer" />
             <span>I accept <span class="text-sky-400 font-bold">Privacy policy</span></span>
           </label>
         </div>
@@ -184,7 +184,7 @@
         <div class="glass-card rounded-2xl p-5 flex flex-col gap-2">
           <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-lg"><i class="fa-solid fa-shirt"></i></div>
           <h3 class="font-extrabold text-white text-base">سكنات وكابات مخصصة</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed">معاينة ثلاثية الأبعاد بأسلوب SKLauncher مع دوران بالماوس ورفع ملفات PNG.</p>
+          <p class="text-xs text-zinc-400 leading-relaxed">معاينة ثلاثية الأبعاد مع دوران بالماوس ورفع ملفات PNG.</p>
         </div>
         <div class="glass-card rounded-2xl p-5 flex flex-col gap-2">
           <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-terminal"></i></div>
@@ -195,32 +195,10 @@
     </div>
   </section>
 
-  <!-- TAB 2: CHARACTERS (SKLauncher Style) -->
+  <!-- TAB 2: CHARACTERS -->
   <section id="section-characters" class="page-section hidden py-10 px-4 sm:px-6 max-w-6xl mx-auto w-full flex-1">
     <div class="glass-card rounded-3xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-7 flex flex-col gap-6">
-        <div class="border-b border-white/10 pb-4">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-xl font-black text-white flex items-center gap-2">
-              <i class="fa-solid fa-user text-sky-400"></i>
-              In-game profile
-            </h2>
-            <span id="authStatusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">
-              غير مسجّل دخول
-            </span>
-          </div>
-          <div class="mt-4 bg-black/50 border border-white/10 rounded-xl p-4 flex items-center justify-between gap-3">
-            <div class="flex flex-col gap-1 min-w-0">
-              <span class="text-xs font-bold text-zinc-400">Username (مرتبط بحسابك)</span>
-              <input id="skUsernameInput" type="text" maxlength="16" value="Guest" readonly
-                class="bg-transparent text-sm font-bold text-white focus:outline-none cursor-not-allowed" />
-            </div>
-            <button id="openAuthFromProfileBtn" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shrink-0 cursor-pointer transition">
-              دخول / حساب
-            </button>
-          </div>
-        </div>
-
         <div class="flex flex-col gap-5">
           <h3 class="text-lg font-black text-white flex items-center gap-2">
             <i class="fa-solid fa-palette text-sky-400"></i>
@@ -270,7 +248,7 @@
             <button id="charApplyBtn" type="button" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-black text-sm shadow-lg transition cursor-pointer">
               Save changes
             </button>
-            <p class="text-[11px] text-zinc-400 mt-2">ملاحظة: يجب تسجيل الدخول بحساب فريد في الموقع لربط الاسم واللانشر.</p>
+            <p class="text-[11px] text-zinc-400 mt-2">ملاحظة: يتم حفظ السكن والكاب ونوع اليدين تلقائياً.</p>
           </div>
         </div>
       </div>
@@ -284,14 +262,14 @@
             <i class="fa-solid fa-rotate-right text-sm"></i>
           </button>
           <button id="charApplyBtnSide" type="button" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold flex items-center gap-2 transition cursor-pointer">
-            <i class="fa-solid fa-box-archive"></i>
-            Templates pack
+            <i class="fa-solid fa-rotate"></i>
+            تدوير سريع
           </button>
         </div>
 
         <div class="w-full h-[420px] rounded-2xl bg-[#0b0d13] border border-white/10 flex flex-col items-center justify-center relative overflow-hidden select-none">
           <canvas id="charPreviewCanvas" width="320" height="390" class="mc-pixel cursor-grab active:cursor-grabbing max-w-full h-auto"></canvas>
-          <span id="charActiveName" class="text-[11px] font-mono text-zinc-400 mt-1">LoueyXD Green • Cape: LoueyXD</span>
+          <span id="charActiveName" class="text-[11px] font-mono text-zinc-400 mt-1">Steve • Cape: LoueyXD</span>
         </div>
       </div>
     </div>
@@ -327,23 +305,34 @@
     <div id="downloadLockedCard" class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-400/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div>
         <h2 class="text-xl font-black text-amber-300">سجّل الدخول أولاً لتحميل اللانشر</h2>
-        <p class="text-xs sm:text-sm text-zinc-300 mt-1">بأسلوب SKLauncher، يجب إنشاء/تسجيل حساب باسم غير مكرر لربط حسابك داخل LoueyXD Launcher.</p>
+        <p class="text-xs sm:text-sm text-zinc-300 mt-1">يجب إنشاء/تسجيل حساب باسم غير مكرر لربط حسابك داخل LoueyXD Launcher.</p>
       </div>
       <button id="downloadAuthBtn" type="button" class="px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs shrink-0 cursor-pointer">
         تسجيل الدخول / إنشاء حساب
       </button>
     </div>
 
-    <div id="downloadReadyCard" class="hidden glass-card rounded-3xl p-6 sm:p-8 border border-emerald-400/35 flex flex-col gap-4">
+    <div id="downloadReadyCard" class="hidden glass-card rounded-3xl p-6 sm:p-8 border border-emerald-400/35 flex flex-col gap-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-black text-white">تحميل LoueyXD Launcher (v2.5.0)</h2>
           <p class="text-xs text-zinc-400 mt-1">الحساب المرتبط: <strong id="downloadAccountName" class="text-emerald-300">-</strong></p>
         </div>
-        <a href="https://github.com/loueyxd/loueyxd-lancher/releases" target="_blank" rel="noopener noreferrer"
-           class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs transition">
-          تحميل من GitHub Releases
-        </a>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="directExeDownloadBtn" type="button"
+             class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs transition flex items-center gap-2 cursor-pointer">
+            <i class="fa-brands fa-windows"></i>
+            تحميل مباشر (.EXE)
+          </button>
+          <a id="actionsPageBtn" href="https://github.com/loueyxd/loueyxd-lancher/actions" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs transition">
+            Actions (.EXE)
+          </a>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-black/50 border border-white/10 p-4 text-xs text-zinc-300 space-y-1.5">
+        <p class="font-bold text-emerald-300">ملاحظة حول التحميل المباشر:</p>
+        <p>عند الضغط على <strong>تحميل مباشر (.EXE)</strong> سيبحث الموقع تلقائياً عن أحدث ملف <code>.exe</code> في GitHub Releases ويبدأ تنزيله فوراً. إذا لم يكن هناك Release منشور بعد، سيتم فتح صفحة <strong>Actions</strong> لتحميل آخر Artifact.</p>
       </div>
     </div>
   </section>
@@ -368,7 +357,7 @@
     const authModalSubtitle = document.getElementById('authModalSubtitle');
     const MAX_FAILED_ATTEMPTS = 5;
     const LOCKOUT_MS = 60000;
-    const RESERVED_NAMES = new Set(['admin', 'administrator', 'root', 'moderator', 'mod', 'staff', 'support', 'mojang', 'minecraft', 'sklauncher', 'loueyxd', 'owner', 'system']);
+    const RESERVED_NAMES = new Set(['admin', 'administrator', 'root', 'moderator', 'mod', 'staff', 'support', 'mojang', 'minecraft', 'loueyxd', 'owner', 'system']);
     const authSubmitBtn = document.getElementById('authSubmitBtn');
     const authEmailInput = document.getElementById('authEmailInput');
     const authUsernameWrap = document.getElementById('authUsernameWrap');
@@ -406,20 +395,15 @@
       if (authModalSubtitle) {
         authModalSubtitle.textContent = isRegister
           ? 'Get started with LoueyXD Launcher • أسماء غير مكررة'
-          : 'Sign in with your email and password';
+          : 'Sign in with your email or username and password';
       }
       if (authSubmitBtn) authSubmitBtn.textContent = isRegister ? 'Register' : 'Sign in';
+      if (authEmailInput) authEmailInput.placeholder = isRegister ? 'Email address' : 'Email address or Username';
       if (authPasswordInput) authPasswordInput.placeholder = isRegister ? 'Create password' : 'Password';
 
       if (authUsernameWrap) authUsernameWrap.classList.toggle('hidden', !isRegister);
-      if (authUsernameInput) authUsernameInput.required = isRegister;
-
       if (authConfirmWrap) authConfirmWrap.classList.toggle('hidden', !isRegister);
-      if (authConfirmPasswordInput) authConfirmPasswordInput.required = isRegister;
-
       if (authTermsWrap) authTermsWrap.classList.toggle('hidden', !isRegister);
-      if (acceptTermsCheckbox) acceptTermsCheckbox.required = isRegister;
-      if (acceptPrivacyCheckbox) acceptPrivacyCheckbox.required = isRegister;
 
       if (authSwitchPrefix) authSwitchPrefix.textContent = isRegister ? 'Already have an account?' : 'Not a member yet?';
       if (switchAuthModeBtn) switchAuthModeBtn.textContent = isRegister ? 'Sign in' : 'Register now';
@@ -503,8 +487,6 @@
       const account = getCurrentAccount();
       const headerLabel = document.getElementById('headerAccountLabel');
       const logoutBtn = document.getElementById('headerLogoutBtn');
-      const badge = document.getElementById('authStatusBadge');
-      const profileInput = document.getElementById('skUsernameInput');
       const lockedCard = document.getElementById('downloadLockedCard');
       const readyCard = document.getElementById('downloadReadyCard');
       const dlAccountName = document.getElementById('downloadAccountName');
@@ -512,22 +494,13 @@
       if (account) {
         if (headerLabel) headerLabel.textContent = account;
         if (logoutBtn) logoutBtn.classList.remove('hidden');
-        if (badge) {
-          badge.textContent = `متصل: ${account}`;
-          badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
-        }
-        if (profileInput) profileInput.value = account;
         if (lockedCard) lockedCard.classList.add('hidden');
         if (readyCard) readyCard.classList.remove('hidden');
         if (dlAccountName) dlAccountName.textContent = account;
+        loadProfileForAccount(account);
       } else {
         if (headerLabel) headerLabel.textContent = 'تسجيل الدخول';
         if (logoutBtn) logoutBtn.classList.add('hidden');
-        if (badge) {
-          badge.textContent = 'غير مسجّل دخول';
-          badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30';
-        }
-        if (profileInput) profileInput.value = 'Guest';
         if (lockedCard) lockedCard.classList.remove('hidden');
         if (readyCard) readyCard.classList.add('hidden');
         if (dlAccountName) dlAccountName.textContent = '-';
@@ -540,7 +513,6 @@
       syncAuthUI();
       notify('تم تسجيل الخروج.');
     });
-    document.getElementById('openAuthFromProfileBtn')?.addEventListener('click', () => openAuthModal('login'));
     document.getElementById('downloadAuthBtn')?.addEventListener('click', () => openAuthModal('register'));
     document.getElementById('closeAuthModalBtn')?.addEventListener('click', () => authModal?.classList.add('hidden'));
     switchAuthModeBtn?.addEventListener('click', () => setAuthMode(authMode === 'register' ? 'login' : 'register'));
@@ -552,8 +524,7 @@
     function bindPasswordToggle(btnId, inputEl) {
       document.getElementById(btnId)?.addEventListener('click', () => {
         if (!inputEl) return;
-        const nextType = inputEl.type === 'password' ? 'text' : 'password';
-        inputEl.type = nextType;
+        inputEl.type = inputEl.type === 'password' ? 'text' : 'password';
       });
     }
     bindPasswordToggle('togglePassBtn', authPasswordInput);
@@ -586,7 +557,7 @@
 
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const isActive = btn.dataset.section === sectionId;
-        if (btn.tagName === 'BUTTON') {
+        if (btn.tagName === 'BUTTON' && btn.closest('nav')) {
           btn.className = isActive
             ? 'nav-tab px-3.5 py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 transition cursor-pointer whitespace-nowrap'
             : 'nav-tab px-3.5 py-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/5 border border-transparent transition cursor-pointer whitespace-nowrap';
@@ -600,18 +571,42 @@
         if (sec) switchSection(sec);
       });
     });
+
+    // Direct .EXE download from GitHub Releases (with fallback to Actions)
+    document.getElementById('directExeDownloadBtn')?.addEventListener('click', async () => {
+      notify('جاري البحث عن أحدث ملف .EXE...');
+      try {
+        const res = await fetch('https://api.github.com/repos/loueyxd/loueyxd-lancher/releases/latest', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const exeAsset = (data.assets || []).find(a => /\.exe$/i.test(a.name || ''));
+          if (exeAsset && exeAsset.browser_download_url) {
+            const link = document.createElement('a');
+            link.href = exeAsset.browser_download_url;
+            link.download = exeAsset.name || 'LoueyXD-Launcher-Setup.exe';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            notify(`بدأ تحميل ${exeAsset.name}...`);
+            return;
+          }
+        }
+      } catch (_) {}
+      notify('لا يوجد Release منشور بعد — سيتم فتح Actions لتحميل آخر Artifact.');
+      window.open('https://github.com/loueyxd/loueyxd-lancher/actions', '_blank', 'noopener,noreferrer');
+    });
+
     document.getElementById('authForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const email = sanitizeText(authEmailInput?.value || '').toLowerCase();
+      const identifier = sanitizeText(authEmailInput?.value || '').toLowerCase();
       const pass = authPasswordInput.value;
       const db = loadAccountsRegistry();
 
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        notify('يرجى إدخال بريد إلكتروني صحيح.');
-        return;
-      }
-
       if (authMode === 'register') {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier)) {
+          notify('يرجى إدخال بريد إلكتروني صحيح.');
+          return;
+        }
         const cleanName = sanitizeText(authUsernameInput.value);
         const v = validateUsernameFormat(cleanName);
         if (!v.ok) {
@@ -619,7 +614,7 @@
           return;
         }
         const key = v.name.toLowerCase();
-        const emailExists = Object.values(db).some(acc => (acc.email || '').toLowerCase() === email);
+        const emailExists = Object.values(db).some(acc => (acc.email || '').toLowerCase() === identifier);
         if (emailExists) {
           notify('هذا البريد الإلكتروني مسجّل مسبقاً.');
           return;
@@ -649,7 +644,7 @@
 
         const salt = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
         const passHash = await hashPassword(pass, salt);
-        db[key] = { username: v.name, email, salt, passHash, createdAt: Date.now() };
+        db[key] = { username: v.name, email: identifier, salt, passHash, createdAt: Date.now() };
         saveAccountsRegistry(db);
         setLockoutState(key, { fails: 0, lockedUntil: 0 });
         localStorage.setItem('loueyxd_auth_user', v.name);
@@ -660,8 +655,10 @@
         syncAuthUI();
         notify(`تم إنشاء الحساب الآمن باسم ${v.name} وربطه باللانشر!`);
       } else {
-        const acc = Object.values(db).find(item => (item.email || '').toLowerCase() === email);
-        const lockKey = acc ? acc.username.toLowerCase() : email;
+        const acc = Object.values(db).find(
+          item => (item.email || '').toLowerCase() === identifier || (item.username || '').toLowerCase() === identifier
+        );
+        const lockKey = acc ? acc.username.toLowerCase() : identifier;
         const lock = getLockoutState(lockKey);
 
         if (lock.lockedUntil > Date.now()) {
@@ -670,7 +667,7 @@
         }
 
         if (!acc || !acc.passHash || !acc.salt) {
-          notify('البريد الإلكتروني أو كلمة المرور غير صحيحة.');
+          notify('البريد الإلكتروني/الاسم أو كلمة المرور غير صحيحة.');
           return;
         }
         const candidateHash = await hashPassword(pass, acc.salt);
@@ -718,18 +715,54 @@
       skinId: (savedSkinId === 'steve' || savedSkinId === 'alex') ? savedSkinId : 'steve',
       capeId: localStorage.getItem('loueyxd_cape_id') || 'louey_custom',
       slim: localStorage.getItem('loueyxd_skin_model') === 'slim',
-      yaw: -0.62,
+      yaw: -0.58,
       walking: true,
       walkPhase: 0,
       dragging: false,
       lastX: 0,
       customSkinImg: null,
       customCapeImg: null,
+      customSkinDataUrl: '',
+      customCapeDataUrl: '',
       skinSamplerCanvas: null,
-      skinSamplerCtx: null,
       capeSamplerCanvas: null,
-      capeSamplerCtx: null,
     };
+
+    function loadImageFromDataUrl(dataUrl, cb) {
+      if (!dataUrl) return;
+      const img = new Image();
+      img.onload = () => cb(img);
+      img.src = dataUrl;
+    }
+
+    function loadProfileForAccount(accountName) {
+      try {
+        const profiles = JSON.parse(localStorage.getItem('loueyxd_profiles_v1') || '{}');
+        const p = profiles[accountName.toLowerCase()];
+        if (!p) return;
+        skState.skinId = (p.skinId === 'steve' || p.skinId === 'alex') ? p.skinId : 'steve';
+        skState.capeId = p.capeId || 'louey_custom';
+        skState.slim = Boolean(p.slim);
+        skState.customSkinDataUrl = p.customSkinDataUrl || '';
+        skState.customCapeDataUrl = p.customCapeDataUrl || '';
+        const slimBox = document.getElementById('skSlimCheckbox');
+        if (slimBox) slimBox.checked = skState.slim;
+        if (skState.customSkinDataUrl) {
+          loadImageFromDataUrl(skState.customSkinDataUrl, img => {
+            setCustomSkinImage(img);
+            renderCharacterPresets();
+          });
+        } else {
+          setCustomSkinImage(null);
+        }
+        if (skState.customCapeDataUrl) {
+          loadImageFromDataUrl(skState.customCapeDataUrl, img => setCustomCapeImage(img));
+        } else {
+          setCustomCapeImage(null);
+        }
+        renderCharacterPresets();
+      } catch (_) {}
+    }
 
     function createSampler(img) {
       if (!img) return null;
@@ -776,7 +809,7 @@
             row.push(null);
           } else {
             hasOpaque = true;
-            row.push(`rgba(${data[idx]},${data[idx + 1]},${data[idx + 2]},${(alpha / 255).toFixed(2)})`);
+            row.push(`rgb(${data[idx]},${data[idx + 1]},${data[idx + 2]})`);
           }
         }
         out.push(row);
@@ -793,8 +826,7 @@
       return `rgb(${r},${g},${b})`;
     }
 
-    // 3D rotation helper (Y-axis yaw + X-axis pitch around a pivot)
-    function rotatePoint3D(x, y, z, yaw, pitch = 0.22) {
+    function rotatePoint3D(x, y, z, yaw, pitch = 0.16) {
       const cosY = Math.cos(yaw);
       const sinY = Math.sin(yaw);
       const rx = x * cosY + z * sinY;
@@ -808,9 +840,8 @@
       return { x: rx, y: ry, z: rz2 };
     }
 
-    // Renders a Minecraft cuboid with optional per-face pixel grid mapping (for real PNG skins)
     function drawMcCuboid(ctx, originX, originY, w, h, d, yaw, colors, opts = {}) {
-      const pitch = opts.pitch ?? 0.22;
+      const pitch = opts.pitch ?? 0.16;
       const swingX = opts.swingX ?? 0;
       const swingZ = opts.swingZ ?? 0;
       const hw = w / 2;
@@ -837,14 +868,13 @@
       ];
       const projected = localCorners.map(([lx, ly, lz]) => projectLocal(lx, ly, lz));
 
-      // Standard Minecraft cuboid faces (top-left -> top-right -> bottom-right -> bottom-left in screen space)
       const faceDefs = [
-        { key: 'top',    idx: [0, 1, 2, 3], shade: 1.08, grid: opts.grids?.top },
-        { key: 'bottom', idx: [4, 5, 6, 7], shade: 0.65, grid: opts.grids?.bottom },
-        { key: 'front',  idx: [3, 2, 6, 7], shade: 1.00, grid: opts.grids?.front },
-        { key: 'back',   idx: [1, 0, 4, 5], shade: 0.72, grid: opts.grids?.back },
-        { key: 'right',  idx: [0, 3, 7, 4], shade: 0.88, grid: opts.grids?.right },
-        { key: 'left',   idx: [2, 1, 5, 6], shade: 0.80, grid: opts.grids?.left },
+        { key: 'top',    idx: [0, 1, 2, 3], shade: 1.0,  grid: opts.grids?.top },
+        { key: 'bottom', idx: [7, 6, 5, 4], shade: 0.90, grid: opts.grids?.bottom },
+        { key: 'front',  idx: [3, 2, 6, 7], shade: 1.0,  grid: opts.grids?.front },
+        { key: 'back',   idx: [1, 0, 4, 5], shade: 0.94, grid: opts.grids?.back },
+        { key: 'right',  idx: [0, 3, 7, 4], shade: 0.97, grid: opts.grids?.right },
+        { key: 'left',   idx: [2, 1, 5, 6], shade: 0.95, grid: opts.grids?.left },
       ];
 
       const orderedFaces = faceDefs
@@ -884,8 +914,8 @@
               ctx.closePath();
               ctx.fillStyle = pxColor;
               ctx.fill();
-              if (f.shade !== 1.0) {
-                ctx.fillStyle = f.shade > 1 ? 'rgba(255,255,255,0.06)' : `rgba(0,0,0,${(1 - f.shade) * 0.35})`;
+              if (f.shade < 1.0) {
+                ctx.fillStyle = `rgba(0,0,0,${(1 - f.shade) * 0.25})`;
                 ctx.fill();
               }
             }
@@ -918,7 +948,6 @@
       const right = Array.from({ length: 8 }, () => Array(8).fill(shadeColor(skin.skin, 0.92)));
       const left = Array.from({ length: 8 }, () => Array(8).fill(shadeColor(skin.skin, 0.85)));
 
-      // Side hair wraps around temples & back
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 8; c++) {
           right[r][c] = skin.hair;
@@ -928,7 +957,6 @@
       right[3][0] = skin.hair;
       left[3][7] = skin.hair;
 
-      // Hair fringe on front (classic Steve/Alex bangs)
       for (let c = 0; c < 8; c++) {
         front[0][c] = skin.hair;
         front[1][c] = skin.hair;
@@ -936,7 +964,6 @@
       front[2][0] = skin.hair;
       front[2][7] = skin.hair;
 
-      // Eyes (rows 4-5)
       front[4][1] = '#ffffff';
       front[4][2] = skin.id === 'alex' ? '#2e7d32' : '#3b2478';
       front[4][5] = skin.id === 'alex' ? '#2e7d32' : '#3b2478';
@@ -946,7 +973,6 @@
       front[5][5] = skin.id === 'alex' ? '#2e7d32' : '#3b2478';
       front[5][6] = '#ffffff';
 
-      // Nose & Mouth
       front[5][3] = shadeColor(skin.skin, 0.78);
       front[5][4] = shadeColor(skin.skin, 0.78);
       front[6][2] = shadeColor(skin.skin, 0.62);
@@ -967,13 +993,12 @@
       const cape = charCapes.find(c => c.id === skState.capeId) || charCapes[0];
 
       const cx = canvas.width / 2;
-      const floorY = 348;
-      const scale = 7.6;
+      const floorY = 350;
+      const scale = 7.4;
 
-      // Ground shadow
       ctx.fillStyle = 'rgba(0,0,0,0.58)';
       ctx.beginPath();
-      ctx.ellipse(cx, floorY + 10, 66, 15, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, floorY + 10, 64, 14, 0, 0, Math.PI * 2);
       ctx.fill();
 
       const headSize = 8 * scale;
@@ -984,14 +1009,14 @@
       const legW = 4 * scale;
       const legH = 12 * scale;
 
-      const swingAngle = skState.walking ? Math.sin(skState.walkPhase) * 0.52 : 0;
-      const bobY = skState.walking ? Math.abs(Math.cos(skState.walkPhase)) * 2.8 : 0;
+      const swingAngle = skState.walking ? Math.sin(skState.walkPhase) * 0.45 : 0;
+      const bobY = skState.walking ? Math.abs(Math.cos(skState.walkPhase)) * 2.2 : 0;
 
       const hipY = floorY - legH - bobY;
       const shoulderY = hipY - bodyH;
 
       const yaw = skState.yaw;
-      const pitch = 0.20;
+      const pitch = 0.16;
 
       const partPivot = (lx, ly, lz) => {
         const p = rotatePoint3D(lx, ly, lz, yaw, pitch);
@@ -1066,81 +1091,59 @@
 
       const palette = {
         body: {
-          top: shadeColor(skin.shirt, 1.12),
-          bottom: shadeColor(skin.pants, 0.8),
+          top: shadeColor(skin.shirt, 1.06),
+          bottom: shadeColor(skin.pants, 0.85),
           front: skin.shirt,
-          back: shadeColor(skin.shirt, 0.78),
-          right: shadeColor(skin.shirt, 0.92),
-          left: shadeColor(skin.shirt, 0.72),
+          back: shadeColor(skin.shirt, 0.88),
+          right: shadeColor(skin.shirt, 0.96),
+          left: shadeColor(skin.shirt, 0.84),
         },
         arm: {
-          top: shadeColor(skin.accent, 1.12),
-          bottom: shadeColor(skin.skin, 0.78),
+          top: shadeColor(skin.accent, 1.06),
+          bottom: shadeColor(skin.skin, 0.85),
           front: skin.accent,
-          back: shadeColor(skin.accent, 0.76),
-          right: shadeColor(skin.accent, 0.9),
-          left: shadeColor(skin.accent, 0.7),
+          back: shadeColor(skin.accent, 0.86),
+          right: shadeColor(skin.accent, 0.95),
+          left: shadeColor(skin.accent, 0.82),
         },
         leg: {
-          top: shadeColor(skin.pants, 1.05),
+          top: shadeColor(skin.pants, 1.04),
           bottom: '#18181b',
           front: skin.pants,
-          back: shadeColor(skin.pants, 0.74),
-          right: shadeColor(skin.pants, 0.88),
-          left: shadeColor(skin.pants, 0.68),
+          back: shadeColor(skin.pants, 0.84),
+          right: shadeColor(skin.pants, 0.94),
+          left: shadeColor(skin.pants, 0.8),
         },
       };
 
       const parts = [];
 
-      // Right Leg (-X)
       const rLegP = partPivot(-legW / 2, bodyH, 0);
-      parts.push({
-        z: rLegP.z,
-        draw: () => drawMcCuboid(ctx, rLegP.x, rLegP.y, legW, legH, legW, yaw, palette.leg, { pitch, swingX: swingAngle, grids: rLegGrids }),
-      });
+      parts.push({ z: rLegP.z, draw: () => drawMcCuboid(ctx, rLegP.x, rLegP.y, legW, legH, legW, yaw, palette.leg, { pitch, swingX: swingAngle, grids: rLegGrids }) });
 
-      // Left Leg (+X)
       const lLegP = partPivot(legW / 2, bodyH, 0);
-      parts.push({
-        z: lLegP.z,
-        draw: () => drawMcCuboid(ctx, lLegP.x, lLegP.y, legW, legH, legW, yaw, palette.leg, { pitch, swingX: -swingAngle, grids: lLegGrids }),
-      });
+      parts.push({ z: lLegP.z, draw: () => drawMcCuboid(ctx, lLegP.x, lLegP.y, legW, legH, legW, yaw, palette.leg, { pitch, swingX: -swingAngle, grids: lLegGrids }) });
 
-      // Torso
       const bodyP = partPivot(0, 0, 0);
-      parts.push({
-        z: bodyP.z,
-        draw: () => drawMcCuboid(ctx, bodyP.x, bodyP.y, bodyW, bodyH, legW, yaw, palette.body, { pitch, grids: bodyGrids }),
-      });
+      parts.push({ z: bodyP.z, draw: () => drawMcCuboid(ctx, bodyP.x, bodyP.y, bodyW, bodyH, legW, yaw, palette.body, { pitch, grids: bodyGrids }) });
 
-      // Right Arm (-X)
       const rArmP = partPivot(-(bodyW / 2 + armW / 2), 0, 0);
-      parts.push({
-        z: rArmP.z,
-        draw: () => drawMcCuboid(ctx, rArmP.x, rArmP.y, armW, bodyH, legW, yaw, palette.arm, { pitch, swingX: -swingAngle * 0.85, grids: rArmGrids }),
-      });
+      parts.push({ z: rArmP.z, draw: () => drawMcCuboid(ctx, rArmP.x, rArmP.y, armW, bodyH, legW, yaw, palette.arm, { pitch, swingX: -swingAngle * 0.8, grids: rArmGrids }) });
 
-      // Left Arm (+X)
       const lArmP = partPivot(bodyW / 2 + armW / 2, 0, 0);
-      parts.push({
-        z: lArmP.z,
-        draw: () => drawMcCuboid(ctx, lArmP.x, lArmP.y, armW, bodyH, legW, yaw, palette.arm, { pitch, swingX: swingAngle * 0.85, grids: lArmGrids }),
-      });
+      parts.push({ z: lArmP.z, draw: () => drawMcCuboid(ctx, lArmP.x, lArmP.y, armW, bodyH, legW, yaw, palette.arm, { pitch, swingX: swingAngle * 0.8, grids: lArmGrids }) });
 
-      // Head + Overlay Layer (strictly attached to head)
       const headP = partPivot(0, -headSize, 0);
       parts.push({
         z: headP.z,
         draw: () => {
           drawMcCuboid(ctx, headP.x, headP.y, headSize, headSize, headSize, yaw, palette.body, { pitch, grids: headGrids });
           if (hatGrids) {
-            drawMcCuboid(ctx, headP.x, headP.y - 2.2, headSize + 4.4, headSize + 4.4, headSize + 4.4, yaw, palette.body, { pitch, grids: hatGrids });
+            drawMcCuboid(ctx, headP.x, headP.y - 1.5, headSize + 3.0, headSize + 3.0, headSize + 3.0, yaw, palette.body, { pitch, grids: hatGrids });
           }
         },
       });
 
-      // Cape (attached to back of torso)
       if (skState.customCapeImg || cape.bg) {
         const capeP = partPivot(0, 2, -legW / 2 - 4);
         const flutter = 0.14 + (skState.walking ? Math.sin(skState.walkPhase * 1.4) * 0.12 : 0.02);
@@ -1163,9 +1166,7 @@
         });
       }
 
-      // Draw back-to-front
       parts.sort((a, b) => a.z - b.z).forEach(p => p.draw());
-
       if (skState.walking) skState.walkPhase += 0.065;
 
       const label = document.getElementById('charActiveName');
@@ -1190,7 +1191,8 @@
         }`;
         btn.innerHTML = `<span class="w-3.5 h-3.5 rounded-sm" style="background:${s.accent}"></span>${s.name}`;
         btn.addEventListener('click', () => {
-          skState.customSkinImg = null;
+          setCustomSkinImage(null);
+          skState.customSkinDataUrl = '';
           skState.skinId = s.id;
           document.getElementById('skinFileNameLabel').textContent = 'No file chosen';
           renderCharacterPresets();
@@ -1214,7 +1216,7 @@
       skState.walking = !skState.walking;
       document.getElementById('skWalkIcon').className = skState.walking ? 'fa-solid fa-pause text-sm' : 'fa-solid fa-play text-sm';
     });
-    document.getElementById('skRotateResetBtn').addEventListener('click', () => { skState.yaw = -0.62; notify('تمت إعادة زاوية الكاميرا.'); });
+    document.getElementById('skRotateResetBtn').addEventListener('click', () => { skState.yaw = -0.58; notify('تمت إعادة زاوية الكاميرا.'); });
 
     document.getElementById('skSlimCheckbox').checked = skState.slim;
     document.getElementById('skSlimCheckbox').addEventListener('change', e => {
@@ -1228,13 +1230,15 @@
       document.getElementById('skinFileNameLabel').textContent = file.name;
       const reader = new FileReader();
       reader.onload = ev => {
+        const dataUrl = ev.target.result;
         const img = new Image();
         img.onload = () => {
           setCustomSkinImage(img);
+          skState.customSkinDataUrl = dataUrl;
           renderCharacterPresets();
           notify('تم تحميل Skin PNG وتطبيقه على الشخصية.');
         };
-        img.src = ev.target.result;
+        img.src = dataUrl;
       };
       reader.readAsDataURL(file);
     });
@@ -1245,67 +1249,52 @@
       document.getElementById('capeFileNameLabel').textContent = file.name;
       const reader = new FileReader();
       reader.onload = ev => {
+        const dataUrl = ev.target.result;
         const img = new Image();
         img.onload = () => {
           setCustomCapeImage(img);
+          skState.customCapeDataUrl = dataUrl;
           notify('تم تحميل Cape PNG وتطبيقه على الشخصية.');
         };
-        img.src = ev.target.result;
+        img.src = dataUrl;
       };
       reader.readAsDataURL(file);
     });
 
     document.getElementById('cyclePresetSkinBtn').addEventListener('click', () => {
       const next = charSkins[(charSkins.findIndex(s => s.id === skState.skinId) + 1) % charSkins.length];
-      setCustomSkinImage(null); skState.skinId = next.id; renderCharacterPresets(); notify(`تم التبديل إلى سكن ${next.name}`);
+      setCustomSkinImage(null); skState.customSkinDataUrl = ''; skState.skinId = next.id; renderCharacterPresets(); notify(`تم التبديل إلى سكن ${next.name}`);
     });
     document.getElementById('cyclePresetCapeBtn').addEventListener('click', () => {
       const next = charCapes[(charCapes.findIndex(c => c.id === skState.capeId) + 1) % charCapes.length];
-      setCustomCapeImage(null); skState.capeId = next.id; notify(`تم التبديل إلى كاب ${next.name}`);
+      setCustomCapeImage(null); skState.customCapeDataUrl = ''; skState.capeId = next.id; notify(`تم التبديل إلى كاب ${next.name}`);
     });
     document.getElementById('deleteSkinBtn').addEventListener('click', () => {
-      setCustomSkinImage(null); skState.skinId = 'steve'; document.getElementById('skinFileNameLabel').textContent = 'No file chosen'; renderCharacterPresets(); notify('تم حذف السكن المخصص.');
+      setCustomSkinImage(null); skState.customSkinDataUrl = ''; skState.skinId = 'steve'; document.getElementById('skinFileNameLabel').textContent = 'No file chosen'; renderCharacterPresets(); notify('تم حذف السكن المخصص.');
     });
     document.getElementById('deleteCapeBtn').addEventListener('click', () => {
-      setCustomCapeImage(null); skState.capeId = 'none'; document.getElementById('capeFileNameLabel').textContent = 'No file chosen'; notify('تم إزالة الكاب.');
-    });
-
-    document.getElementById('charCapeUpload').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      document.getElementById('capeFileNameLabel').textContent = file.name;
-      const reader = new FileReader();
-      reader.onload = ev => { const img = new Image(); img.onload = () => { skState.customCapeImg = img; notify('تم تحميل Cape PNG.'); }; img.src = ev.target.result; };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('cyclePresetSkinBtn').addEventListener('click', () => {
-      const next = charSkins[(charSkins.findIndex(s => s.id === skState.skinId) + 1) % charSkins.length];
-      skState.customSkinImg = null; skState.skinId = next.id; renderCharacterPresets(); notify(`تم التبديل إلى سكن ${next.name}`);
-    });
-    document.getElementById('cyclePresetCapeBtn').addEventListener('click', () => {
-      const next = charCapes[(charCapes.findIndex(c => c.id === skState.capeId) + 1) % charCapes.length];
-      skState.customCapeImg = null; skState.capeId = next.id; notify(`تم التبديل إلى كاب ${next.name}`);
-    });
-    document.getElementById('deleteSkinBtn').addEventListener('click', () => {
-      skState.customSkinImg = null; skState.skinId = 'steve'; document.getElementById('skinFileNameLabel').textContent = 'No file chosen'; renderCharacterPresets(); notify('تم حذف السكن المخصص.');
-    });
-    document.getElementById('deleteCapeBtn').addEventListener('click', () => {
-      skState.customCapeImg = null; skState.capeId = 'none'; document.getElementById('capeFileNameLabel').textContent = 'No file chosen'; notify('تم إزالة الكاب.');
+      setCustomCapeImage(null); skState.customCapeDataUrl = ''; skState.capeId = 'none'; document.getElementById('capeFileNameLabel').textContent = 'No file chosen'; notify('تم إزالة الكاب.');
     });
 
     document.getElementById('charApplyBtn').addEventListener('click', () => {
-      const activeAccount = getCurrentAccount();
-      if (!activeAccount) {
-        openAuthModal('register');
-        notify('سجّل الدخول أولاً لحفظ الاسم والشخصية.');
-        return;
-      }
-      localStorage.setItem('loueyxd_user', activeAccount);
+      const activeAccount = getCurrentAccount() || 'default';
       localStorage.setItem('loueyxd_skin_id', skState.skinId);
       localStorage.setItem('loueyxd_cape_id', skState.capeId);
       localStorage.setItem('loueyxd_skin_model', skState.slim ? 'slim' : 'classic');
-      notify(`تم حفظ إعدادات الحساب (${activeAccount}) والسكن والكاب.`);
+
+      try {
+        const profiles = JSON.parse(localStorage.getItem('loueyxd_profiles_v1') || '{}');
+        profiles[activeAccount.toLowerCase()] = {
+          skinId: skState.skinId,
+          capeId: skState.capeId,
+          slim: skState.slim,
+          customSkinDataUrl: skState.customSkinDataUrl && skState.customSkinDataUrl.length < 700000 ? skState.customSkinDataUrl : '',
+          customCapeDataUrl: skState.customCapeDataUrl && skState.customCapeDataUrl.length < 700000 ? skState.customCapeDataUrl : '',
+        };
+        localStorage.setItem('loueyxd_profiles_v1', JSON.stringify(profiles));
+      } catch (_) {}
+
+      notify('تم حفظ إعدادات السكن والكاب بنجاح.');
     });
     document.getElementById('charApplyBtnSide').addEventListener('click', () => { skState.yaw += 0.78; notify('تم تدوير معاينة الشخصية.'); });
 
